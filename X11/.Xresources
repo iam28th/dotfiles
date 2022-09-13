@@ -27,9 +27,11 @@
 *.color7: #e4e4e4
 *.color15: #ffffff
 
-!URxvt*font: xft:DejaVuSanaMono:size=14:antialias=true
-URxvt*font: xft:FantasqueSanaMono-Regular:size=14:antialias=true
+URxvt*font: xft:Inconsolata Nerd Mont Mono:style=Medium:size=12:antialias=true
+!urxvt.font: xft:Inconsolata Nerd Mont Mono:style=Medium:size=14:antialias=true
+!urxvt.font: 7x14
 URxvt*letterSpace: -1
+xft:symbola:size=10:minspace=False
 
 URxvt*borderLess: false
 URxvt*externalBorder: 0
@@ -41,3 +43,17 @@ URxvt*saveLines: 5000
 ! disabling strange stuff bond to ctrl+shift
 URxvt.iso14755: false
 URxvt.iso14755_52: false
+
+
+!urxvt.perl-ext-common: default,font-size
+!URxvt.keysym.C-Up:     font-size:increase
+!URxvt.keysym.C-Down:   font-size:decrease
+!URxvt.keysym.C-S-Up:   font-size:incglobal
+!URxvt.keysym.C-S-Down: font-size:decglobal
+!URxvt.keysym.C-equal:  font-size:reset
+!URxvt.keysym.C-slash:  font-size:show
+!urxvt-font-resize
+!URxvt.keysym.Control-minus:     resize-font:smaller
+!URxvt.keysym.Control-plus:      resize-font:bigger
+!URxvt.keysym.Control-equal:     resize-font:reset
+!URxvt.keysym.Control-question:  resize-font:show

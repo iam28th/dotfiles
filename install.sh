@@ -42,6 +42,9 @@ ln -sf "$DOTFILES/dunst/dunstrc" "$XDG_CONFIG_HOME/dunst/dunstrc"
 mkdir -p "$XDG_CONFIG_HOME/tmux"
 ln -sf "$DOTFILES/tmux/tmux.conf" "$XDG_CONFIG_HOME/tmux/tmux.conf"
 
+# yt-dlp
+mkdir -p "$XDG_CONFIG_HOME/yt-dlp"
+ln -sf "$DOTFILES/yt-dlp/config" "$XDG_CONFIG_HOME/yt-dlp/config"
 
 # # urxvt extensions
 # rm -rf "$HOME/.urxvt/ext"

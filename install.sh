@@ -46,6 +46,10 @@ ln -sf "$DOTFILES/tmux/tmux.conf" "$XDG_CONFIG_HOME/tmux/tmux.conf"
 mkdir -p "$XDG_CONFIG_HOME/yt-dlp"
 ln -sf "$DOTFILES/yt-dlp/config" "$XDG_CONFIG_HOME/yt-dlp/config"
 
+# zathura
+mkdir -p "$XDG_CONFIG_HOME/zathura"
+ln -sf "$DOTFILES/zathura/zathurarc" "$XDG_CONFIG_HOME/zathura/zathurarc"
+
 # # urxvt extensions
 # rm -rf "$HOME/.urxvt/ext"
 # ln -sf "$DOTFILES/urxvt/ext" "$HOME/.urxvt/ext" 

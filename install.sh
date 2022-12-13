@@ -26,7 +26,8 @@ mkdir -p "$XDG_CONFIG_HOME/zsh"
 ln -sf "$DOTFILES/zsh/.zshenv" "$HOME" 
 ln -sf "$DOTFILES/zsh/.zshrc" "$XDG_CONFIG_HOME/zsh" 
 # zsh aliases
-ln -sf "$DOTFILES/zsh/aliases" "$XDG_CONFIG_HOME/zsh/aliases"
+ln -sf "$DOTFILES/zsh/aliases" "$XDG_CONFIG_HOME/zsh"
+# ln -sf "$DOTFILES/zsh/aliases" "$XDG_CONFIG_HOME/zsh/aliases"
 rm -rf "$XDG_CONFIG_HOME/zsh/external"
 ln -sf "$DOTFILES/zsh/external" "$XDG_CONFIG_HOME/zsh"
 
@@ -36,19 +37,19 @@ cp -rf "$DOTFILES/fonts" "$XDG_DATA_HOME"
 
 # dunst - desktop notifications
 mkdir -p "$XDG_CONFIG_HOME/dunst"
-ln -sf "$DOTFILES/dunst/dunstrc" "$XDG_CONFIG_HOME/dunst/dunstrc"
+ln -sf "$DOTFILES/dunst/dunstrc" "$XDG_CONFIG_HOME/dunst"
 
 # tmux
 mkdir -p "$XDG_CONFIG_HOME/tmux"
-ln -sf "$DOTFILES/tmux/tmux.conf" "$XDG_CONFIG_HOME/tmux/tmux.conf"
+ln -sf "$DOTFILES/tmux/tmux.conf" "$XDG_CONFIG_HOME/tmux"
 
 # yt-dlp
 mkdir -p "$XDG_CONFIG_HOME/yt-dlp"
-ln -sf "$DOTFILES/yt-dlp/config" "$XDG_CONFIG_HOME/yt-dlp/config"
+ln -sf "$DOTFILES/yt-dlp/config" "$XDG_CONFIG_HOME/yt-dlp"
 
 # zathura
 mkdir -p "$XDG_CONFIG_HOME/zathura"
-ln -sf "$DOTFILES/zathura/zathurarc" "$XDG_CONFIG_HOME/zathura/zathurarc"
+ln -sf "$DOTFILES/zathura/zathurarc" "$XDG_CONFIG_HOME/zathura"
 
 # # urxvt extensions
 # rm -rf "$HOME/.urxvt/ext"

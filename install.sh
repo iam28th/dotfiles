@@ -1,6 +1,11 @@
 #!/bin/bash
 
-# nvim
+export DOTFILES="$HOME/dotfiles"
+export XDG_CONFIG_HOME="$HOME/.config"
+
+mkdir -p "$HOME/bin"
+
+# nvim   # should probably get back to vim
 mkdir -p "$XDG_CONFIG_HOME/nvim"
 mkdir -p "$XDG_CONFIG_HOME/nvim/undo"
 ln -sf "$DOTFILES/nvim/init.vim" "$XDG_CONFIG_HOME/nvim"
@@ -21,10 +26,18 @@ ln -sf "$DOTFILES/conky" "$XDG_CONFIG_HOME"
 rm -rf "$XDG_CONFIG_HOME/polybar"
 ln -s "$DOTFILES/polybar" "$XDG_CONFIG_HOME"
 
+# bash
+shopt -s dotglob
+for f in "$DOTFILES/bash/"*
+do
+    ln -sf "$f" "$HOME"
+done
+shopt -u dotglob
+
 # zsh
 mkdir -p "$XDG_CONFIG_HOME/zsh"
-ln -sf "$DOTFILES/zsh/.zshenv" "$HOME" 
-ln -sf "$DOTFILES/zsh/.zshrc" "$XDG_CONFIG_HOME/zsh" 
+ln -sf "$DOTFILES/zsh/.zshenv" "$HOME"
+ln -sf "$DOTFILES/zsh/.zshrc" "$XDG_CONFIG_HOME/zsh"
 # zsh aliases
 ln -sf "$DOTFILES/zsh/aliases" "$XDG_CONFIG_HOME/zsh"
 # ln -sf "$DOTFILES/zsh/aliases" "$XDG_CONFIG_HOME/zsh/aliases"
@@ -32,16 +45,29 @@ rm -rf "$XDG_CONFIG_HOME/zsh/external"
 ln -sf "$DOTFILES/zsh/external" "$XDG_CONFIG_HOME/zsh"
 
 # fonts
-mkdir -p "$XDG_DATA_HOME"
-cp -rf "$DOTFILES/fonts" "$XDG_DATA_HOME"
+# mkdir -p "$XDG_DATA_HOME"
+# cp -rf "$DOTFILES/fonts" "$XDG_DATA_HOME"
 
 # dunst - desktop notifications
 mkdir -p "$XDG_CONFIG_HOME/dunst"
 ln -sf "$DOTFILES/dunst/dunstrc" "$XDG_CONFIG_HOME/dunst"
 
+# lynx
+mkdir -p "$XDG_CONFIG_HOME/lynx"
+ln -sf "$DOTFILES/lynx/lynx.cfg" "$XDG_CONFIG_HOME/lynx"
+ln -sf "$DOTFILES/lynx/lynx.lss" "$XDG_CONFIG_HOME/lynx"
+ln -sf "$DOTFILES/lynx/scripts/"* "$HOME/bin"
+
 # tmux
-mkdir -p "$XDG_CONFIG_HOME/tmux"
-ln -sf "$DOTFILES/tmux/tmux.conf" "$XDG_CONFIG_HOME/tmux"
+TMUX_VERSION="$(tmux -V | cut -d ' ' -f 2 | head -c3)"
+echo "tmux is $TMUX_VERSION"
+if [[ $(echo "$TMUX_VERSION < 3.1" | bc) ]]
+then
+    ln -sf "$DOTFILES/tmux/tmux.conf" "$HOME/.tmux.conf"
+else
+    # mkdir -p "$XDG_CONFIG_HOME/tmux"
+    ln -sf "$DOTFILES/tmux" "$XDG_CONFIG_HOME/tmux"
+fi
 
 # yt-dlp
 mkdir -p "$XDG_CONFIG_HOME/yt-dlp"
@@ -53,4 +79,4 @@ ln -sf "$DOTFILES/zathura/zathurarc" "$XDG_CONFIG_HOME/zathura"
 
 # # urxvt extensions
 # rm -rf "$HOME/.urxvt/ext"
-# ln -sf "$DOTFILES/urxvt/ext" "$HOME/.urxvt/ext" 
+# ln -sf "$DOTFILES/urxvt/ext" "$HOME/.urxvt/ext"

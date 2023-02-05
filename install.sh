@@ -1,0 +1,88 @@
+#!/bin/bash
+
+export DOTFILES="$HOME/dotfiles"
+export XDG_CONFIG_HOME="$HOME/.config"
+
+mkdir -p "$HOME/bin"
+
+# nvim   # should probably get back to vim
+mkdir -p "$XDG_CONFIG_HOME/nvim"
+mkdir -p "$XDG_CONFIG_HOME/nvim/undo"
+ln -sf "$DOTFILES/nvim/init.vim" "$XDG_CONFIG_HOME/nvim"
+
+# X11
+rm -rf "$XDG_CONFIG_HOME/X11"
+ln -sf "$DOTFILES/X11" "$XDG_CONFIG_HOME"
+
+# i3
+rm -rf "$XDG_CONFIG_HOME/i3"
+ln -s "$DOTFILES/i3" "$XDG_CONFIG_HOME"
+
+# conky
+rm -rf "$XDG_CONFIG_HOME/conky"
+ln -sf "$DOTFILES/conky" "$XDG_CONFIG_HOME"
+
+# polybar
+rm -rf "$XDG_CONFIG_HOME/polybar"
+ln -s "$DOTFILES/polybar" "$XDG_CONFIG_HOME"
+
+# bash
+shopt -s dotglob
+for f in "$DOTFILES/bash/"*
+do
+	if [[ -f "$f" ]]; then
+	    ln -sf "$f" "$HOME"
+	fi
+done
+shopt -u dotglob
+
+# zsh
+mkdir -p "$XDG_CONFIG_HOME/zsh"
+ln -sf "$DOTFILES/zsh/.zshenv" "$HOME"
+ln -sf "$DOTFILES/zsh/.zshrc" "$XDG_CONFIG_HOME/zsh"
+# zsh aliases
+ln -sf "$DOTFILES/zsh/aliases" "$XDG_CONFIG_HOME/zsh"
+# ln -sf "$DOTFILES/zsh/aliases" "$XDG_CONFIG_HOME/zsh/aliases"
+rm -rf "$XDG_CONFIG_HOME/zsh/external"
+ln -sf "$DOTFILES/zsh/external" "$XDG_CONFIG_HOME/zsh"
+
+# fonts
+# mkdir -p "$XDG_DATA_HOME"
+# cp -rf "$DOTFILES/fonts" "$XDG_DATA_HOME"
+
+# dunst - desktop notifications
+mkdir -p "$XDG_CONFIG_HOME/dunst"
+ln -sf "$DOTFILES/dunst/dunstrc" "$XDG_CONFIG_HOME/dunst"
+
+# lynx
+mkdir -p "$XDG_CONFIG_HOME/lynx"
+ln -sf "$DOTFILES/lynx/lynx.cfg" "$XDG_CONFIG_HOME/lynx"
+ln -sf "$DOTFILES/lynx/lynx.lss" "$XDG_CONFIG_HOME/lynx"
+ln -sf "$DOTFILES/lynx/scripts/"* "$HOME/bin"
+
+# tmux
+TMUX_VERSION="$(tmux -V | cut -d ' ' -f 2 | head -c3)"
+echo "tmux is $TMUX_VERSION"
+if [[ $(echo "$TMUX_VERSION < 3.1" | bc) ]]
+then
+    ln -sf "$DOTFILES/tmux/tmux.conf" "$HOME/.tmux.conf"
+else
+    # mkdir -p "$XDG_CONFIG_HOME/tmux"
+    ln -sf "$DOTFILES/tmux" "$XDG_CONFIG_HOME/tmux"
+fi
+
+# yt-dlp
+mkdir -p "$XDG_CONFIG_HOME/yt-dlp"
+ln -sf "$DOTFILES/yt-dlp/config" "$XDG_CONFIG_HOME/yt-dlp"
+
+# zathura
+mkdir -p "$XDG_CONFIG_HOME/zathura"
+ln -sf "$DOTFILES/zathura/zathurarc" "$XDG_CONFIG_HOME/zathura"
+
+# misc scripts
+ln -sf "$DOTFILES/bash/scripts/path.sh" "$HOME/bin/path"
+ln -sf "$DOTFILES/bash/scripts/cl.sh" "$HOME/bin/cl"
+
+# # urxvt extensions
+# rm -rf "$HOME/.urxvt/ext"
+# ln -sf "$DOTFILES/urxvt/ext" "$HOME/.urxvt/ext"

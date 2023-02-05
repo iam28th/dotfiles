@@ -1,3 +1,9 @@
 #!/bin/bash
 
-echo $* | xclip -sel c
+if xsel -h > /dev/null; then
+	echo $* | xsel -b
+else 
+	echo $* | xclip -sel c
+fi
+
+

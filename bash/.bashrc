@@ -122,9 +122,8 @@ fi
 # ============ User Added ====================
 # ============================================
 
-export PATH=~/bin:"$PATH"  # add ~/bin to PATH
-export PATH=~/Lixoft/MonolixSuite2021R1/bin:"$PATH"
-export PATH=~/bin/SPAdes-3.15.4-Linux/bin:"$PATH"
+# export PATH=~/Lixoft/MonolixSuite2021R1/bin:"$PATH"
+# export PATH=~/bin/SPAdes-3.15.4-Linux/bin:"$PATH"
 
 stty -ixon  # disbling freezing terminal by pressing Ctr + S
 
@@ -179,5 +178,3 @@ fi
 unset __conda_setup
 # <<< conda initialize <<<
 
-export dotfiles="$HOME/dotfiles"
-export XDG_CONFIG_HOME="$HOME/.config"

@@ -17,4 +17,5 @@ if [ ! -x "$lynxpath" ]; then
 fi
 
 exec "$lynxpath" --useragent="$useragent" "$@"
+# exec "$lynxpath" --useragent="$useragent" "$@"
 

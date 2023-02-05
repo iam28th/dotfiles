@@ -77,6 +77,10 @@ ln -sf "$DOTFILES/yt-dlp/config" "$XDG_CONFIG_HOME/yt-dlp"
 mkdir -p "$XDG_CONFIG_HOME/zathura"
 ln -sf "$DOTFILES/zathura/zathurarc" "$XDG_CONFIG_HOME/zathura"
 
+# misc scripts
+ln -sf "$DOTFILES/bash/scripts/path.sh" "$HOME/bin/path"
+ln -sf "$DOTFILES/bash/scripts/cl.sh" "$HOME/bin/cl"
+
 # # urxvt extensions
 # rm -rf "$HOME/.urxvt/ext"
 # ln -sf "$DOTFILES/urxvt/ext" "$HOME/.urxvt/ext"

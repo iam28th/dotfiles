@@ -82,6 +82,7 @@ ln -sf "$DOTFILES/zathura/zathurarc" "$XDG_CONFIG_HOME/zathura"
 # misc scripts
 ln -sf "$DOTFILES/bash/scripts/path.sh" "$HOME/bin/path"
 ln -sf "$DOTFILES/bash/scripts/cl.sh" "$HOME/bin/cl"
+ln -sf "$DOTFILES/bash/scripts/passmenu" "$HOME/bin/passmenu"
 
 # # urxvt extensions
 # rm -rf "$HOME/.urxvt/ext"

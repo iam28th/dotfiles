@@ -98,3 +98,7 @@ ln -sf "$DOTFILES/bash/scripts/passmenu" "$HOME/bin/passmenu"
 # # urxvt extensions
 # rm -rf "$HOME/.urxvt/ext"
 # ln -sf "$DOTFILES/urxvt/ext" "$HOME/.urxvt/ext"
+
+# Wallpapers
+mkdir -p "$HOME/Pictures"
+ln -sf "$DOTFILES/Wallpapers" "$HOME/Pictures/"

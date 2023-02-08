@@ -6,5 +6,6 @@ alias ??=google
 alias ta="tmux attach"
 
 alias gs="git status"
+alias gc="git commit"
 alias ga="git add"
 alias gd="git diff"

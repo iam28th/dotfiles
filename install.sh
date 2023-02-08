@@ -34,7 +34,9 @@ ln -s "$DOTFILES/polybar" "$XDG_CONFIG_HOME"
 shopt -s dotglob
 for f in "$DOTFILES/bash/"*
 do
-    ln -sf "$f" "$HOME"
+	if [[ -f "$f" ]]; then
+	    ln -sf "$f" "$HOME"
+	fi
 done
 shopt -u dotglob
 
@@ -84,6 +86,7 @@ ln -sf "$DOTFILES/zathura/zathurarc" "$XDG_CONFIG_HOME/zathura"
 # misc scripts
 ln -sf "$DOTFILES/bash/scripts/path.sh" "$HOME/bin/path"
 ln -sf "$DOTFILES/bash/scripts/cl.sh" "$HOME/bin/cl"
+ln -sf "$DOTFILES/bash/scripts/passmenu" "$HOME/bin/passmenu"
 
 # # urxvt extensions
 # rm -rf "$HOME/.urxvt/ext"

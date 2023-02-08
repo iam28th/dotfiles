@@ -5,6 +5,15 @@ export XDG_CONFIG_HOME="$HOME/.config"
 
 mkdir -p "$HOME/bin"
 
+
+# X11
+rm -rf "$XDG_CONFIG_HOME/X11"
+ln -sf "$DOTFILES/X11" "$XDG_CONFIG_HOME"
+
+# i3
+rm -rf "$XDG_CONFIG_HOME/i3"
+ln -s "$DOTFILES/i3" "$XDG_CONFIG_HOME"
+
 # nvim   # should probably get back to vim
 mkdir -p "$XDG_CONFIG_HOME/nvim"
 mkdir -p "$XDG_CONFIG_HOME/nvim/undo"
@@ -14,13 +23,11 @@ ln -sf "$DOTFILES/nvim/init.vim" "$XDG_CONFIG_HOME/nvim"
 mkdir -p "$HOME/.vim"
 ln -sf "$DOTFILES/vimrc" "$HOME/.vim/vimrc"
 
-# X11
-rm -rf "$XDG_CONFIG_HOME/X11"
-ln -sf "$DOTFILES/X11" "$XDG_CONFIG_HOME"
+# lf
+# mkdir -p "$XDG_CONFIG_HOME/
+rm -rf "$XDG_CONFIG_HOME/lf"
+ln -sf "$DOTFILES/lf" "$XDG_CONFIG_HOME/lf"
 
-# i3
-rm -rf "$XDG_CONFIG_HOME/i3"
-ln -s "$DOTFILES/i3" "$XDG_CONFIG_HOME"
 
 # conky
 rm -rf "$XDG_CONFIG_HOME/conky"

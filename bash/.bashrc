@@ -133,9 +133,9 @@ set -o vi  # vi-like typing in READLINE
 LFCD="/home/iam28th/.config/lf/lfcd.sh"
 if [ -f "$LFCD" ]; then
     source "$LFCD"
+    bind '"\C-o":"lfcd\C-m"'  # bash
 fi
 
-bind '"\C-o":"lfcd\C-m"'  # bash
 
 
 # MIDNIGHT COMMANDER

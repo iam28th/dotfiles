@@ -10,6 +10,10 @@ mkdir -p "$XDG_CONFIG_HOME/nvim"
 mkdir -p "$XDG_CONFIG_HOME/nvim/undo"
 ln -sf "$DOTFILES/nvim/init.vim" "$XDG_CONFIG_HOME/nvim"
 
+# vim
+mkdir -p "$HOME/.vim"
+ln -sf "$DOTFILES/vimrc" "$HOME/.vim/vimrc"
+
 # X11
 rm -rf "$XDG_CONFIG_HOME/X11"
 ln -sf "$DOTFILES/X11" "$XDG_CONFIG_HOME"

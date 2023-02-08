@@ -24,7 +24,6 @@ mkdir -p "$HOME/.vim"
 ln -sf "$DOTFILES/vimrc" "$HOME/.vim/vimrc"
 
 # lf
-# mkdir -p "$XDG_CONFIG_HOME/
 rm -rf "$XDG_CONFIG_HOME/lf"
 ln -sf "$DOTFILES/lf" "$XDG_CONFIG_HOME/lf"
 

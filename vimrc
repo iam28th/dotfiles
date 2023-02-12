@@ -37,6 +37,9 @@ autocmd! bufwritepost .vimrc source %
 colorscheme default
 set number
 
+" Enable local .vimrc/.exrc
+set exrc
+
 set path=.,**
 " set noswapfile
 

@@ -33,6 +33,8 @@ let $RC="$HOME/.vim/vimrc"
 " automatic reloading of .vimrc
 autocmd! bufwritepost .vimrc source %
 
+set autowrite
+
 set number
 
 " Enable local .vimrc/.exrc
@@ -201,10 +203,11 @@ highlight VertSplit cterm=NONE
 " setlocal colorcolumn=79
 " set colorcolumn=79
 
-" ================
-" SYNTAX HIGHLIGHT
-" ================
+" ==========
+" APPEARENCE
+" ==========
 colorscheme default
 highlight ColorColumn ctermbg=1 guibg=lightgrey
 highlight FoldColumn ctermbg=233 ctermfg=196
 highlight Folded ctermbg=233 ctermfg=196
+highlight debugPC ctermbg=236

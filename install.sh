@@ -46,6 +46,9 @@ do
 done
 shopt -u dotglob
 
+# inputrc - everything that uses GNU readline
+ln -sf "$DOTFILES/inputrc" "$HOME/.inputrc"
+
 # zsh
 mkdir -p "$XDG_CONFIG_HOME/zsh"
 ln -sf "$DOTFILES/zsh/.zshenv" "$HOME"

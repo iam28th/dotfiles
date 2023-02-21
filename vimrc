@@ -33,8 +33,6 @@ let $RC="$HOME/.vim/vimrc"
 " automatic reloading of .vimrc
 autocmd! bufwritepost .vimrc source %
 
-" Appearence
-colorscheme default
 set number
 
 " Enable local .vimrc/.exrc
@@ -65,15 +63,36 @@ set pastetoggle=<f5>
 " Remove trailing spaces in the end of file upon w command
 autocmd BufWritePre * %s/\s\+$//e
 
-" ================
-" SYNTAX HIGHLIGHT
-" ================
-syntax on
-highlight VertSplit cterm=NONE
-" red column that marks maximal line size as per pep8
-" setlocal colorcolumn=79
-" set colorcolumn=79
-highlight ColorColumn ctermbg=1 guibg=lightgrey
+" ========
+" FOLDINDG
+" ========
+" set foldenable
+set foldmethod=syntax
+set foldlevel=5
+set foldcolumn=0
+set nofoldenable
+nnoremap zi :<C-u>call <SID>ToggleFoldColumn()<CR>zi
+nnoremap zo :<C-u>call <SID>SetFoldColumn()<CR>zo
+nnoremap zr :<C-u>call <SID>SetFoldColumn()<CR>zr
+nnoremap zm :<C-u>call <SID>SetFoldColumn()<CR>zm
+nnoremap zc :<C-u>call <SID>SetFoldColumn()<CR>zc
+nnoremap zO :<C-u>call <SID>SetFoldColumn()<CR>zO
+nnoremap zC :<C-u>call <SID>SetFoldColumn()<CR>zC
+nnoremap zM :<C-u>call <SID>SetFoldColumn()<CR>zM
+
+function! s:ToggleFoldColumn()
+    if &foldcolumn
+        setlocal foldcolumn=0
+    else
+        setlocal foldcolumn=3
+    endif
+endfunction
+
+function! s:SetFoldColumn()
+    if &foldcolumn == 0
+        setlocal foldcolumn=3
+    endif
+endfunction
 
 " ================
 " SEARCH & REPLACE
@@ -172,3 +191,20 @@ filetype plugin on
 autocmd BufNewFile *.c* 0r ~/.vim/templates/skeleton.cpp
 autocmd filetype cpp nnoremap <F9> :w <bar> !g++ % -o %:r -Wall<CR>
 autocmd filetype cpp nnoremap <F10> :!%:r<CR>
+
+" ================
+" SYNTAX HIGHLIGHT
+" ================
+syntax on
+highlight VertSplit cterm=NONE
+" red column that marks maximal line size as per pep8
+" setlocal colorcolumn=79
+" set colorcolumn=79
+
+" ================
+" SYNTAX HIGHLIGHT
+" ================
+colorscheme default
+highlight ColorColumn ctermbg=1 guibg=lightgrey
+highlight FoldColumn ctermbg=233 ctermfg=196
+highlight Folded ctermbg=233 ctermfg=196

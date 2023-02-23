@@ -30,4 +30,4 @@ export XDG_CONFIG_HOME="$HOME/.config"
 export DOTFILES="$HOME/dotfiles"
 
 export EDITOR=vim
-export CDPATH="$HOME:$HOME/BlueTide"
+# export CDPATH="$HOME:$HOME/BlueTide"

@@ -177,22 +177,30 @@ set hidden
 " in colon-commands expands %% into path for the current window's directory
 cnoremap <expr> %% getcmdtype() == ':' ? expand ('%:h').'/' : '%%'
 
+" function to open quickfix in current window
+function! OpenQuickfixHere() abort
+    copen
+    let bufn = bufnr('%')
+    let winn = winnr()
+    wincmd p
+    execute 'b'.bufn
+    execute winn.'close'
+endfunction
+
 " =======
 " PLUGINS
 " =======
 set nocompatible
 filetype plugin on
+packadd termdebug
 
-" ============
-" KEY MAPPINGS
-" ============
-"
-" ============
-" C++ SPEFIFIC
-" ============
-autocmd BufNewFile *.c* 0r ~/.vim/templates/skeleton.cpp
-autocmd filetype cpp nnoremap <F9> :w <bar> !g++ % -o %:r -Wall<CR>
-autocmd filetype cpp nnoremap <F10> :!%:r<CR>
+" ==============
+" C/C++ SPEFIFIC
+" ==============
+autocmd filetype c,h,cc,cpp,hpp nnoremap <C-j> :make <Bar> cwindow 10 <CR><CR><CR>
+autocmd filetype c,h,cc,cpp,hpp nnoremap <F10> :make clean<CR><CR><CR>
+autocmd filetype c,h,cc,cpp,hpp nnoremap <F9> :Termdebug <CR><C-w>2j<C-w>H<C-w>p
+autocmd FileType h,cc,cpp,hpp set keywordprg=cppman
 
 " ================
 " SYNTAX HIGHLIGHT
@@ -208,6 +216,8 @@ highlight VertSplit cterm=NONE
 " ==========
 colorscheme default
 highlight ColorColumn ctermbg=1 guibg=lightgrey
+highlight Search ctermbg=58
 highlight FoldColumn ctermbg=233 ctermfg=196
 highlight Folded ctermbg=233 ctermfg=196
 highlight debugPC ctermbg=236
+highlight QuickFixLine ctermbg=236

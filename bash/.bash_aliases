@@ -10,3 +10,5 @@ alias gc="git commit"
 alias ga="git add"
 alias gd="git diff"
 alias gl="git log"
+
+alias ytdl_audiobook='yt-dlp -x --audio-format mp3'

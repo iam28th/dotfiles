@@ -1,37 +1,42 @@
-*.foreground: #C6C6C6
-*.background: #1C1C1C
-*.cursorColor: #444444
+*.foreground:   #d8dee9
+*.background:   #1d1f21
+*.cursorColor:  #d8dee9
 
-! black 236 238
-*.color0: #303030
-*.color8: #444444
-! red 167
-*.color1: #d75f5f
-*.color9: #d75f5f
-! green 108
-*.color2: #87AF87
-*.color10: #87AF87
-! yellow 221
-*.color3: #ffd75f
-*.color11: #ffd75f
-! blue 110
-*.color4: #87afd7
-*.color12: #87afd7
-! magenta 146
-*.color5: #afafd7
-*.color13: #afafd7
-! cyan 75
-*.color6: #afd7ff
-*.color14: #afd7ff
-! white 239 15
-*.color7: #e4e4e4
-*.color15: #ffffff
+! black
+*.color0:       #2d2d2d
+*.color8:       #444444
 
-URxvt*font: xft:Inconsolata Nerd Mont Mono:style=Medium:size=12:antialias=true
-!urxvt.font: xft:Inconsolata Nerd Mont Mono:style=Medium:size=14:antialias=true
-!urxvt.font: 7x14
-URxvt*letterSpace: -1
-xft:symbola:size=10:minspace=False
+! red
+*.color1:       #ed0b0b
+*.color9:       #b55454
+
+! green
+*.color2:       #40a62f
+*.color10:      #78a670
+
+! yellow
+*.color3:       #f2e635
+*.color11:      #faf380
+
+! blue
+*.color4:       #327bd1
+*.color12:      #68a7d4
+
+! magenta
+*.color5:       #b30ad0
+*.color13:      #c583d0
+
+! cyan
+*.color6:       #32d0fc
+*.color14:      #8adaf1
+
+! white
+*.color7:       #555555
+*.color15:      #e0e3e7 *.color15: #ffffff
+
+URxvt*font: xft:JetBrains Mono:size=16:antialias=true:style=Book
+
+URxvt*letterSpace: 0
 
 URxvt*borderLess: false
 URxvt*externalBorder: 0
@@ -43,17 +48,3 @@ URxvt*saveLines: 5000
 ! disabling strange stuff bond to ctrl+shift
 URxvt.iso14755: false
 URxvt.iso14755_52: false
-
-
-!urxvt.perl-ext-common: default,font-size
-!URxvt.keysym.C-Up:     font-size:increase
-!URxvt.keysym.C-Down:   font-size:decrease
-!URxvt.keysym.C-S-Up:   font-size:incglobal
-!URxvt.keysym.C-S-Down: font-size:decglobal
-!URxvt.keysym.C-equal:  font-size:reset
-!URxvt.keysym.C-slash:  font-size:show
-!urxvt-font-resize
-!URxvt.keysym.Control-minus:     resize-font:smaller
-!URxvt.keysym.Control-plus:      resize-font:bigger
-!URxvt.keysym.Control-equal:     resize-font:reset
-!URxvt.keysym.Control-question:  resize-font:show

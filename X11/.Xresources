@@ -48,3 +48,5 @@ URxvt*saveLines: 5000
 ! disabling strange stuff bond to ctrl+shift
 URxvt.iso14755: false
 URxvt.iso14755_52: false
+
+urxvt.perl-ext-common: resize-font

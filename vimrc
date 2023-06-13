@@ -219,5 +219,5 @@ highlight ColorColumn ctermbg=1 guibg=lightgrey
 highlight Search ctermbg=58
 highlight FoldColumn ctermbg=233 ctermfg=196
 highlight Folded ctermbg=233 ctermfg=196
-highlight debugPC ctermbg=236
+highlight debugPC ctermbg=236 ctermfg=none
 highlight QuickFixLine ctermbg=236

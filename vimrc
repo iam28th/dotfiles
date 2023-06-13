@@ -197,7 +197,7 @@ packadd termdebug
 " ==============
 " C/C++ SPEFIFIC
 " ==============
-autocmd filetype c,h,cc,cpp,hpp nnoremap <C-j> :make <Bar> cwindow 10 <CR><CR><CR>
+autocmd filetype c,h,cc,cpp,hpp nnoremap <C-j> :make! <Bar> cwindow 10 <CR><CR><CR>
 autocmd filetype c,h,cc,cpp,hpp nnoremap <F10> :make clean<CR><CR><CR>
 autocmd filetype c,h,cc,cpp,hpp nnoremap <F9> :Termdebug <CR><C-w>2j<C-w>H<C-w>p
 autocmd FileType h,cc,cpp,hpp set keywordprg=cppman

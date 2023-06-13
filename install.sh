@@ -27,6 +27,9 @@ ln -sf "$DOTFILES/vimrc" "$HOME/.vim/vimrc"
 rm -rf "$XDG_CONFIG_HOME/lf"
 ln -sf "$DOTFILES/lf" "$XDG_CONFIG_HOME/lf"
 
+# newsboat
+mkdir -p "$XDG_CONFIG_HOME/newsboat"
+ln -sf "$DOTFILES/newsboat/config" "$XDG_CONFIG_HOME/newsboat"
 
 # conky
 rm -rf "$XDG_CONFIG_HOME/conky"

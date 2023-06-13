@@ -1,0 +1,18 @@
+datetime-format "%y/%m/%d"
+
+# bind keys - vim style
+bind-key j down
+bind-key k up
+bind-key l open
+bind-key h quit
+bind-key ^D pagedown
+bind-key ^U pageup
+bind-key g home
+bind-key G end
+bind-key ' select-tag
+
+include /usr/share/doc/newsboat/contrib/colorschemes/kinda-maia
+
+color listnormal cyan default
+color listnormal_unread blue default
+color info red black bold

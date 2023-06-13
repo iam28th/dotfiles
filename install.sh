@@ -23,6 +23,10 @@ ln -sf "$DOTFILES/nvim/init.vim" "$XDG_CONFIG_HOME/nvim"
 mkdir -p "$HOME/.vim"
 ln -sf "$DOTFILES/vimrc" "$HOME/.vim/vimrc"
 
+# cmus
+mkdir -p "$XDG_CONFIG_HOME/cmus"
+ln -sf "$DOTFILES/cmus/rc" "$XDG_CONFIG_HOME/cmus/rc"
+
 # lf
 rm -rf "$XDG_CONFIG_HOME/lf"
 ln -sf "$DOTFILES/lf" "$XDG_CONFIG_HOME/lf"

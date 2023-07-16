@@ -214,7 +214,11 @@ highlight VertSplit cterm=NONE
 " ==========
 " APPEARENCE
 " ==========
-colorscheme habamax
+try
+    colorscheme habamax
+catch /.*/
+    colorscheme slate
+endtry
 highlight ColorColumn ctermbg=1 guibg=lightgrey
 highlight Search ctermbg=58
 highlight FoldColumn ctermbg=233 ctermfg=196

@@ -12,7 +12,22 @@ alias gd="git diff"
 alias gl="git log"
 
 alias ytdl_audiobook='yt-dlp -x --audio-format mp3'
+
 if [[ "$HOSTNAME" == VARN ]]
 then
     alias ssc_connect='ssh -l bio001 192.168.218.10'
+fi
+
+if [[ "$HOSTNAME" == VARN3 ]]
+then
+    check_ipython()
+    {
+        python_prefix=$(python <<< 'import sys; print(sys.prefix.split("/")[-1])')
+        if [[ $python_prefix == usr ]]
+        then
+            source $HOME/BlueTide/ed/bin/activate
+        fi
+        ipython
+    }
+    alias ipython=check_ipython
 fi

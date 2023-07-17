@@ -2,8 +2,6 @@
 
 if xsel -h > /dev/null; then
 	echo $* | xsel -b
-else 
+else
 	echo $* | xclip -sel c
 fi
-
-

@@ -185,3 +185,6 @@ else
 fi
 unset __conda_setup
 # <<< conda initialize <<<
+
+
+export PATH=$PATH:/home/iam28th/src/sratoolkit.3.0.5-ubuntu64/bin

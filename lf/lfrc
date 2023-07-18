@@ -1,0 +1,9 @@
+# set icons
+cmd copy_resolve ${{
+    readlink -f "$f" | tr -d '\n' | xclip -selection clipboard
+}}
+cmd copy_nonresolve ${{
+    realpath -s "$f" | tr -d '\n' | xclip -selection clipboard
+}}
+map xf :copy_resolve
+map xs :copy_nonresolve

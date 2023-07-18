@@ -188,3 +188,8 @@ unset __conda_setup
 
 
 export PATH=$PATH:/home/iam28th/src/sratoolkit.3.0.5-ubuntu64/bin
+
+if [[ "$HOSTNAME" == VARN ]]
+then
+    export SSC="bio001@192.168.218.10"
+fi

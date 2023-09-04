@@ -32,4 +32,7 @@ export XDG_CONFIG_HOME="$HOME/.config"
 export DOTFILES="$HOME/dotfiles"
 
 export EDITOR=vim
-# export CDPATH="$HOME:$HOME/BlueTide"
+
+if [ -f ~/dotfiles/bash/scripts/git-completion.bash ]; then
+  . ~/dotfiles/bash/scripts/git-completion.bash
+fi

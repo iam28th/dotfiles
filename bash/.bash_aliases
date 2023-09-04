@@ -1,4 +1,4 @@
-alias hoot="aplay ~/downfiles/misc/hoot-hoot.wav"
+alias hoot="aplay ~/dotfiles/misc/hoot.wav"
 
 alias ?=duck
 alias ??=google

@@ -15,7 +15,7 @@ alias ytdl_audiobook='yt-dlp -x --audio-format mp3'
 
 if [[ "$HOSTNAME" == VARN ]]
 then
-    alias ssc_connect='ssh -l bio001 192.168.218.10'
+    source $HOME/.bash_alias_ssc
 fi
 
 if [[ "$HOSTNAME" == VARN3 ]]

@@ -1,4 +1,6 @@
-# set icons
+set previewer ~/.config/lf/preview
+set preview true
+
 cmd copy_resolve ${{
     readlink -f "$f" | tr -d '\n' | xclip -selection clipboard
 }}

@@ -145,27 +145,6 @@ if [ -f "$LFCD" ]; then
 fi
 
 
-
-# MIDNIGHT COMMANDER
-# ==================
-
-# exit to cwd
-alias mc="source /usr/share/mc/bin/mc-wrapper.sh"
-
-# no lock when open files from mcj
-# export MC_XDG_OPEN='nohup xdg-open "$@" &'
-# doesn't seem to work atm
-# owl sound for notification
-alias hoot="aplay ~iam28th/Music/hoot-hoot.wav"
-
-alias wstart="
-date
-sleep 1h && hoot"
-
-alias bstart="
-date
-sleep 10m && hoot"
-
 # bandcampdl shortcut
 alias bcdl='python ~/src/bandcampdl/bandcampdl.py'
 

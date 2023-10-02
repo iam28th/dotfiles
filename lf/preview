@@ -1,0 +1,17 @@
+#!/bin/bash
+
+handle() {
+	if [ -f "$1" ];
+	then
+        highlight "$1" -O ansi --force | nl --body-numbering=a --number-format rn
+	fi
+}
+
+case "$1" in
+    *.pdf) pdftotext -f 1 -l 1 "$1" - | fold ;;
+    *.tar) tar tf "$1" ;;
+    *.gz) gzip --list "$1" ;;
+    *.zip) zipinfo -2 -h "$1" ;;
+    *.mp3 | *.MP3 | *.ogg | *.jpg | *.jpeg | *.png) mediainfo "$1" ;;
+    *) handle "$1" ;;
+esac

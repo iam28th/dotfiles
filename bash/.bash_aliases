@@ -9,6 +9,9 @@ alias gs="git status"
 alias gc="git commit"
 alias ga="git add"
 alias gd="git diff"
+alias gdt="git difftool"
+alias gmt="git mergetool"
+alias gb="git branch"
 alias gl="git log"
 
 alias ytdl_audiobook='yt-dlp -x --audio-format mp3'

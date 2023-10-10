@@ -12,7 +12,7 @@ case "$1" in
     *.tar) tar tf "$1" ;;
     *.gz) gzip --list "$1" ;;
     *.zip) zipinfo -2 -h "$1" ;;
-    *.mp3 | *.MP3 | *.ogg | *.jpg | *.jpeg | *.png) mediainfo "$1" ;;
+    *.mp3 | *.MP3 | *.ogg | *.jpg | *.jpeg | *.png | *.avi | *.mkv) mediainfo "$1" ;;
     *.o) readelf -h "$1" ;;
     *.a) ar -t "$1" ;;
     *) handle "$1" ;;

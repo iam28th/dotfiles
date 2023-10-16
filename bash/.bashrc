@@ -130,12 +130,9 @@ fi
 # ============ User Added ====================
 # ============================================
 
-# export PATH=~/Lixoft/MonolixSuite2021R1/bin:"$PATH"
-# export PATH=~/bin/SPAdes-3.15.4-Linux/bin:"$PATH"
-
 stty -ixon  # disbling freezing terminal by pressing Ctr + S
-
 set -o vi  # vi-like typing in READLINE
+shopt -s autocd  # allows omiting cd command
 
 # ========== lf ============
 LFCD="/home/iam28th/.config/lf/lfcd.sh"
@@ -148,25 +145,6 @@ fi
 # bandcampdl shortcut
 alias bcdl='python ~/src/bandcampdl/bandcampdl.py'
 
-[ -f "/home/iam28th/.ghcup/env" ] && source "/home/iam28th/.ghcup/env" # ghcup-env
-
-# >>> conda initialize >>>
-# !! Contents within this block are managed by 'conda init' !!
-__conda_setup="$('/home/iam28th/miniconda3/bin/conda' 'shell.bash' 'hook' 2> /dev/null)"
-if [ $? -eq 0 ]; then
-    eval "$__conda_setup"
-else
-    if [ -f "/home/iam28th/miniconda3/etc/profile.d/conda.sh" ]; then
-        . "/home/iam28th/miniconda3/etc/profile.d/conda.sh"
-    else
-        export PATH="/home/iam28th/miniconda3/bin:$PATH"
-    fi
-fi
-unset __conda_setup
-# <<< conda initialize <<<
-
-
-export PATH=$PATH:/home/iam28th/src/sratoolkit.3.0.5-ubuntu64/bin
 
 if [[ "$HOSTNAME" == VARN ]]
 then

@@ -149,8 +149,6 @@ endfunction
 nnoremap & :&&<CR>
 xnoremap & :&&<CR>
 
-
-
 " ============
 " РУССКИЙ ЯЗЫК
 " ============
@@ -233,3 +231,12 @@ highlight FoldColumn ctermbg=233 ctermfg=196
 highlight Folded ctermbg=233 ctermfg=196
 highlight debugPC ctermbg=236 ctermfg=none
 highlight QuickFixLine ctermbg=9
+
+" ====
+" MISC
+" ====
+
+" Ctrl+s to ender shell from any mode
+noremap  <silent> <C-S>  :sh<CR>
+vnoremap <silent> <C-S> <C-C>:sh<CR>
+inoremap <silent> <C-S> <C-O>:sh<CR>

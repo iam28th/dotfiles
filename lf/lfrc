@@ -7,5 +7,8 @@ cmd copy_resolve ${{
 cmd copy_nonresolve ${{
     realpath -s "$f" | tr -d '\n' | xclip -selection clipboard
 }}
+
 map xf :copy_resolve
 map xs :copy_nonresolve
+
+map <c-s> $bash

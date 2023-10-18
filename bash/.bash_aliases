@@ -15,6 +15,7 @@ alias gb="git branch"
 alias gl="git log"
 
 alias ytdl_audiobook='yt-dlp -x --audio-format mp3'
+alias ytdl_bancdamp='yt-dlp --format mp3-128'
 
 if [[ "$HOSTNAME" == VARN ]]
 then

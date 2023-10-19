@@ -14,6 +14,8 @@ alias gmt="git mergetool"
 alias gb="git branch"
 alias gl="git log"
 
+alias gcc_flags="readelf -p .GCC.command.line"
+
 alias ytdl_audiobook='yt-dlp -x --audio-format mp3'
 
 if [[ "$HOSTNAME" == VARN ]]

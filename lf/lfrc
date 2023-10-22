@@ -1,6 +1,8 @@
 set previewer ~/.config/lf/preview
 set preview true
 
+set scrolloff 3
+
 cmd copy_resolve ${{
     readlink -f "$f" | tr -d '\n' | xclip -selection clipboard
 }}

@@ -1,0 +1,5 @@
+# programs which I want to show in dmenu_run
+# (requires to sligthly modify dmenu_path)
+obsidian
+brave
+qbittorrent

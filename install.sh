@@ -14,6 +14,9 @@ ln -sf "$DOTFILES/X11" "$XDG_CONFIG_HOME"
 rm -rf "$XDG_CONFIG_HOME/i3"
 ln -s "$DOTFILES/i3" "$XDG_CONFIG_HOME"
 
+# dmenu
+ln -sf "$DOTFILES/dmenu/dmenu_path" "$HOME/bin"
+
 # nvim   # should probably get back to vim
 mkdir -p "$XDG_CONFIG_HOME/nvim"
 mkdir -p "$XDG_CONFIG_HOME/nvim/undo"
@@ -99,9 +102,11 @@ ln -sf "$DOTFILES/yt-dlp/config" "$XDG_CONFIG_HOME/yt-dlp"
 mkdir -p "$XDG_CONFIG_HOME/zathura"
 ln -sf "$DOTFILES/zathura/zathurarc" "$XDG_CONFIG_HOME/zathura"
 
+# TODO: select .sh files with wildcard at once
 # misc scripts
 ln -sf "$DOTFILES/bash/scripts/path.sh" "$HOME/bin/path"
 ln -sf "$DOTFILES/bash/scripts/cl.sh" "$HOME/bin/cl"
+ln -sf "$DOTFILES/bash/scripts/backup.sh" "$HOME/bin/backup"
 ln -sf "$DOTFILES/bash/scripts/passmenu" "$HOME/bin/passmenu"
 
 # urxvt extensions

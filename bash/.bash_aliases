@@ -1,5 +1,8 @@
 alias hoot="aplay ~/dotfiles/misc/hoot.wav"
 
+alias shutdown="sudo shutdown"
+alias reboot="sudo reboot"
+
 alias ?=duck
 alias ??=google
 

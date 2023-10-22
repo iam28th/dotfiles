@@ -236,6 +236,9 @@ highlight QuickFixLine ctermbg=9
 " MISC
 " ====
 
+" Make Y behave like the other capital letters D and C (yank til end)
+nnoremap Y y$
+
 " Ctrl+s to ender shell from any mode
 noremap  <silent> <C-S>  :sh<CR>
 vnoremap <silent> <C-S> <C-C>:sh<CR>

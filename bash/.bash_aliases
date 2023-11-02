@@ -11,6 +11,7 @@ alias ta="tmux attach"
 alias gs="git status"
 alias gc="git commit"
 alias ga="git add"
+alias gapp="find . -name '*.cpp' -or -name '*.h' -or -name '*.c' | xargs git add"  # add all files in cpp project
 alias gd="git diff"
 alias gdt="git difftool"
 alias gmt="git mergetool"

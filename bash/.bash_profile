@@ -27,11 +27,15 @@ if [ -d "$HOME/.local/bin" ] ; then
 fi
 
 export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:/usr/local/lib"
-
 export XDG_CONFIG_HOME="$HOME/.config"
 export DOTFILES="$HOME/dotfiles"
-
 export EDITOR=vim
+
+sra_path="$HOME/bin/sratoolkit/bin"
+if [ -d "$sra_path" ] ; then
+    PATH="$PATH:$sra_path"
+fi
+
 
 if [ -f ~/dotfiles/bash/scripts/git-completion.bash ]; then
   . ~/dotfiles/bash/scripts/git-completion.bash

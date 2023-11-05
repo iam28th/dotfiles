@@ -3,6 +3,8 @@ alias hoot="aplay ~/dotfiles/misc/hoot.wav"
 alias shutdown="sudo shutdown"
 alias reboot="sudo reboot"
 
+alias info="info --vi-keys"
+
 alias ?=duck
 alias ??=google
 

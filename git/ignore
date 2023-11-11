@@ -1,0 +1,6 @@
+tags
+*.swp
+*.bckp
+*.exrc
+*.o
+tmp*

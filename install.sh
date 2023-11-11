@@ -18,7 +18,8 @@ ln -s "$DOTFILES/i3" "$XDG_CONFIG_HOME"
 ln -sf "$DOTFILES/dmenu/dmenu_path" "$HOME/bin"
 
 # git
-ln -sf "$DOTFILES/git/gitconfig" "$HOME/.gitconfig"
+rm -rf "$XDG_CONFIG_HOME/git"
+ln -sf "$DOTFILES/git/" "$XDG_CONFIG_HOME"
 
 # nvim   # should probably get back to vim
 mkdir -p "$XDG_CONFIG_HOME/nvim"

@@ -1,17 +1,20 @@
 #!/bin/sh
 #
-# modified to use only specified binaries
+# modified to use only specified executables
 #
 
 cachedir="${XDG_CACHE_HOME:-"$HOME/.cache"}"
 cache="$cachedir/dmenu_run"
+execs="$HOME/dotfiles/dmenu/execs_for_dmenu.txt"
+
 
 [ ! -e "$cachedir" ] && mkdir -p "$cachedir"
 
 IFS=:
-if stest -dqr -n "$cache" $PATH; then
-	# stest -flx $PATH | sort -u | tee "$cache"
-	stest -flx $PATH | grep -w -f "$HOME/dotfiles/dmenu/execs_for_dmenu.txt" | sort -u | tee "$cache"
+# if stest -dqr -n "$cache" $PATH; then
+#   stest -flx $PATH | sort -u | tee "$cache"
+if stest -qr -n "$cache" $PATH $execs; then
+	stest -flx $PATH | grep -w -f "$execs" | sort -u | tee "$cache"
 else
 	cat "$cache"
 fi

@@ -17,6 +17,9 @@ ln -s "$DOTFILES/i3" "$XDG_CONFIG_HOME"
 # dmenu
 ln -sf "$DOTFILES/dmenu/dmenu_path" "$HOME/bin"
 
+# git
+ln -sf "$DOTFILES/git/gitconfig" "$HOME/.gitconfig"
+
 # nvim   # should probably get back to vim
 mkdir -p "$XDG_CONFIG_HOME/nvim"
 mkdir -p "$XDG_CONFIG_HOME/nvim/undo"
@@ -112,16 +115,6 @@ ln -sf "$DOTFILES/bash/scripts/passmenu" "$HOME/bin/passmenu"
 # urxvt extensions
 rm -rf "$HOME/.urxvt/ext"
 ln -sf "$DOTFILES/urxvt/ext" "$HOME/.urxvt/ext"
-
-
-# bash
-shopt -s dotglob
-for f in "$DOTFILES/bash/"*
-do
-	if [[ -f "$f" ]]; then
-	    ln -sf "$f" "$HOME"
-	fi
-done
 
 # Wallpapers
 mkdir -p "$HOME/Pictures"

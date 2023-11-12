@@ -89,13 +89,14 @@ ln -sf "$DOTFILES/lynx/scripts/"* "$HOME/bin"
 
 # tmux
 TMUX_VERSION="$(tmux -V | cut -d ' ' -f 2 | head -c3)"
-echo "tmux is $TMUX_VERSION"
-if [[ $(echo "$TMUX_VERSION < 3.1" | bc) ]]
+echo "tmux: v $TMUX_VERSION"
+if [[ "$TMUX_VERSION" < "3.1" ]]
 then
+    echo "tmux: linking conf file"
     ln -sf "$DOTFILES/tmux/tmux.conf" "$HOME/.tmux.conf"
 else
-    # mkdir -p "$XDG_CONFIG_HOME/tmux"
-    ln -sf "$DOTFILES/tmux" "$XDG_CONFIG_HOME/tmux"
+    echo "tmux: linking folder"
+    ln -sf "$DOTFILES/tmux" "$XDG_CONFIG_HOME"
 fi
 
 # yt-dlp

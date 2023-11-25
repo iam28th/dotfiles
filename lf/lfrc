@@ -14,3 +14,13 @@ map xf :copy_resolve
 map xs :copy_nonresolve
 
 map <c-s> $bash
+
+cmd bulkrename ${{
+    clear
+    qmv -d $fx
+    lf -remote "send $id unselect"
+}}
+
+map R bulkrename
+
+set period 1

@@ -113,6 +113,7 @@ ln -sf "$DOTFILES/bash/scripts/path.sh" "$HOME/bin/path"
 ln -sf "$DOTFILES/bash/scripts/cl.sh" "$HOME/bin/cl"
 ln -sf "$DOTFILES/bash/scripts/backup.sh" "$HOME/bin/backup"
 ln -sf "$DOTFILES/bash/scripts/passmenu" "$HOME/bin/passmenu"
+ln -sf "$DOTFILES/scripts/bcdl.py" "$HOME/bin/bcdl"
 
 # urxvt extensions
 rm -rf "$HOME/.urxvt/ext"

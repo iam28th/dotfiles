@@ -148,13 +148,3 @@ if [ -f "$LFCD" ]; then
     source "$LFCD"
     bind '"\C-o":"lfcd\C-m"'  # bash
 fi
-
-
-# bandcampdl shortcut
-alias bcdl='python ~/src/bandcampdl/bandcampdl.py'
-
-
-if [[ "$HOSTNAME" == VARN ]]
-then
-    export SSC="bio001@192.168.218.10"
-fi

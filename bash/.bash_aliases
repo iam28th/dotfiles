@@ -24,7 +24,7 @@ alias gl="git log"
 alias gcc_flags="readelf -p .GCC.command.line"
 
 alias ytdl_audiobook='yt-dlp -x --audio-format mp3'
-alias ytdl_bancdamp='yt-dlp --format mp3-128'
+# alias ytdl_bancdamp='yt-dlp --format mp3-128'
 
 if [[ "$HOSTNAME" == VARN ]]
 then

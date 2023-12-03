@@ -33,13 +33,10 @@ class AlbumParser(HTMLParser):
             self.album_title = data['albumRelease'][0]['name']
 
 
+logging.basicConfig(level=logging.INFO, format='%(message)s...')
+LOGGER = logging.getLogger()
 
-
-if __name__ == '__main__':
-    logging.basicConfig(level=logging.INFO, format='%(message)s...')
-    LOGGER = logging.getLogger()
-
-    link = sys.argv[1]
+def download_album(link):
     LOGGER.info("Opening url: " + link)
     parser = AlbumParser()
     with request.urlopen(link) as req:
@@ -55,3 +52,8 @@ if __name__ == '__main__':
 
     LOGGER.info("Setting tags (id3)")
     sp.run(['id3', '-a', parser.artist, '-l', parser.album_title, '-y', parser.year, '*'], cwd=folder)
+
+
+if __name__ == '__main__':
+    for link in sys.argv[1:]:
+        download_album(link)

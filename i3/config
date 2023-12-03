@@ -193,10 +193,10 @@ bindsym $mod+r mode "resize"
 bindsym --release Print exec "maim -s | xclip -selection clipboard -t image/png"
 exec "feh --bg-scale --randomize $HOME/Pictures/Wallpapers &"
 # TODO: check if polybar exists...
-# exec_always --no-startup-id $HOME/.config/polybar/launch.sh
-bar {
-    status_command i3status
-}
+exec_always --no-startup-id $HOME/.config/polybar/launch.sh
+# bar {
+#     status_command i3status
+# }
 
 # COLORS
 # class                 border  backgr. text    indicator child_border

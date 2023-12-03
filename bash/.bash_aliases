@@ -23,6 +23,9 @@ alias gl="git log"
 
 alias gcc_flags="readelf -p .GCC.command.line"
 
+alias cmus='PS1=$(ps1addsuf cmus); screen -q -r -D cmus || screen -S cmus $(which --skip-alias cmus)'
+alias cm='PS1=$(ps1addsuf cmus); screen -q -r -D cmus || screen -S cmus $(which --skip-alias cmus)'
+
 alias ytdl_audiobook='yt-dlp -x --audio-format mp3'
 # alias ytdl_bancdamp='yt-dlp --format mp3-128'
 

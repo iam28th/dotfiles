@@ -1,1 +1,18 @@
 colorscheme solarized-dark
+
+# lf-like movement
+unbind -f common h
+unbind -f common l
+unbind browser h
+unbind -f browser j
+unbind -f browser k
+bind browser h browser-up
+bind common l win-activate
+
+set format_current=  %a - %t %= %d 
+# do not display track number
+# (as I'm too lazy to manually set it)
+set format_trackwin=  %t %= %d 
+set format_playlist=  %a - %t %= %d 
+
+bind -f common ^S shell screen -d cmus

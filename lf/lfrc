@@ -15,9 +15,33 @@ map xs :copy_nonresolve
 
 map <c-s> $bash
 
+# probably not very safe...
 cmd bulkrename ${{
     clear
-    qmv -d $fx
+
+    tf=$(mktemp)
+    tf_mv=$(mktemp)
+
+    awk '
+        function basename(file) {
+            sub(".*/", "", file)
+                return file
+        }
+
+        { printf("%s\t\t%s\n", basename($0), basename($0)) }
+    ' <<< $fx > "$tf"
+
+    vim "$tf"
+
+    awk -v FS='\t\t' '
+    NF  {
+        printf("mv -i \"%s\" \"%s\"\n", $1, $2)
+    }' < "$tf" > "$tf_mv"
+
+    bash "$tf_mv"
+
+    rm "$tf" "$tf_mv"
+
     lf -remote "send $id unselect"
 }}
 

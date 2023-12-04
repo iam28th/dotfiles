@@ -49,6 +49,9 @@ ln -sf "$DOTFILES/conky" "$XDG_CONFIG_HOME"
 # polybar
 rm -rf "$XDG_CONFIG_HOME/polybar"
 ln -s "$DOTFILES/polybar" "$XDG_CONFIG_HOME"
+BAT=$(ls /sys/class/power_supply/ | grep BAT)
+sed "s/TEMPLATE_BAT/$BAT/" "$XDG_CONFIG_HOME/polybar/config_template.ini" > "$XDG_CONFIG_HOME/polybar/config.ini"
+
 
 # bash
 shopt -s dotglob

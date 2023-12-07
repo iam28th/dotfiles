@@ -20,6 +20,8 @@ alias gdt="git difftool"
 alias gmt="git mergetool"
 alias gb="git branch"
 alias gl="git log"
+alias gdesc='git describe --tag'
+alias gcb='git checkout -'
 
 alias gcc_flags="readelf -p .GCC.command.line"
 

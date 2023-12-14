@@ -14,8 +14,9 @@ call plug#begin()
 "   - e.g. `call plug#begin('~/.vim/plugged')`
 "   - Avoid using standard Vim directory names like 'plugin'
 
-" Make sure you use single quotes
+Plug 'https://github.com/tpope/vim-fugitive'
 
+" Make sure you use single quotes
 " Shorthand notation; fetches https://github.com/junegunn/vim-easy-align
 " Plug 'https://github.com/LukeGoodsell/nextflow-vim'
 " Plug 'vlime/vlime', {'rtp': 'vim/'}

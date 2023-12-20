@@ -6,3 +6,4 @@ brave
 qbittorrent
 lru
 lsr
+viber

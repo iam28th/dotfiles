@@ -204,10 +204,32 @@ packadd termdebug
 " ==============
 " C/C++ SPEFIFIC
 " ==============
+" TODO: move to separate file
 autocmd filetype c,h,cc,cpp,hpp nnoremap <C-j> :make! <Bar> cwindow 10 <CR><CR><CR>
 autocmd filetype c,h,cc,cpp,hpp nnoremap <F10> :make clean<CR><CR><CR>
 autocmd filetype c,h,cc,cpp,hpp nnoremap <F9> :Termdebug <CR><C-w>2j<C-w>H<C-w>p
 autocmd FileType h,cc,cpp,hpp set keywordprg=cppman
+
+function! HeaderToggle(ext)
+    let filename = expand("%:t")
+    if filename =~ $".{a:ext}"
+        let header_name = expand("%:r") .. ".h"
+        if filereadable(header_name)
+            execute $"e {header_name}"
+        else
+            echo "HeaderToggle: " .. header_name .. " does not exist"
+        endif
+    else
+        let source_name = expand("%:r") .. "." .. a:ext
+        if filereadable(source_name)
+            execute $"e {source_name}"
+        else
+            echo "HeaderToggle: " .. source_name .. " does not exist"
+        endif
+    endif
+endfunction
+autocmd filetype cpp map <F4> :call HeaderToggle("cpp")<CR>
+autocmd filetype c map <F4> :call HeaderToggle("c")<CR>
 
 " ================
 " SYNTAX HIGHLIGHT

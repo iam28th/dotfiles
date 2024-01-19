@@ -32,7 +32,8 @@
 
 ! white
 *.color7:       #555555
-*.color15:      #e0e3e7 *.color15: #ffffff
+*.color15:      #e0e3e7
+! *.color15:      #e0e3e7 *.color15: #ffffff
 
 URxvt*font: xft:JetBrains Mono:size=14:antialias=true:style=Book
 

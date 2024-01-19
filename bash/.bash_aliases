@@ -8,12 +8,14 @@ alias info="info --vi-keys"
 alias ?=duck
 alias ??=google
 
+alias tm="tmux"
+alias tmu="tmux"
 alias ta="tmux attach"
 
 alias gs="git status"
 alias gc="git commit"
 alias ga="git add"
-alias gapp="find . -name '*.cpp' -or -name '*.h' -or -name '*.c' -or -name 'Makefile' | xargs git add"  # add all files in c++ project
+alias gapp="find . -name '*.cpp' -or -name '*.h' -or -name '*.c' -or | xargs git add"  # add all files in c++ project
 alias gapy="find . -name '*.py' | xargs git add"  # add all files in python project
 alias gd="git diff"
 alias gdt="git difftool"

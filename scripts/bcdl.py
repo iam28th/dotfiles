@@ -13,6 +13,7 @@ import subprocess as sp
 from urllib import request
 from html.parser import HTMLParser
 
+
 class AlbumParser(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -33,6 +34,9 @@ class AlbumParser(HTMLParser):
             self.album_title = data['albumRelease'][0]['name']
 
 
+GENRE = "Dungeon Synth"
+
+
 logging.basicConfig(level=logging.INFO, format='%(message)s...')
 LOGGER = logging.getLogger()
 
@@ -51,8 +55,8 @@ def download_album(link):
     sp.run(f"yt-dlp --format mp3-128 {link}", shell=True, cwd=folder)
 
     LOGGER.info("Setting tags (id3)")
-    sp.run(['id3', '-a', parser.artist, '-l', parser.album_title, '-y', parser.year, '*'], cwd=folder)
-
+    sp.run(['id3', '-3', '-a', parser.artist, '-l', parser.album_title, '-y', parser.year, '-g', GENRE '*'], cwd=folder)
+    sp.run(['id3', '-3', '-m', '%a - %t.mp3'], cwd=folder)
 
 if __name__ == '__main__':
     for link in sys.argv[1:]:

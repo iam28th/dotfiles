@@ -122,6 +122,10 @@ ln -sf "$DOTFILES/scripts/bcdl.py" "$HOME/bin/bcdl"
 rm -rf "$HOME/.urxvt/ext"
 ln -sf "$DOTFILES/urxvt/ext" "$HOME/.urxvt/ext"
 
+# python
+mkdir -p "$XDG_CONFIG_HOME/python"
+ln -sf "$DOTFILES/python/ruff.toml" "$XDG_CONFIG_HOME/python"
+
 # Wallpapers
 mkdir -p "$HOME/Pictures"
 ln -sf "$DOTFILES/Wallpapers" "$HOME/Pictures/"

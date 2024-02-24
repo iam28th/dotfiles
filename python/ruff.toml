@@ -1,0 +1,6 @@
+[lint]
+    extend-select = ['N', 'I']
+    fixable = ['I']
+
+[format]
+    quote-style = "double"

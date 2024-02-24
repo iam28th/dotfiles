@@ -7,7 +7,7 @@ endif
 
 call plug#begin()
 " The default plugin directory will be as follows:
-"   - Vim (Linux/macOS): '~/.vim/plugged'
+"   - Vim (Linux/macOS): '~/.vim/pluggedg
 "   - Vim (Windows): '~/vimfiles/plugged'
 "   - Neovim (Linux/macOS/Windows): stdpath('data') . '/plugged'
 " You can specify a custom plugin directory by passing it as the argument
@@ -201,10 +201,10 @@ set nocompatible
 filetype plugin on
 packadd termdebug
 
+" TODO: move language-specific settings to sep. files
 " ==============
 " C/C++ SPEFIFIC
 " ==============
-" TODO: move to separate file
 autocmd filetype c,h,cc,cpp,hpp nnoremap <C-j> :make! <Bar> cwindow 10 <CR><CR><CR>
 autocmd filetype c,h,cc,cpp,hpp nnoremap <F10> :make clean<CR><CR><CR>
 autocmd filetype c,h,cc,cpp,hpp nnoremap <F9> :Termdebug <CR><C-w>2j<C-w>H<C-w>p
@@ -230,6 +230,18 @@ function! HeaderToggle(ext)
 endfunction
 autocmd filetype cpp map <F4> :call HeaderToggle("cpp")<CR>
 autocmd filetype c map <F4> :call HeaderToggle("c")<CR>
+
+" ===============
+" PYTHON SPECIFIC
+" ===============
+function! RuffFormat()
+    " let l:formatdiff = 1
+    " execute 'silent !ruff format % > /dev/null'
+    execute 'silent !ruff format --config ~/.config/python/ruff.toml % > /dev/null'
+    execute 'silent !ruff check --select I --fix % > /dev/null'
+    execute 'edit'
+endfunction
+autocmd BufWritePost *.py call RuffFormat()
 
 " ================
 " SYNTAX HIGHLIGHT

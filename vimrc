@@ -235,13 +235,14 @@ autocmd filetype c map <F4> :call HeaderToggle("c")<CR>
 " PYTHON SPECIFIC
 " ===============
 function! RuffFormat()
-    " let l:formatdiff = 1
-    " execute 'silent !ruff format % > /dev/null'
     execute 'silent !ruff format --config ~/.config/python/ruff.toml % > /dev/null'
     execute 'silent !ruff check --select I --fix % > /dev/null'
     execute 'edit'
 endfunction
 autocmd BufWritePost *.py call RuffFormat()
+autocmd filetype python set errorformat=%f:%l:%c:\ %m
+autocmd filetype python set makeprg=ruff\ check\ --config\ ~/.config/python/ruff.toml
+autocmd filetype python nnoremap <C-j> :make! <Bar> cwindow 10 <CR><CR><CR>
 
 " ================
 " SYNTAX HIGHLIGHT

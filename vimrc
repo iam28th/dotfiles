@@ -16,6 +16,13 @@ call plug#begin()
 
 Plug 'https://github.com/tpope/vim-fugitive'
 
+Plug 'https://github.com/preservim/vim-indent-guides'
+autocmd VimEnter,Colorscheme * :hi IndentGuidesOdd  guibg=red   ctermbg=8
+autocmd VimEnter,Colorscheme * :hi IndentGuidesEven guibg=green ctermbg=0
+let g:indent_guides_guide_size = 1
+let g:indent_guides_start_level = 2
+let g:indent_guides_auto_colors = 0
+
 " Make sure you use single quotes
 " Shorthand notation; fetches https://github.com/junegunn/vim-easy-align
 " Plug 'https://github.com/LukeGoodsell/nextflow-vim'
@@ -235,14 +242,18 @@ autocmd filetype c map <F4> :call HeaderToggle("c")<CR>
 " PYTHON SPECIFIC
 " ===============
 function! RuffFormat()
-    execute 'silent !ruff format --config ~/.config/python/ruff.toml % > /dev/null'
-    execute 'silent !ruff check --select I --fix % > /dev/null'
+    execute 'silent !ruff format --config ~/.config/python/ruff.toml % > /dev/null 2>&1'
+    execute 'silent !ruff check --select I --fix % > /dev/null 2>&1'
     execute 'edit'
 endfunction
 autocmd BufWritePost *.py call RuffFormat()
-autocmd filetype python set errorformat=%f:%l:%c:\ %m
-autocmd filetype python set makeprg=ruff\ check\ --config\ ~/.config/python/ruff.toml
+autocmd filetype python setlocal errorformat=error:\ Failed\ to\ parse\ %f:%l:%c:\ %m,%f:%l:%c:\ %m
+" autocmd filetype python setlocal errorformat=%-G%.%#
+"error: Failed to parse C_fileFormatting.py|22 col 16| Unexpected token ')'
+
+autocmd filetype python setlocal makeprg=ruff\ check\ --config\ ~/.config/python/ruff.toml\ %
 autocmd filetype python nnoremap <C-j> :make! <Bar> cwindow 10 <CR><CR><CR>
+autocmd filetype python set foldmethod=indent
 
 " ================
 " SYNTAX HIGHLIGHT
@@ -257,7 +268,8 @@ highlight VertSplit cterm=NONE
 " APPEARENCE
 " ==========
 try
-    colorscheme habamax
+    colorscheme retrobox
+    set background=dark
 catch /.*/
     colorscheme slate
 endtry

@@ -34,11 +34,6 @@ alias cm='PS1=$(ps1addsuf cmus); screen -q -r -D cmus || screen -S cmus $(which 
 alias ytdl_audiobook='yt-dlp -x --audio-format mp3'
 # alias ytdl_bancdamp='yt-dlp --format mp3-128'
 
-if [[ "$HOSTNAME" == VARN ]]
-then
-    source $HOME/.bash_alias_ssc
-fi
-
 if [[ "$HOSTNAME" == VARN3 ]]
 then
     check_ipython()

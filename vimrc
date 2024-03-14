@@ -7,7 +7,7 @@ endif
 
 call plug#begin()
 " The default plugin directory will be as follows:
-"   - Vim (Linux/macOS): '~/.vim/plugged'
+"   - Vim (Linux/macOS): '~/.vim/pluggedg
 "   - Vim (Windows): '~/vimfiles/plugged'
 "   - Neovim (Linux/macOS/Windows): stdpath('data') . '/plugged'
 " You can specify a custom plugin directory by passing it as the argument
@@ -15,6 +15,13 @@ call plug#begin()
 "   - Avoid using standard Vim directory names like 'plugin'
 
 Plug 'https://github.com/tpope/vim-fugitive'
+
+Plug 'https://github.com/preservim/vim-indent-guides'
+autocmd VimEnter,Colorscheme * :hi IndentGuidesOdd  guibg=red   ctermbg=8
+autocmd VimEnter,Colorscheme * :hi IndentGuidesEven guibg=green ctermbg=0
+let g:indent_guides_guide_size = 1
+let g:indent_guides_start_level = 2
+let g:indent_guides_auto_colors = 0
 
 " Make sure you use single quotes
 " Shorthand notation; fetches https://github.com/junegunn/vim-easy-align
@@ -201,10 +208,10 @@ set nocompatible
 filetype plugin on
 packadd termdebug
 
+" TODO: move language-specific settings to sep. files
 " ==============
 " C/C++ SPEFIFIC
 " ==============
-" TODO: move to separate file
 autocmd filetype c,h,cc,cpp,hpp nnoremap <C-j> :make! <Bar> cwindow 10 <CR><CR><CR>
 autocmd filetype c,h,cc,cpp,hpp nnoremap <F10> :make clean<CR><CR><CR>
 autocmd filetype c,h,cc,cpp,hpp nnoremap <F9> :Termdebug <CR><C-w>2j<C-w>H<C-w>p
@@ -231,6 +238,23 @@ endfunction
 autocmd filetype cpp map <F4> :call HeaderToggle("cpp")<CR>
 autocmd filetype c map <F4> :call HeaderToggle("c")<CR>
 
+" ===============
+" PYTHON SPECIFIC
+" ===============
+function! RuffFormat()
+    execute 'silent !ruff format --config ~/.config/python/ruff.toml % > /dev/null 2>&1'
+    execute 'silent !ruff check --select I --fix % > /dev/null 2>&1'
+    execute 'edit'
+endfunction
+autocmd BufWritePost *.py call RuffFormat()
+autocmd filetype python setlocal errorformat=error:\ Failed\ to\ parse\ %f:%l:%c:\ %m,%f:%l:%c:\ %m
+" autocmd filetype python setlocal errorformat=%-G%.%#
+"error: Failed to parse C_fileFormatting.py|22 col 16| Unexpected token ')'
+
+autocmd filetype python setlocal makeprg=ruff\ check\ --config\ ~/.config/python/ruff.toml\ %
+autocmd filetype python nnoremap <C-j> :make! <Bar> cwindow 10 <CR><CR><CR>
+autocmd filetype python set foldmethod=indent
+
 " ================
 " SYNTAX HIGHLIGHT
 " ================
@@ -244,7 +268,8 @@ highlight VertSplit cterm=NONE
 " APPEARENCE
 " ==========
 try
-    colorscheme habamax
+    colorscheme retrobox
+    set background=dark
 catch /.*/
     colorscheme slate
 endtry

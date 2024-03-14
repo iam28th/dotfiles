@@ -36,6 +36,9 @@ if [ -d "$sra_path" ] ; then
     PATH="$PATH:$sra_path"
 fi
 
+if [ -d "/home/iam28th/.local/bin" ] ; then
+    PATH="$PATH:/home/iam28th/.local/bin"
+fi
 
 if [ -f ~/dotfiles/bash/scripts/git-completion.bash ]; then
   . ~/dotfiles/bash/scripts/git-completion.bash

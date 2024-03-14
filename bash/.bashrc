@@ -148,3 +148,6 @@ if [ -f "$LFCD" ]; then
     source "$LFCD"
     bind '"\C-o":"lfcd\C-m"'  # bash
 fi
+
+# for `pipx`
+export PATH="$PATH:/home/iam28th/.local/bin"

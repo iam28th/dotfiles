@@ -26,6 +26,7 @@ alias gdesc='git describe --tag'
 alias gcb='git checkout -'
 
 alias gcc_flags="readelf -p .GCC.command.line"
+alias vtune="/opt/intel/oneapi/vtune/2024.0/bin64/vtune"
 
 alias cmus='PS1=$(ps1addsuf cmus); screen -q -r -D cmus || screen -S cmus $(which --skip-alias cmus)'
 alias cm='PS1=$(ps1addsuf cmus); screen -q -r -D cmus || screen -S cmus $(which --skip-alias cmus)'

@@ -268,8 +268,8 @@ highlight VertSplit cterm=NONE
 " APPEARENCE
 " ==========
 try
-    colorscheme retrobox
-    set background=dark
+    " colorscheme retrobox
+    colorscheme habamax
 catch /.*/
     colorscheme slate
 endtry

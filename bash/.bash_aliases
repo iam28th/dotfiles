@@ -12,6 +12,7 @@ alias tm="tmux"
 alias tmu="tmux"
 alias ta="tmux attach"
 
+alias g="git status"
 alias gs="git status"
 alias gc="git commit"
 alias ga="git add"

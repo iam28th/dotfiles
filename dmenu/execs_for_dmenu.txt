@@ -3,6 +3,7 @@
 obsidian
 libreoffice
 brave
+firefox
 qbittorrent
 lru
 lsr

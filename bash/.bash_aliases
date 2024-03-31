@@ -1,4 +1,5 @@
 alias hoot="aplay ~/dotfiles/misc/hoot.wav"
+alias nightride='vlc --intf ncurses "https://stream.nightride.fm/nightride.m4a"'
 
 alias shutdown="sudo shutdown"
 alias reboot="sudo reboot"
@@ -27,8 +28,9 @@ alias gcb='git checkout -'
 
 alias gcc_flags="readelf -p .GCC.command.line"
 
+alias startx='startx ~/.config/X11/.xinitrc'
+
 alias ytdl_audiobook='yt-dlp -x --audio-format mp3'
-# alias ytdl_bancdamp='yt-dlp --format mp3-128'
 
 if [[ "$HOSTNAME" == VARN3 ]]
 then

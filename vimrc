@@ -16,6 +16,9 @@ call plug#begin()
 
 Plug 'https://github.com/tpope/vim-fugitive'
 
+Plug 'dylanaraps/wal.vim'
+" colorscheme wal
+
 Plug 'https://github.com/preservim/vim-indent-guides'
 autocmd VimEnter,Colorscheme * :hi IndentGuidesOdd  guibg=red   ctermbg=8
 autocmd VimEnter,Colorscheme * :hi IndentGuidesEven guibg=green ctermbg=0
@@ -267,19 +270,25 @@ highlight VertSplit cterm=NONE
 " ==========
 " APPEARENCE
 " ==========
-try
-    colorscheme retrobox
-    set background=dark
-catch /.*/
-    colorscheme slate
-endtry
-highlight ColorColumn ctermbg=1 guibg=lightgrey
+" try
+"     colorscheme retrobox
+"     set background=dark
+" catch /.*/
+"     colorscheme slate
+" endtry
+highlight ColorColumn ctermbg=1
 highlight Search ctermbg=58
 highlight FoldColumn ctermbg=233 ctermfg=196
 highlight Folded ctermbg=233 ctermfg=196
 highlight debugPC ctermbg=236 ctermfg=none
 highlight QuickFixLine ctermbg=9
 
+" makes vimdiff less colourful and more readable, as in this answer:
+" https://stackoverflow.com/questions/2019281/load-different-colorscheme-when-using-vimdiff
+highlight DiffAdd    cterm=bold ctermfg=none ctermbg=234
+highlight DiffDelete cterm=bold ctermfg=none ctermbg=234
+highlight DiffChange cterm=bold ctermfg=none ctermbg=234
+highlight DiffText   cterm=bold ctermfg=none ctermbg=237
 " ====
 " MISC
 " ====

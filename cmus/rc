@@ -1,4 +1,7 @@
-colorscheme solarized-dark
+# twice becuase otherwise it did not work with
+# wal I think...
+colorscheme green-mono-88
+colorscheme green-mono-88
 
 # lf-like movement
 unbind -f common h

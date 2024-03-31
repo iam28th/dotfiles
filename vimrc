@@ -270,13 +270,13 @@ highlight VertSplit cterm=NONE
 " ==========
 " APPEARENCE
 " ==========
+highlight ColorColumn ctermbg=1
 " try
-"     colorscheme retrobox
-"     set background=dark
+"     " colorscheme retrobox
+"     colorscheme habamax
 " catch /.*/
 "     colorscheme slate
 " endtry
-highlight ColorColumn ctermbg=1
 highlight Search ctermbg=58
 highlight FoldColumn ctermbg=233 ctermfg=196
 highlight Folded ctermbg=233 ctermfg=196

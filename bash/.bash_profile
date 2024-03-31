@@ -43,3 +43,6 @@ fi
 if [ -f ~/dotfiles/bash/scripts/git-completion.bash ]; then
   . ~/dotfiles/bash/scripts/git-completion.bash
 fi
+
+# for `pipx`
+export PATH="$PATH:/home/iam28th/.local/bin"

@@ -13,6 +13,7 @@ alias tm="tmux"
 alias tmu="tmux"
 alias ta="tmux attach"
 
+alias g="git status"
 alias gs="git status"
 alias gc="git commit"
 alias ga="git add"
@@ -27,6 +28,7 @@ alias gdesc='git describe --tag'
 alias gcb='git checkout -'
 
 alias gcc_flags="readelf -p .GCC.command.line"
+alias vtune="/opt/intel/oneapi/vtune/2024.0/bin64/vtune"
 
 alias startx='startx ~/.config/X11/.xinitrc'
 

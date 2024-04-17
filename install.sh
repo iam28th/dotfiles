@@ -21,11 +21,6 @@ ln -sf "$DOTFILES/dmenu/dmenu_path" "$HOME/bin"
 rm -rf "$XDG_CONFIG_HOME/git"
 ln -sf "$DOTFILES/git/" "$XDG_CONFIG_HOME"
 
-# nvim   # should probably get back to vim
-mkdir -p "$XDG_CONFIG_HOME/nvim"
-mkdir -p "$XDG_CONFIG_HOME/nvim/undo"
-ln -sf "$DOTFILES/nvim/init.vim" "$XDG_CONFIG_HOME/nvim"
-
 # vim
 mkdir -p "$HOME/.vim"
 ln -sf "$DOTFILES/vimrc" "$HOME/.vim/vimrc"

@@ -2,12 +2,14 @@
     email = artyom28th@gmail.com
     name = iam28th
 [diff]
-    tool = vimdiff
-[merge]
-    tool = vimdiff
+    tool = nvimdiff
 [difftool]
     prompt = false
     # Be able to abort all diffs with `:cq` or `:cquit`
     trustExitCode = true
+[difftool "nvimdiff"]
+    cmd = "nvim -d \"$LOCAL\" \"$REMOTE\""
+[merge]
+    tool = vimdiff
 [mergetool]
     keepBackup = false

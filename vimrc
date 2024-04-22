@@ -17,7 +17,6 @@ call plug#begin()
 Plug 'https://github.com/tpope/vim-fugitive'
 
 Plug 'dylanaraps/wal.vim'
-" colorscheme wal
 
 Plug 'https://github.com/preservim/vim-indent-guides'
 autocmd VimEnter,Colorscheme * :hi IndentGuidesOdd  guibg=red   ctermbg=8
@@ -26,13 +25,6 @@ let g:indent_guides_guide_size = 1
 let g:indent_guides_start_level = 2
 let g:indent_guides_auto_colors = 0
 
-" Make sure you use single quotes
-" Shorthand notation; fetches https://github.com/junegunn/vim-easy-align
-" Plug 'https://github.com/LukeGoodsell/nextflow-vim'
-" Plug 'vlime/vlime', {'rtp': 'vim/'}
-"
-"
-" " Initialize plugin system
 " " - Automatically executes `filetype plugin indent on` and `syntax enable`.
 call plug#end()
 " You can revert the settings after the call like so:
@@ -218,6 +210,7 @@ packadd termdebug
 autocmd filetype c,h,cc,cpp,hpp nnoremap <C-j> :make! <Bar> cwindow 10 <CR><CR><CR>
 autocmd filetype c,h,cc,cpp,hpp nnoremap <F10> :make clean<CR><CR><CR>
 autocmd filetype c,h,cc,cpp,hpp nnoremap <F9> :Termdebug <CR><C-w>2j<C-w>H<C-w>p
+
 autocmd FileType h,cc,cpp,hpp set keywordprg=cppman
 
 function! HeaderToggle(ext)
@@ -244,12 +237,12 @@ autocmd filetype c map <F4> :call HeaderToggle("c")<CR>
 " ===============
 " PYTHON SPECIFIC
 " ===============
-function! RuffFormat()
+function! RuffFormatCurrentBuffer()
     execute 'silent !ruff format --config ~/.config/python/ruff.toml % > /dev/null 2>&1'
     execute 'silent !ruff check --select I --fix % > /dev/null 2>&1'
     execute 'edit'
 endfunction
-autocmd BufWritePost *.py call RuffFormat()
+autocmd BufWritePost *.py call RuffFormatCurrentBuffer()
 autocmd filetype python setlocal errorformat=error:\ Failed\ to\ parse\ %f:%l:%c:\ %m,%f:%l:%c:\ %m
 " autocmd filetype python setlocal errorformat=%-G%.%#
 "error: Failed to parse C_fileFormatting.py|22 col 16| Unexpected token ')'
@@ -289,6 +282,7 @@ highlight DiffAdd    cterm=bold ctermfg=none ctermbg=234
 highlight DiffDelete cterm=bold ctermfg=none ctermbg=234
 highlight DiffChange cterm=bold ctermfg=none ctermbg=234
 highlight DiffText   cterm=bold ctermfg=none ctermbg=237
+highlight Comment cterm=italic
 " ====
 " MISC
 " ====

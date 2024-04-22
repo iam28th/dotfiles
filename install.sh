@@ -21,6 +21,11 @@ ln -sf "$DOTFILES/dmenu/dmenu_path" "$HOME/bin"
 rm -rf "$XDG_CONFIG_HOME/git"
 ln -sf "$DOTFILES/git/" "$XDG_CONFIG_HOME"
 
+# neovim   # TODO: link files in loop
+mkdir -p "$XDG_CONFIG_HOME/nvim" "$XDG_CONFIG_HOME/nvim/undo"
+ln -sf "$DOTFILES/nvim/init.lua" "$XDG_CONFIG_HOME/nvim"
+ln -sf "$DOTFILES/nvim/config.vim" "$XDG_CONFIG_HOME/nvim"
+
 # vim
 mkdir -p "$HOME/.vim"
 ln -sf "$DOTFILES/vimrc" "$HOME/.vim/vimrc"

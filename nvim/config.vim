@@ -10,16 +10,15 @@ autocmd BufWinEnter,WinEnter term://* startinsert
 
 set path=.,**
 
-" map <F4> :execute "vimgrep /" . expand("<cword>") . "/gj **" <Bar> cw<CR>
-
-set path=.,**
-
 " ==============
 " C/C++ SPEFIFIC
 " ==============
 autocmd filetype c,h,cc,cpp,hpp nnoremap <C-j> :make! <Bar> cwindow 10 <CR><CR><CR>
 autocmd filetype c,h,cc,cpp,hpp nnoremap <F10> :make clean<CR><CR><CR>
 autocmd filetype c,h,cc,cpp,hpp nnoremap <F9> :Termdebug <CR><C-\><C-n><C-w>K<C-w>j<C-w>H<C-w>l
+if (has('nvim'))
+    autocmd filetype c,h,cc,cpp,hpp nnoremap <F4> :ClangdSwitchSourceHeader<CR>
+endif
 
 " ====================
 " BUFFERS/TABS/WINDOWS

@@ -7,6 +7,7 @@ filetype plugin indent on
 packadd termdebug
 tnoremap <C-w> <C-\><C-n><C-w>
 autocmd BufWinEnter,WinEnter term://* startinsert
+" autocmd TabClosed * tabprevious
 
 set path=.,**
 

@@ -7,13 +7,14 @@ vim.call('plug#begin')
 
 Plug 'https://github.com/tpope/vim-fugitive'
 Plug 'https://github.com/neovim/nvim-lspconfig'
-Plug 'https://github.com/octol/vim-cpp-enhanced-highlight'
-Plug "sonjiku/yawnc.nvim"
+Plug('bluz71/vim-moonfly-colors', {['as'] = 'moonfly' })
 
 Plug('nvim-treesitter/nvim-treesitter', {['do'] = ':TSUpdate'})
 
 vim.call('plug#end')
 ------------------
+
+vim.cmd('colorscheme moonfly')
 
 -- options that I did not bother to rewrite it lua yet
 vim.cmd('source ~/.config/nvim/config.vim')
@@ -52,10 +53,6 @@ vim.api.nvim_create_autocmd('LspAttach', {
   callback = function(ev)
     -- Enable completion triggered by <c-x><c-o>
     vim.bo[ev.buf].omnifunc = 'v:lua.vim.lsp.omnifunc'
-
-    -- Disable lsp highlight
-    local client = vim.lsp.get_client_by_id(ev.data.client_id)
-    client.server_capabilities.semanticTokensProvider = nil
 
     -- Buffer local mappings.
     -- See `:help vim.lsp.*` for documentation on any of the below functions

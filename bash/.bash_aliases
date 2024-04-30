@@ -23,7 +23,7 @@ alias gd="git diff"
 alias gdt="git difftool"
 alias gmt="git mergetool"
 alias gb="git branch"
-alias gl="git log"
+alias gl="git log --oneline"
 alias gdesc='git describe --tag'
 alias gcb='git checkout -'
 

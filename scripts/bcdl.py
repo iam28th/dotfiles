@@ -57,10 +57,10 @@ def download_album(link):
     sp.run(f"yt-dlp --format mp3-128 {link}", shell=True, cwd=folder)
 
     LOGGER.info("Setting tags (id3)")
-    sp.run(    # TODO: also set title by -m
+    sp.run(  # TODO: one command
         [
             "id3",
-            "-3",
+            "-2",
             "-a",
             parser.artist,
             "-l",
@@ -73,7 +73,7 @@ def download_album(link):
         ],
         cwd=folder,
     )
-    sp.run(["id3", "-3", "-m", "%a - %t.mp3"], cwd=folder)
+    sp.run(["id3", "-2", "-m", "%a - %t.mp3"], cwd=folder)
 
 
 if __name__ == "__main__":

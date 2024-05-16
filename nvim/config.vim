@@ -7,8 +7,11 @@ filetype plugin indent on
 packadd termdebug
 tnoremap <C-w> <C-\><C-n><C-w>
 autocmd BufWinEnter,WinEnter term://* startinsert
-" autocmd TabClosed * tabprevious
-nnoremap <C-s> :tabe +term
+autocmd TabClosed * tabprevious
+" Ctrl+s to ender shell from
+nnoremap <C-s> :tabe +term<CR>a
+inoremap <C-S> <C-O>:tabe +term<CR>
+" inoremap <silent> <C-S> <C-O>:term<CR>
 
 set path=.,**
 
@@ -110,8 +113,4 @@ highlight Comment cterm=italic
 nnoremap & :&&<CR>
 xnoremap & :&&<CR>
 
-" Ctrl+s to ender shell from any mode
-noremap  <silent> <C-S>  :term<CR>a
-vnoremap <silent> <C-S> <C-C>:term<CR>a
-inoremap <silent> <C-S> <C-O>:term<CR>
 au TermOpen * setlocal nonumber

@@ -34,4 +34,5 @@ export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:/usr/local/lib"
 export XDG_CONFIG_HOME="$HOME/.config"
 export DOTFILES="$HOME/dotfiles"
 export EDITOR=vim
+export MANPAGER='nvim +Man!'
 export WWW_HOME="https://lite.duckduckgo.com/lite/"  # homepage for w3m

@@ -121,11 +121,8 @@ set -o vi  # vi-like typing in READLINE
 shopt -s autocd  # allows omiting cd command
 
 # ========== lf ============
-LFCD="/home/iam28th/.config/lf/lfcd.sh"
+LFCD="$HOME/.config/lf/lfcd.sh"
 if [ -f "$LFCD" ]; then
     source "$LFCD"
     bind '"\C-o":"lfcd\C-m"'  # bash
 fi
-
-# for `pipx`
-export PATH="$PATH:/home/iam28th/.local/bin"

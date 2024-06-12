@@ -203,7 +203,7 @@ exec_always --no-startup-id $HOME/.config/polybar/launch.sh
 
 # scratchpads
 for_window [instance="cmus_scratchpad"] move to scratchpad, border none
-bindsym $mod+Shift+c [instance="cmus_scratchpad"] resize set 1600 1000, scratchpad show, move position center
+bindsym $mod+Shift+c [instance="cmus_scratchpad"] resize set 900 400, scratchpad show, move position center
 exec "cd RedTide && urxvtc -name cmus_scratchpad -e cmus"
 
 # COLORS

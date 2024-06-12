@@ -90,6 +90,11 @@ ln -sf "$DOTFILES/lynx/lynx.cfg" "$XDG_CONFIG_HOME/lynx"
 ln -sf "$DOTFILES/lynx/lynx.lss" "$XDG_CONFIG_HOME/lynx"
 ln -sf "$DOTFILES/lynx/scripts/"* "$HOME/bin"
 
+# w3m
+mkdir -p "$HOME/.w3m"
+ln -sf "$DOTFILES/w3m/config" "$HOME/.w3m"
+ln -sf "$DOTFILES/w3m/keymap" "$HOME/.w3m"
+
 # tmux
 TMUX_VERSION="$(tmux -V | cut -d ' ' -f 2 | head -c3)"
 echo "tmux: v $TMUX_VERSION"

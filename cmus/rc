@@ -6,7 +6,7 @@ colorscheme green-mono-88
 # lf-like movement
 unbind -f common h
 unbind -f common l
-unbind browser h
+unbind -f browser h
 unbind -f browser j
 unbind -f browser k
 bind browser h browser-up

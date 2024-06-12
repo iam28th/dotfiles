@@ -1,2 +1,5 @@
 --output "%(title)s.%(ext)s"
 --no-playlist
+
+# 1280x720 video + audio (mp4)
+-f 22

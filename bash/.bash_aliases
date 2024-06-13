@@ -1,4 +1,4 @@
-alias hoot="aplay ~/dotfiles/misc/hoot.wav"
+alias hoot="paplay ~/dotfiles/misc/hoot.wav"
 alias nightride='vlc --intf ncurses "https://stream.nightride.fm/nightride.m4a"'
 
 alias shutdown="sudo shutdown"

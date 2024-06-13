@@ -84,12 +84,6 @@ ln -sf "$DOTFILES/zsh/external" "$XDG_CONFIG_HOME/zsh"
 mkdir -p "$XDG_CONFIG_HOME/dunst"
 ln -sf "$DOTFILES/dunst/dunstrc" "$XDG_CONFIG_HOME/dunst"
 
-# lynx
-mkdir -p "$XDG_CONFIG_HOME/lynx"
-ln -sf "$DOTFILES/lynx/lynx.cfg" "$XDG_CONFIG_HOME/lynx"
-ln -sf "$DOTFILES/lynx/lynx.lss" "$XDG_CONFIG_HOME/lynx"
-ln -sf "$DOTFILES/lynx/scripts/"* "$HOME/bin"
-
 # w3m
 mkdir -p "$HOME/.w3m"
 ln -sf "$DOTFILES/w3m/config" "$HOME/.w3m"
@@ -123,6 +117,8 @@ ln -sf "$DOTFILES/bash/scripts/cl.sh" "$HOME/bin/cl"
 ln -sf "$DOTFILES/bash/scripts/backup.sh" "$HOME/bin/backup"
 ln -sf "$DOTFILES/bash/scripts/passmenu" "$HOME/bin/passmenu"
 ln -sf "$DOTFILES/scripts/bcdl.py" "$HOME/bin/bcdl"
+ln -sf "$DOTFILES/scripts/google" "$HOME/bin/google"
+ln -sf "$DOTFILES/scripts/duck" "$HOME/bin/duck"
 
 # urxvt extensions
 rm -rf "$HOME/.urxvt/ext"

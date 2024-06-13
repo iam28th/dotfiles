@@ -126,3 +126,11 @@ if [ -f "$LFCD" ]; then
     source "$LFCD"
     bind '"\C-o":"lfcd\C-m"'  # bash
 fi
+
+export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:/usr/local/lib"
+export XDG_CONFIG_HOME="$HOME/.config"
+export DOTFILES="$HOME/dotfiles"
+export EDITOR=vim
+export MANPAGER='nvim +Man!'
+export TEXTBROWSER='w3m'
+export WWW_HOME="https://lite.duckduckgo.com/lite/"  # homepage for w3m

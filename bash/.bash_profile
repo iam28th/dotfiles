@@ -26,6 +26,10 @@ if [ -d "$sra_path" ] ; then
     PATH="$PATH:$sra_path"
 fi
 
-if [ -f ~/dotfiles/bash/scripts/git-completion.bash ]; then
-  . ~/dotfiles/bash/scripts/git-completion.bash
-fi
+export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:/usr/local/lib"
+export XDG_CONFIG_HOME="$HOME/.config"
+export DOTFILES="$HOME/dotfiles"
+export EDITOR=vim
+export MANPAGER='nvim +Man!'
+export TEXTBROWSER='w3m'
+export WWW_HOME="https://lite.duckduckgo.com/lite/"  # homepage for w3m

@@ -80,7 +80,7 @@ tmp_dir
 mime_types ~/.mime.types, /usr/etc/mime.types
 mailcap ~/.w3m/mailcap, /usr/etc/w3m/mailcap
 urimethodmap ~/.w3m/urimethodmap, /usr/etc/w3m/urimethodmap
-editor /usr/bin/vi
+editor /usr/bin/vim
 mailto_options 1
 mailer /usr/bin/mail
 extbrowser /usr/bin/firefox

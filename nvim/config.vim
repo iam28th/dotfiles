@@ -42,11 +42,6 @@ nnoremap <silent> ]t :tnext<CR>
 " ========
 " FOLDINDG
 " ========
-" set foldenable
-set foldmethod=syntax
-set foldlevel=5
-set foldcolumn=0
-set nofoldenable
 nnoremap zi :<C-u>call <SID>ToggleFoldColumn()<CR>zi
 nnoremap zo :<C-u>call <SID>SetFoldColumn()<CR>zo
 nnoremap zr :<C-u>call <SID>SetFoldColumn()<CR>zr

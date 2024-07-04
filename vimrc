@@ -201,7 +201,6 @@ endfunction
 " =======
 set nocompatible
 filetype plugin on
-packadd termdebug
 
 " TODO: move language-specific settings to sep. files
 " ==============

@@ -1,5 +1,7 @@
 datetime-format "%y/%m/%d"
 
+refresh-on-startup yes
+
 # bind keys - vim style
 bind-key j down
 bind-key k up
@@ -17,7 +19,11 @@ color listnormal cyan default
 color listnormal_unread blue default
 color info red black bold
 
+browser w3m
+
 # TODO: steal more from this config
 # https://gist.github.com/cirrusUK/f0c880efc242e4751df9
 # Note: macro prefix key ( default: , )
-macro c set browser "copy() { echo $1 | xclip -selection clipboard ;}; copy"; open-in-browser ; set browser brave-browser ; toggle-article-read ;
+#
+# copies link to the post
+macro c set browser "copy() { echo $1 | xclip -selection clipboard ;}; copy"; open-in-browser ; set browser w3m ; toggle-article-read ;

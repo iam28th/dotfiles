@@ -33,3 +33,4 @@ export EDITOR=vim
 export MANPAGER='nvim +Man!'
 export TEXTBROWSER='w3m'
 export WWW_HOME="https://lite.duckduckgo.com/lite/"  # homepage for w3m
+export SOURCE_LANG='ru' # default source language to for 'trans' cli

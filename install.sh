@@ -2,9 +2,10 @@
 
 export DOTFILES="$HOME/dotfiles"
 export XDG_CONFIG_HOME="$HOME/.config"
+export TRASH="$HOME/.trash"
 
 mkdir -p "$HOME/bin"
-
+mkdir -p "$TRASH"
 
 # X11
 rm -rf "$XDG_CONFIG_HOME/X11"
@@ -45,6 +46,10 @@ ln -sf "$DOTFILES/newsboat/config" "$XDG_CONFIG_HOME/newsboat"
 # conky
 rm -rf "$XDG_CONFIG_HOME/conky"
 ln -sf "$DOTFILES/conky" "$XDG_CONFIG_HOME"
+
+# mpv
+rm -rf "$XDG_CONFIG_HOME/mpv"
+ln -sf "$DOTFILES/mpv" "$XDG_CONFIG_HOME"
 
 # polybar
 rm -rf "$XDG_CONFIG_HOME/polybar"

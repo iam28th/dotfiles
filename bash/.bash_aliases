@@ -1,5 +1,7 @@
 alias hoot="paplay ~/dotfiles/misc/hoot.wav"
 alias nightride='vlc --intf ncurses "https://stream.nightride.fm/nightride.m4a"'
+# TODO: use env.var
+alias del="mv -t ~/.trash"
 
 alias shutdown="sudo shutdown"
 alias reboot="sudo reboot"

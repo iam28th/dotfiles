@@ -29,6 +29,7 @@ fi
 export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:/usr/local/lib"
 export XDG_CONFIG_HOME="$HOME/.config"
 export DOTFILES="$HOME/dotfiles"
+export TRASH="$HOME/.trash"
 export EDITOR=vim
 export MANPAGER='nvim +Man!'
 export TEXTBROWSER='w3m'

@@ -1,2 +1,2 @@
-url "https://www.youtube.com/" exact
+url "https://www.youtube.com/"
 substitute_url "https://yewtu.be/"

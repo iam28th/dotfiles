@@ -13,3 +13,5 @@
     keepBackup = false
 [init]
     defaultBranch = master
+[tag]
+    sort = v:refname

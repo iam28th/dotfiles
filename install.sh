@@ -125,8 +125,8 @@ rm -rf "$HOME/.urxvt/ext"
 ln -sf "$DOTFILES/urxvt/ext" "$HOME/.urxvt/ext"
 
 # python
-mkdir -p "$XDG_CONFIG_HOME/python"
-ln -sf "$DOTFILES/python/ruff.toml" "$XDG_CONFIG_HOME/python"
+mkdir -p "$XDG_CONFIG_HOME/ruff"
+ln -sf "$DOTFILES/python/ruff.toml" "$XDG_CONFIG_HOME/ruff"
 
 # Wallpapers
 mkdir -p "$HOME/Pictures"

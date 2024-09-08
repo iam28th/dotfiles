@@ -2,7 +2,7 @@
 --no-playlist
 
 # resolution not higher than 1280x720
--f "[height<=720][fps=30]"
+# -f "[height<=720][fps=30]"
 
 # 1280x720 video + audio (mp4)
 # TODO: use this setting only when available?

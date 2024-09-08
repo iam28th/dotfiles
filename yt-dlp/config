@@ -1,11 +1,10 @@
 --output "%(title)s.%(ext)s"
 --no-playlist
 
+# TODO: use format setting only when available?
 # resolution not higher than 1280x720
 # -f "[height<=720][fps=30]"
 
 # 1280x720 video + audio (mp4)
-# TODO: use this setting only when available?
 # -f 22
-
 --sponsorblock-remove all

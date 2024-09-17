@@ -35,7 +35,7 @@ alias vtune="/opt/intel/oneapi/vtune/2024.0/bin64/vtune"
 alias startx='startx ~/.config/X11/.xinitrc'
 
 # TODO as yt-dlp presetts
-alias ytdl_audiobook='yt-dlp --ignore-config -x --audio-format mp3'
+alias ytdl_audiobook='yt-dlp -x --audio-format mp3'
 
 if [[ "$HOSTNAME" == VARN3 ]]
 then

@@ -82,7 +82,17 @@ vim.api.nvim_create_autocmd('LspAttach', {
   end,
 })
 
-vim.cmd [[autocmd BufWritePre * lua vim.lsp.buf.format()]]
+-- enable auto format by default; 
+-- to disable it for a specific project, add this line to this project's .nvimrc:
+-- lua vim.api.nvim_del_augroup_by_name("auto_fmt")
+local group = vim.api.nvim_create_augroup("auto_fmt", { clear = true })
+vim.api.nvim_create_autocmd("BufWritePre", {
+    group = "auto_fmt",
+    buffer = buffer,
+    callback = function() 
+        vim.lsp.buf.format { async = false }
+    end
+})
 
 
 -- ================

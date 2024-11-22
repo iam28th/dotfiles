@@ -157,3 +157,4 @@ require'nvim-treesitter.configs'.setup {
 vim.opt.foldmethod = "expr"
 vim.opt.foldexpr = "nvim_treesitter#foldexpr()"
 vim.opt.foldlevel = 9
+vim.opt.foldtext = "" -- first line of the fold retains syntax highlight

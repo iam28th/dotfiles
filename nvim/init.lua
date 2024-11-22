@@ -30,6 +30,9 @@ vim.o.hidden = true
 vim.o.splitbelow = true
 vim.cmd('autocmd! CompleteDone * if pumvisible() == 0 | pclose | endif')
 
+-- ignore system files in find
+vim.opt.wildignore:append("*/usr/*,*/lib/*,*/include/*")
+
 -- ================
 --       LSP
 -- ================

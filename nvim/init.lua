@@ -30,8 +30,9 @@ vim.o.hidden = true
 vim.o.splitbelow = true
 vim.cmd('autocmd! CompleteDone * if pumvisible() == 0 | pclose | endif')
 
--- ignore system files in find
-vim.opt.wildignore:append("*/usr/*,*/lib/*,*/include/*")
+-- options for :(tab)find
+vim.opt.wildignore:append("*/usr/*,*/lib/*,*/include/*") -- ignore system files
+vim.opt.wildignore:append("*/build/*") -- ignore usual names for CMake's binary dir
 
 -- ================
 --       LSP
@@ -85,18 +86,19 @@ vim.api.nvim_create_autocmd('LspAttach', {
   end,
 })
 
--- enable auto format by default; 
+-- enable auto format by default;
 -- to disable it for a specific project, add this line to this project's .nvimrc:
 -- lua vim.api.nvim_del_augroup_by_name("auto_fmt")
 local group = vim.api.nvim_create_augroup("auto_fmt", { clear = true })
 vim.api.nvim_create_autocmd("BufWritePre", {
     group = "auto_fmt",
     buffer = buffer,
-    callback = function() 
+    callback = function()
         vim.lsp.buf.format { async = false }
     end
 })
 
+-- Filetype-specific stuff
 -- indentation for C++ project files
 vim.api.nvim_create_autocmd("FileType", {
   pattern = { "c", "cpp", "h" },
@@ -105,6 +107,18 @@ vim.api.nvim_create_autocmd("FileType", {
     vim.opt_local.tabstop = 2
     vim.opt_local.expandtab = true
   end,
+})
+
+vim.api.nvim_create_augroup("cmake_settings", {})
+vim.api.nvim_create_autocmd("FileType", {
+    group = "cmake_settings",
+    pattern = "cmake",
+    callback = function()
+        vim.opt_local.tabstop = 4
+        vim.opt_local.shiftwidth = 4
+        vim.opt_local.softtabstop = 4
+        vim.opt_local.expandtab = true
+    end,
 })
 
 

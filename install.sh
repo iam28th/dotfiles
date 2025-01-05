@@ -16,6 +16,7 @@ rm -rf "$XDG_CONFIG_HOME/i3"
 ln -s "$DOTFILES/i3" "$XDG_CONFIG_HOME"
 
 # dmenu
+rm -f "$HOME/.cache/dmenu_run"
 ln -sf "$DOTFILES/dmenu/dmenu_path" "$HOME/bin"
 
 # git
@@ -126,6 +127,7 @@ ln -sf "$DOTFILES/scripts/google" "$HOME/bin/google"
 ln -sf "$DOTFILES/scripts/duck" "$HOME/bin/duck"
 
 # urxvt extensions
+mkdir -p "$HOME/.urxvt"
 rm -rf "$HOME/.urxvt/ext"
 ln -sf "$DOTFILES/urxvt/ext" "$HOME/.urxvt/ext"
 

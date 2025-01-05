@@ -132,6 +132,7 @@ ln -sf "$DOTFILES/urxvt/ext" "$HOME/.urxvt/ext"
 # python
 mkdir -p "$XDG_CONFIG_HOME/ruff"
 ln -sf "$DOTFILES/python/ruff.toml" "$XDG_CONFIG_HOME/ruff"
+ln -sf "$DOTFILES/python/ipython_config.py" "$HOME/.ipython/profile_default/"
 
 # Wallpapers
 mkdir -p "$HOME/Pictures"

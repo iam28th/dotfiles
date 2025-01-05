@@ -137,3 +137,8 @@ ln -sf "$DOTFILES/python/ipython_config.py" "$HOME/.ipython/profile_default/"
 # Wallpapers
 mkdir -p "$HOME/Pictures"
 ln -sf "$DOTFILES/Wallpapers" "$HOME/Pictures/"
+
+if [ -f "$DOTFILES/Private/install.sh" ] 
+then
+    cd "$DOTFILES/Private" && ./install.sh
+fi 

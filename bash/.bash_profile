@@ -29,9 +29,16 @@ fi
 export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:/usr/local/lib"
 export XDG_CONFIG_HOME="$HOME/.config"
 export DOTFILES="$HOME/dotfiles"
+
 export TRASH="$HOME/.trash"
+
 export EDITOR=vim
 export MANPAGER='nvim +Man!'
+
 export TEXTBROWSER='w3m'
 export WWW_HOME="https://lite.duckduckgo.com/lite/"  # homepage for w3m
+
 export SOURCE_LANG='ru' # default source language to for 'trans' cli
+
+# ditch 'modern' python 3.13 REPL without .inputrc support
+export PYTHON_BASIC_REPL=1

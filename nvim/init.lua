@@ -40,6 +40,7 @@ vim.opt.wildignore:append("*/build/*") -- ignore usual names for CMake's binary 
 
 require'lspconfig'.clangd.setup{}
 require'lspconfig'.ruff.setup{}
+vim.lsp.set_log_level("off")
 
 -- Global mappings.
 -- See `:help vim.diagnostic.*` for documentation on any of the below functions

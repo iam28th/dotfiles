@@ -236,8 +236,9 @@ autocmd filetype c map <F4> :call HeaderToggle("c")<CR>
 " ===============
 " PYTHON SPECIFIC
 " ===============
+" NB: comment this block to disable autoformat
 function! RuffFormatCurrentBuffer()
-    execute 'silent !ruff format --config ~/.config/python/ruff.toml % > /dev/null 2>&1'
+    execute 'silent !ruff format % > /dev/null 2>&1'
     execute 'silent !ruff check --select I --fix % > /dev/null 2>&1'
     execute 'edit'
 endfunction

@@ -6,6 +6,8 @@ export TRASH="$HOME/.trash"
 
 mkdir -p "$HOME/bin"
 mkdir -p "$TRASH"
+# used as a starting directory for cmus scratchpad
+mkdir -p "$HOME/RedTide"
 
 # X11
 rm -rf "$XDG_CONFIG_HOME/X11"

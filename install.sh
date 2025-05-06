@@ -30,6 +30,9 @@ mkdir -p "$XDG_CONFIG_HOME/nvim" "$XDG_CONFIG_HOME/nvim/undo"
 ln -sf "$DOTFILES/nvim/init.lua" "$XDG_CONFIG_HOME/nvim"
 ln -sf "$DOTFILES/nvim/config.vim" "$XDG_CONFIG_HOME/nvim"
 
+# clangd 
+ln -sf "$DOTFILES/clangd" "$XDG_CONFIG_HOME"
+
 # vim
 mkdir -p "$HOME/.vim"
 ln -sf "$DOTFILES/vimrc" "$HOME/.vim/vimrc"

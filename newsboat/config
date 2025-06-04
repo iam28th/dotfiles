@@ -1,6 +1,5 @@
 datetime-format "%y/%m/%d"
 
-refresh-on-startup yes
 
 # bind keys - vim style
 bind j everywhere down
@@ -15,6 +14,9 @@ bind G everywhere end
 
 bind-key ' select-tag
 
+unbind-key A
+refresh-on-startup yes
+
 include /usr/share/doc/newsboat/contrib/colorschemes/kinda-maia
 
 color listnormal cyan default
@@ -28,4 +30,4 @@ browser w3m
 # Note: macro prefix key ( default: , )
 #
 # copies link to the post
-macro c set browser "copy() { echo $1 | xclip -selection clipboard ;}; copy"; open-in-browser ; set browser w3m ; toggle-article-read ;
+bind c articlelist set browser "copy() { echo -n $1 | xclip -selection clipboard ;}; copy"; open-in-browser ; set browser w3m ; toggle-article-read ;

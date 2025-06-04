@@ -10,6 +10,9 @@ bind h everywhere quit
 bind <C-d> everywhere pagedown
 bind <C-u> everywhere pageup
 
+bind g everywhere home
+bind G everywhere end
+
 bind-key ' select-tag
 
 include /usr/share/doc/newsboat/contrib/colorschemes/kinda-maia

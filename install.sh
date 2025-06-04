@@ -4,6 +4,9 @@ export DOTFILES="$HOME/dotfiles"
 export XDG_CONFIG_HOME="$HOME/.config"
 export TRASH="$HOME/.trash"
 
+# common directories to organize my stuff
+mkdir -p "$HOME"/{Blue,Red,Silver}Tide
+
 mkdir -p "$HOME/bin"
 mkdir -p "$TRASH"
 # used as a starting directory for cmus scratchpad

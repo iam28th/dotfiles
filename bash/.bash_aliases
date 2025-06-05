@@ -37,7 +37,8 @@ alias vtune="/opt/intel/oneapi/vtune/2024.0/bin64/vtune"
 alias startx='startx ~/.config/X11/.xinitrc'
 
 # TODO as yt-dlp presetts
-alias ytdl_audiobook='yt-dlp -x --audio-format mp3'
+alias yt_audio='yt-dlp -x --audio-format mp3'
+alias yt_video='yt-dlp -f "bv*[height<=720][vcodec^=avc1]+ba[acodec^=mp4a]/best[height<=720]"'
 
 if [[ "$HOSTNAME" == VARN3 ]]
 then

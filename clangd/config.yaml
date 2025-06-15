@@ -1,2 +1,4 @@
+If:
+  Language: C++
 CompileFlags:
   Add: [-std=c++20]

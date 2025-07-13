@@ -6,3 +6,6 @@ tags
 tmp*
 # compile commands for clangd/clang-tidy
 compile_commands.json
+
+# cache from clang tools
+.cache

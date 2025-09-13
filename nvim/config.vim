@@ -29,6 +29,9 @@ endif
 " BUFFERS/TABS/WINDOWS
 " ====================
 
+" to close window with and its buffer at the same time
+nnoremap <C-w>b :bdelete<CR>
+
 " buffers
 nnoremap <silent> [b :bprevious<CR>
 nnoremap <silent> ]b :bnext<CR>

@@ -74,7 +74,7 @@ set autoindent   " copy indent from current line when starting a new line
 set pastetoggle=<f5>
 
 " Remove trailing spaces in the end of file upon w command
-autocmd BufWritePre * if &ft != "cmusrc" | %s/\s\+$//e
+" autocmd BufWritePre * if &ft != "cmusrc" | %s/\s\+$//e
 
 " ========
 " FOLDINDG

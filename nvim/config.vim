@@ -14,6 +14,15 @@ inoremap <C-S> <C-O>:tabe +term<CR>
 " inoremap <silent> <C-S> <C-O>:term<CR>
 
 set path=.,**
+" https://vim.fandom.com/wiki/Great_wildmode/wildmenu_and_console_mouse
+" set wildmenu
+" set wildmode=longest:full,full
+" is more of what I was looking for. On the first tab it will act as
+" longest:full, showing the wildmenu but only populating the longest string
+" found. The second tab will populate the first full match, which happens to
+" be the first in the wildmenu. You are also free at this point to use the
+" wildmenu to select what options you want. If you still want to see a list of
+" candidates with the old stile, you can press <c-d>.
 
 " ==============
 " C/C++ SPEFIFIC
@@ -31,6 +40,8 @@ endif
 
 " to close window with and its buffer at the same time
 nnoremap <C-w>b :bdelete<CR>
+" toggle wrap (useful in vimdiff)
+nnoremap zw :<C-u>windo set wrap!<CR>
 
 " buffers
 nnoremap <silent> [b :bprevious<CR>

@@ -20,20 +20,16 @@ vim.cmd('set termguicolors')
 -- options that I did not bother to rewrite it lua yet
 vim.cmd('source ~/.config/nvim/config.vim')
 
-vim.o.number = true
-vim.o.autowrite = true
-vim.o.exrc = true
+-- vim.o.expandtab = true
+-- vim.o.autoindent = true
 
-vim.o.expandtab = true
-vim.o.autoindent = true
-
-vim.o.hidden = true
-vim.o.splitbelow = true
-vim.cmd('autocmd! CompleteDone * if pumvisible() == 0 | pclose | endif')
+-- vim.o.hidden = true
+-- vim.o.splitbelow = true
+-- vim.cmd('autocmd! CompleteDone * if pumvisible() == 0 | pclose | endif')
 
 -- options for :(tab)find
-vim.opt.wildignore:append("*/usr/*,*/lib/*,*/include/*") -- ignore system files
-vim.opt.wildignore:append("*/build/*") -- ignore usual names for CMake's binary dir
+-- vim.opt.wildignore:append("*/usr/*,*/lib/*,*/include/*") -- ignore system files
+-- vim.opt.wildignore:append("*/build/*") -- ignore usual names for CMake's binary dir
 
 -- ================
 --       LSP

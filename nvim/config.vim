@@ -4,7 +4,7 @@
 
 filetype plugin indent on
 
-packadd termdebug
+" packadd termdebug
 tnoremap <C-w> <C-\><C-n><C-w>
 autocmd BufWinEnter,WinEnter term://* startinsert
 autocmd TabClosed * tabprevious
@@ -39,53 +39,53 @@ endif
 " ====================
 
 " to close window with and its buffer at the same time
-nnoremap <C-w>b :bdelete<CR>
-" toggle wrap (useful in vimdiff)
-nnoremap zw :<C-u>windo set wrap!<CR>
+" nnoremap <C-w>b :bdelete<CR>
+" " toggle wrap (useful in vimdiff)
+" nnoremap zw :<C-u>windo set wrap!<CR>
 
 " buffers
-nnoremap <silent> [b :bprevious<CR>
-nnoremap <silent> ]b :bnext<CR>
-" quickfix list
-nnoremap <silent> [c :cprevious<CR>
-nnoremap <silent> ]c :cnext<CR>
-" tags list
-nnoremap <silent> [t :tprevious<CR>
-nnoremap <silent> ]t :tnext<CR>
+" nnoremap <silent> [b :bprevious<CR>
+" nnoremap <silent> ]b :bnext<CR>
+" " quickfix list
+" nnoremap <silent> [c :cprevious<CR>
+" nnoremap <silent> ]c :cnext<CR>
+" " tags list
+" nnoremap <silent> [t :tprevious<CR>
+" nnoremap <silent> ]t :tnext<CR>
 
 " ========
 " FOLDINDG
 " ========
-nnoremap zi :<C-u>call <SID>ToggleFoldColumn()<CR>zi
-nnoremap zo :<C-u>call <SID>SetFoldColumn()<CR>zo
-nnoremap zr :<C-u>call <SID>SetFoldColumn()<CR>zr
-nnoremap zm :<C-u>call <SID>SetFoldColumn()<CR>zm
-nnoremap zc :<C-u>call <SID>SetFoldColumn()<CR>zc
-nnoremap zO :<C-u>call <SID>SetFoldColumn()<CR>zO
-nnoremap zC :<C-u>call <SID>SetFoldColumn()<CR>zC
-nnoremap zM :<C-u>call <SID>SetFoldColumn()<CR>zM
-
-function! s:ToggleFoldColumn()
-    if &foldcolumn
-        setlocal foldcolumn=0
-    else
-        setlocal foldcolumn=3
-    endif
-endfunction
-
-function! s:SetFoldColumn()
-    if &foldcolumn == 0
-        setlocal foldcolumn=3
-    endif
-endfunction
-
-" ============
-" РУССКИЙ ЯЗЫК
-" ============
-
-" возможность переключать раскладку на русскую в режиме вставки по <Ctrl 6> или <Ctrl ^>, как посмотреть
-set keymap=russian-jcukenwin
-set iminsert=0   " эта строка делает по-умолчанию английскую раскладку
+" nnoremap zi :<C-u>call <SID>ToggleFoldColumn()<CR>zi
+" nnoremap zo :<C-u>call <SID>SetFoldColumn()<CR>zo
+" nnoremap zr :<C-u>call <SID>SetFoldColumn()<CR>zr
+" nnoremap zm :<C-u>call <SID>SetFoldColumn()<CR>zm
+" nnoremap zc :<C-u>call <SID>SetFoldColumn()<CR>zc
+" nnoremap zO :<C-u>call <SID>SetFoldColumn()<CR>zO
+" nnoremap zC :<C-u>call <SID>SetFoldColumn()<CR>zC
+" nnoremap zM :<C-u>call <SID>SetFoldColumn()<CR>zM
+" 
+" function! s:ToggleFoldColumn()
+"     if &foldcolumn
+"         setlocal foldcolumn=0
+"     else
+"         setlocal foldcolumn=3
+"     endif
+" endfunction
+" 
+" function! s:SetFoldColumn()
+"     if &foldcolumn == 0
+"         setlocal foldcolumn=3
+"     endif
+" endfunction
+" 
+" " ============
+" " РУССКИЙ ЯЗЫК
+" " ============
+" 
+" " возможность переключать раскладку на русскую в режиме вставки по <Ctrl 6> или <Ctrl ^>, как посмотреть
+" set keymap=russian-jcukenwin
+" set iminsert=0   " эта строка делает по-умолчанию английскую раскладку
 
 
 " ==========

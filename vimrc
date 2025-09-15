@@ -44,33 +44,32 @@ let $RC="$HOME/.vim/vimrc"
 " automatic reloading of .vimrc
 autocmd! bufwritepost .vimrc source %
 
-set autowrite
-
-set number
+" set autowrite
 
 " Enable local .vimrc/.exrc
-set exrc
+" set exrc
 
 set path=.,**
 " set noswapfile
 
 " bind F4 to perform Vimgrep on word under cursor
-map <F4> :execute "vimgrep /" . expand("<cword>") . "/gj **" <Bar> cw<CR>
+" map <F4> :execute "vimgrep /" . expand("<cword>") . "/gj **" <Bar> cw<CR>
 
 " ===============
 " TABS AND SPACES
 " ===============
 " commented out because better to use language-specific settings
 
-set tabstop=4
-set shiftwidth=4
-set softtabstop=4
+" set tabstop=4
+" set shiftwidth=4
+" set softtabstop=4
 
 set expandtab    " type spaces when Tab is pressed
-set autoindent   " copy indent from current line when starting a new line
+" set autoindent   " copy indent from current line when starting a new line
 
 " F5 in Insert Mode toggles autoindent (and some other options), preserving indentation when
 " pasting from system clipboard via Ctrl Shift V
+" (this is actually specific for Vim - Neovim handles pasting automatically)
 set pastetoggle=<f5>
 
 " Remove trailing spaces in the end of file upon w command
@@ -116,10 +115,10 @@ if &t_Co > 2 || has("gui_running")
 endif
 " Ctrl-l now turns off highlighting until the next search is performed
 " (atop of its usual behaviour, which is redrawing the screen)
-nnoremap <silent> <C-l> :<C-u>nohlsearch<CR><C-l>
+" nnoremap <silent> <C-l> :<C-u>nohlsearch<CR><C-l>
 
 " Preview the first match
-set incsearch
+" set incsearch
 
 " ---------------------------------
 " redefine * and # to search for the current selection Visual mode
@@ -160,28 +159,9 @@ xnoremap & :&&<CR>
 set keymap=russian-jcukenwin
 set iminsert=0   " эта строка делает по-умолчанию английскую раскладку
 
-" ========================
-" NAVIGATION THROUGH LISTS
-" ========================
-
-" buffers
-nnoremap <silent> [b :bprevious<CR>
-nnoremap <silent> ]b :bnext<CR>
-" quickfix list
-nnoremap <silent> [c :cprevious<CR>
-nnoremap <silent> ]c :cnext<CR>
-" tags list
-nnoremap <silent> [t :tprevious<CR>
-nnoremap <silent> ]t :tnext<CR>
-
 " ====================
 " BUFFERS/TABS/WINDOWS
 " ====================
-
-" hides buffers when circling switching between them.
-" The warning about unsaved changes will be raised only
-" when attempted to exit Vim
-set hidden
 
 " in colon-commands expands %% into path for the current window's directory
 cnoremap <expr> %% getcmdtype() == ':' ? expand ('%:h').'/' : '%%'
@@ -254,7 +234,6 @@ autocmd filetype python set foldmethod=indent
 " ================
 " SYNTAX HIGHLIGHT
 " ================
-syntax on
 highlight VertSplit cterm=NONE
 " red column that marks maximal line size as per pep8
 " setlocal colorcolumn=79
@@ -288,7 +267,7 @@ highlight Comment cterm=italic
 " ====
 
 " Make Y behave like the other capital letters D and C (yank til end)
-nnoremap Y y$
+" nnoremap Y y$
 
 " Ctrl+s to ender shell from any mode
 noremap  <silent> <C-S>  :sh<CR>

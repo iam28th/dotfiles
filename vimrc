@@ -64,7 +64,7 @@ set path=.,**
 " set shiftwidth=4
 " set softtabstop=4
 
-set expandtab    " type spaces when Tab is pressed
+" set expandtab    " type spaces when Tab is pressed
 " set autoindent   " copy indent from current line when starting a new line
 
 " F5 in Insert Mode toggles autoindent (and some other options), preserving indentation when
@@ -150,14 +150,6 @@ endfunction
 " with preserving flags (it doesn't by default)
 nnoremap & :&&<CR>
 xnoremap & :&&<CR>
-
-" ============
-" РУССКИЙ ЯЗЫК
-" ============
-
-" возможность переключать раскладку на русскую в режиме вставки по <Ctrl 6> или <Ctrl ^>, как посмотреть
-set keymap=russian-jcukenwin
-set iminsert=0   " эта строка делает по-умолчанию английскую раскладку
 
 " ====================
 " BUFFERS/TABS/WINDOWS

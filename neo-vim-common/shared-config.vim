@@ -1,5 +1,7 @@
 autocmd VimEnter * :clearjumps " clear jump history at the start
 
+let mapleader = "\<space>"
+
 set number
 
 " enable project-local configuration files
@@ -9,6 +11,9 @@ set exrc
 set undofile
 
 syntax on
+
+set splitright " where new splits are created
+set splitbelow
 
 " hides buffers when circling switching between them.
 " The warning about unsaved changes will be raised only

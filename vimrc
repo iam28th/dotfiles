@@ -35,6 +35,10 @@ call plug#end()
 " GENERAL
 " =======
 
+" because of the order configuration files are loaded at startup,
+" this must be in the actual vimrc (and not in the shared config)
+set exrc 
+
 " automatic filetype detection and applying relevant indentation settings
 filetype plugin indent on
 

@@ -4,9 +4,6 @@ let mapleader = "\<space>"
 
 set number
 
-" enable project-local configuration files
-set exrc
-
 " enable persistent undo-s between sessions
 set undofile
 

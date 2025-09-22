@@ -2,6 +2,10 @@
 " for functionality that I did not bother to rewrite in lua
 " =========================================================
 
+" because of the order configuration files are loaded at startup,
+" this must be in the actual vimrc (and not in the shared config)
+set exrc 
+
 filetype plugin indent on
 
 " packadd termdebug

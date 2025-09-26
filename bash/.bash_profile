@@ -21,11 +21,6 @@ if [ -d "$HOME/.local/bin" ] ; then
     PATH="$HOME/.local/bin:$PATH"
 fi
 
-sra_path="$HOME/bin/sratoolkit/bin"
-if [ -d "$sra_path" ] ; then
-    PATH="$PATH:$sra_path"
-fi
-
 export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:/usr/local/lib"
 
 # variables used by default by make; they need to be set to empty, 

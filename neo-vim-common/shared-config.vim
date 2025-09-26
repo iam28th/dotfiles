@@ -1,8 +1,11 @@
 autocmd VimEnter * :clearjumps " clear jump history at the start
 
-let mapleader = "\<space>"
+let mapleader="\<space>"
 
 set number
+
+" C-n etc fills longest shared prefix
+set completeopt+=longest
 
 " enable persistent undo-s between sessions
 set undofile

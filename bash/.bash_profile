@@ -27,6 +27,16 @@ if [ -d "$sra_path" ] ; then
 fi
 
 export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:/usr/local/lib"
+
+# variables used by default by make; they need to be set to empty, 
+# otherwise make --warn-undefined-variables will complain about their usage in implicit rules
+export CFLAGS=
+export CXXFLAGS=
+export LDFLAGS=
+export LDLIBS=
+export LOADLIBES=
+export TARGET_ARCH=
+
 export XDG_CONFIG_HOME="$HOME/.config"
 export DOTFILES="$HOME/dotfiles"
 

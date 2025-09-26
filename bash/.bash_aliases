@@ -34,6 +34,8 @@ alias gcb='git checkout -'
 alias gcc_flags="readelf -p .GCC.command.line"
 alias vtune="/opt/intel/oneapi/vtune/2024.0/bin64/vtune"
 
+alias make="make --warn-undefined-variables"
+
 alias startx='startx ~/.config/X11/.xinitrc'
 
 # TODO as yt-dlp presetts

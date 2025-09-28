@@ -10,6 +10,8 @@ set completeopt+=longest
 " enable persistent undo-s between sessions
 set undofile
 
+set foldmethod=syntax
+
 syntax on
 
 set splitright " where new splits are created

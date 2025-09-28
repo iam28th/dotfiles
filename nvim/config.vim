@@ -6,6 +6,8 @@
 " this must be in the actual vimrc (and not in the shared config)
 set exrc 
 
+set cursorline
+
 filetype plugin indent on
 
 packadd termdebug

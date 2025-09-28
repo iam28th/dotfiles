@@ -8,7 +8,7 @@ set exrc
 
 filetype plugin indent on
 
-" packadd termdebug
+packadd termdebug
 tnoremap <C-w> <C-\><C-n><C-w>
 autocmd BufWinEnter,WinEnter term://* startinsert
 autocmd TabClosed * tabprevious
@@ -119,3 +119,14 @@ nnoremap & :&&<CR>
 xnoremap & :&&<CR>
 
 au TermOpen * setlocal nonumber
+
+" =====
+" VIEWS 
+" =====
+set viewoptions-=options
+" automatically save & restore views for C++ files
+augroup cpp_views
+    autocmd!
+    autocmd BufWinLeave * if &ft == 'cpp' | mkview | endif
+    autocmd BufWinEnter * if &ft == 'cpp' | silent! loadview | endif
+augroup END

@@ -79,37 +79,6 @@ set pastetoggle=<f5>
 " Remove trailing spaces in the end of file upon w command
 " autocmd BufWritePre * if &ft != "cmusrc" | %s/\s\+$//e
 
-" ========
-" FOLDINDG
-" ========
-" set foldenable
-set foldmethod=syntax
-set foldlevel=5
-set foldcolumn=0
-set nofoldenable
-nnoremap zi :<C-u>call <SID>ToggleFoldColumn()<CR>zi
-nnoremap zo :<C-u>call <SID>SetFoldColumn()<CR>zo
-nnoremap zr :<C-u>call <SID>SetFoldColumn()<CR>zr
-nnoremap zm :<C-u>call <SID>SetFoldColumn()<CR>zm
-nnoremap zc :<C-u>call <SID>SetFoldColumn()<CR>zc
-nnoremap zO :<C-u>call <SID>SetFoldColumn()<CR>zO
-nnoremap zC :<C-u>call <SID>SetFoldColumn()<CR>zC
-nnoremap zM :<C-u>call <SID>SetFoldColumn()<CR>zM
-
-function! s:ToggleFoldColumn()
-    if &foldcolumn
-        setlocal foldcolumn=0
-    else
-        setlocal foldcolumn=3
-    endif
-endfunction
-
-function! s:SetFoldColumn()
-    if &foldcolumn == 0
-        setlocal foldcolumn=3
-    endif
-endfunction
-
 " ================
 " SEARCH & REPLACE
 " ================

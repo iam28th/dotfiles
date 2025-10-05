@@ -54,7 +54,11 @@ def download_album(link):
     sp.run(["mkdir", "-p", folder])
 
     LOGGER.info("Calling yt-dlp")
-    sp.run(f"yt-dlp --format mp3-128 {link}", shell=True, cwd=folder)
+    sp.run(
+        f"yt-dlp --format mp3-128 {link}",
+        shell=True,
+        cwd=folder,
+    )
 
     LOGGER.info("Setting tags (id3)")
     sp.run(  # TODO: one command

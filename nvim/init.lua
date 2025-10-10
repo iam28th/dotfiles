@@ -20,6 +20,9 @@ vim.cmd('set termguicolors')
 -- options that I did not bother to rewrite it lua yet
 vim.cmd('source ~/.config/nvim/config.vim')
 
+-- screw editorconfig
+vim.g.editorconfig = false
+
 -- ================
 --       LSP
 -- ================

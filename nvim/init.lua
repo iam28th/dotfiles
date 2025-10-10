@@ -78,41 +78,41 @@ vim.api.nvim_create_autocmd('LspAttach', {
 
 -- enable auto format by default;
 -- to disable it for a specific project, add this line to this project's .nvimrc:
+-- TODO: add toggle & display current
 -- lua vim.api.nvim_del_augroup_by_name("auto_fmt")
-local group = vim.api.nvim_create_augroup("auto_fmt", { clear = true })
-vim.api.nvim_create_autocmd("BufWritePre", {
-    group = "auto_fmt",
-    callback = function()
-        vim.lsp.buf.format { async = false }
-    end
-})
+-- local group = vim.api.nvim_create_augroup("auto_fmt", { clear = true })
+-- vim.api.nvim_create_autocmd("BufWritePre", {
+--     group = "auto_fmt",
+--     callback = function()
+--         vim.lsp.buf.format { async = false }
+--     end
+-- })
 
-
--- Filetype-specific stuff
+-- Filetype-specific stuff TODO: move to python-specific; add toggle & display current
 -- fix-all + format in python files with ruff server:
-vim.api.nvim_create_autocmd("BufWritePre", {
-  group = "auto_fmt",
-  pattern = "*.py",
-  callback = function()
-    if vim.bo.ft == "python" then
-      local params = {
-        context = { only = { "source.fixAll.ruff" } },
-        apply = true,
-      }
-
-      local done = false
-      vim.lsp.buf.code_action(params, function()
-        done = true
-      end)
-
-      -- Wait up to 50ms for the fixes to apply before continuing
-      vim.wait(50, function() return done end, 10)
-
-      -- Now that ruff has fixed everything, we format before saving
-      vim.lsp.buf.format { async = false }
-    end
-  end,
-})
+-- vim.api.nvim_create_autocmd("BufWritePre", {
+--   group = "auto_fmt",
+--   pattern = "*.py",
+--   callback = function()
+--     if vim.bo.ft == "python" then
+--       local params = {
+--         context = { only = { "source.fixAll.ruff" } },
+--         apply = true,
+--       }
+-- 
+--       local done = false
+--       vim.lsp.buf.code_action(params, function()
+--         done = true
+--       end)
+-- 
+--       -- Wait up to 50ms for the fixes to apply before continuing
+--       vim.wait(50, function() return done end, 10)
+-- 
+--       -- Now that ruff has fixed everything, we format before saving
+--       vim.lsp.buf.format { async = false }
+--     end
+--   end,
+-- })
 
 -- indentation for C++ project files
 vim.api.nvim_create_autocmd("FileType", {

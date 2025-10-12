@@ -41,7 +41,14 @@ export EDITOR=vim
 export MANPAGER='nvim +Man!'
 
 export TEXTBROWSER='w3m'
-export WWW_HOME="https://lite.duckduckgo.com/lite/"  # homepage for w3m
+
+# homepage for w3m
+if [[ -f "$HOME/.w3m/homepage.html" ]]; then
+	export WWW_HOME="$HOME/.w3m/homepage.html" 
+else
+	export WWW_HOME="https://lite.duckduckgo.com/lite/"
+fi
+
 
 export SOURCE_LANG='ru' # default source language to for 'trans' cli
 

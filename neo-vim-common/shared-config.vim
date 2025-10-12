@@ -6,6 +6,9 @@ set number
 
 " C-n etc fills longest shared prefix
 set completeopt+=longest
+" Similarly, complete longest shared prefix when searching for files
+set wildmenu
+set wildmode=longest:full,full
 
 " enable persistent undo-s between sessions
 set undofile

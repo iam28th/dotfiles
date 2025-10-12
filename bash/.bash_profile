@@ -26,6 +26,7 @@ export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:/usr/local/lib"
 # variables used by default by make; they need to be set to empty, 
 # otherwise make --warn-undefined-variables will complain about their usage in implicit rules
 export CFLAGS=
+export CPPFLAGS=
 export CXXFLAGS=
 export LDFLAGS=
 export LDLIBS=

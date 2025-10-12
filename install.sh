@@ -118,6 +118,7 @@ ln -sf "$DOTFILES/w3m/config" "$HOME/.w3m"
 ln -sf "$DOTFILES/w3m/keymap" "$HOME/.w3m"
 ln -sf "$DOTFILES/w3m/siteconf" "$HOME/.w3m"
 ln -sf "$DOTFILES/w3m/search-page.html" "$HOME/.w3m/homepage.html"
+ln -sf "$DOTFILES/w3m/cgi-bin" "$HOME/.w3m/cgi-bin"
 
 # tmux
 TMUX_VERSION="$(tmux -V | cut -d ' ' -f 2 | head -c3)"

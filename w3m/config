@@ -83,7 +83,7 @@ urimethodmap ~/.w3m/urimethodmap, /usr/etc/w3m/urimethodmap
 editor /usr/bin/vim
 mailto_options 1
 mailer /usr/bin/mail
-extbrowser /usr/bin/firefox
+extbrowser /usr/bin/brave
 extbrowser2
 extbrowser3
 extbrowser4
@@ -113,33 +113,33 @@ follow_redirection 10
 meta_refresh 0
 localhost_only 0
 dns_order 0
-nntpserver
-nntpmode
+nntpserver 
+nntpmode 
 max_news 50
 use_proxy 1
-http_proxy
-https_proxy
-gopher_proxy
-ftp_proxy
-no_proxy
+http_proxy 
+https_proxy 
+gopher_proxy 
+ftp_proxy 
+no_proxy 
 noproxy_netaddr 1
 no_cache 0
 ssl_forbid_method 2, 3, t, 5
-ssl_min_version
-ssl_cipher
+ssl_min_version 
+ssl_cipher 
 ssl_verify_server 1
-ssl_cert_file
-ssl_key_file
-ssl_ca_path
-ssl_ca_file
+ssl_cert_file 
+ssl_key_file 
+ssl_ca_path 
+ssl_ca_file 
 ssl_ca_default 1
 use_cookie 1
 show_cookie 0
 accept_cookie 1
 accept_bad_cookie 0
-cookie_reject_domains
-cookie_accept_domains
-cookie_avoid_wrong_number_of_dots
+cookie_reject_domains 
+cookie_accept_domains 
+cookie_avoid_wrong_number_of_dots 
 display_charset UTF-8
 document_charset UTF-8
 auto_detect 2

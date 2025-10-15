@@ -3,6 +3,7 @@ tags
 *.bckp
 *.exrc
 *.o
+*.so
 tmp*
 # compile commands for clangd/clang-tidy
 compile_commands.json

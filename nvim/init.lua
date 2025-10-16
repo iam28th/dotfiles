@@ -27,8 +27,8 @@ vim.g.editorconfig = false
 --       LSP
 -- ================
 
-require'lspconfig'.clangd.setup{}
-require'lspconfig'.ruff.setup{}
+vim.lsp.enable('clangd')
+vim.lsp.enable('ruff')
 vim.lsp.set_log_level("off")
 
 -- Global mappings.

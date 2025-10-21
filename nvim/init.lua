@@ -6,6 +6,8 @@ local Plug = vim.fn['plug#']
 vim.call('plug#begin')
 
 Plug 'https://github.com/tpope/vim-fugitive'
+vim.cmd('autocmd User FugitiveIndex nnoremap <buffer> dt :Gtabedit <Plug><cfile><Bar>Gdiffsplit<CR>')
+
 Plug 'https://github.com/neovim/nvim-lspconfig'
 Plug('bluz71/vim-moonfly-colors', {['as'] = 'moonfly' })
 

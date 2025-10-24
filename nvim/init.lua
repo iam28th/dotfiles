@@ -14,7 +14,7 @@ Plug('bluz71/vim-moonfly-colors', {['as'] = 'moonfly' })
 vim.call('plug#end')
 ------------------
 
-vim.cmd('colorscheme moonfly')
+vim.cmd('silent! colorscheme moonfly')
 vim.cmd('set termguicolors')
 
 -- options that I did not bother to rewrite it lua yet

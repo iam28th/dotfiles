@@ -28,6 +28,12 @@ vim.g.editorconfig = false
 -- ================
 
 vim.lsp.enable('clangd')
+vim.lsp.start({
+  name = 'clangd',
+  cmd = {'clangd', '--enable-config'},
+  root_dir = vim.fn.getcwd()
+})
+
 vim.lsp.enable('ruff')
 vim.lsp.set_log_level("off")
 
@@ -45,6 +51,12 @@ vim.api.nvim_create_autocmd('LspAttach', {
   callback = function(ev)
     -- Enable completion triggered by <c-x><c-o>
     vim.bo[ev.buf].omnifunc = 'v:lua.vim.lsp.omnifunc'
+
+    -- Use tags file if available
+    -- TODO: make a toggle between lsp and ctags
+    if vim.fn.filereadable('tags') == 1 then
+        vim.bo[ev.buf].tagfunc = nil
+    end
 
     -- Buffer local mappings.
     -- See `:help vim.lsp.*` for documentation on any of the below functions

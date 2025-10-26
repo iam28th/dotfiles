@@ -1,6 +1,6 @@
 [lint]
     extend-select = ['N', 'I']
     fixable = ['I']
-    ignore = ['F403', 'F405', 'E999', 'E731', 'N801', 'N802']
+    ignore = ['F403', 'F405', 'E999', 'E731', 'E741', 'N801', 'N802', 'N806']
 [format]
     quote-style = "double"

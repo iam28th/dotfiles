@@ -10,6 +10,9 @@ set completeopt+=longest
 set wildmenu
 set wildmode=longest:full,full
 
+" ditch the mouse
+set mouse=
+
 " enable persistent undo-s between sessions
 set undofile
 

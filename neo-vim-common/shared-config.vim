@@ -54,12 +54,14 @@ nnoremap zw :<C-u>windo set wrap!<CR>
 " NAVIGATION THROUGH LISTS
 " ========================
 
+" Ctrl-q to close current tab (w3m-like)
+nnoremap <C-q> :tabclose<CR> 
 " buffers
 nnoremap <silent> [b :bprevious<CR>
 nnoremap <silent> ]b :bnext<CR>
 " quickfix list
-nnoremap <silent> [c :cprevious<CR>
-nnoremap <silent> ]c :cnext<CR>
+" nnoremap <silent> [c :cprevious<CR>
+" nnoremap <silent> ]c :cnext<CR>
 " tags list
 nnoremap <silent> [t :tprevious<CR>
 nnoremap <silent> ]t :tnext<CR>

@@ -56,6 +56,9 @@ nnoremap zw :<C-u>windo set wrap!<CR>
 
 " Ctrl-q to close current tab (w3m-like)
 nnoremap <C-q> :tabclose<CR> 
+nnoremap <C-h> <C-w>h
+nnoremap <C-l> <C-w>l
+
 " buffers
 nnoremap <silent> [b :bprevious<CR>
 nnoremap <silent> ]b :bnext<CR>

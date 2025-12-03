@@ -5,6 +5,7 @@ tags
 *.o
 *.so
 tmp*
+vgcore.*
 # compile commands for clangd/clang-tidy
 compile_commands.json
 

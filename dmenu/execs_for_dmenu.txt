@@ -9,3 +9,4 @@ lru
 lsr
 viber
 virtualbox
+yandex-browser

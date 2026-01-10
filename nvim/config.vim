@@ -10,7 +10,8 @@ set cursorline
 
 filetype plugin indent on
 
-packadd termdebug
+packadd! termdebug
+
 tnoremap <C-w> <C-\><C-n><C-w>
 autocmd BufWinEnter,WinEnter term://* startinsert
 autocmd TabClosed * tabprevious

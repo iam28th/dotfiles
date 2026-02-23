@@ -1,6 +1,8 @@
-! hard contrast: *background: #1d2021
-*background: #282828
-! soft contrast: *background: #32302f
+! hard contrast: 
+! *background: #1d2021
+! soft contrast:
+*background: #32302f
+
 *foreground: #ebdbb2
 ! Black + DarkGrey
 *color0:  #282828
@@ -27,10 +29,14 @@
 *color7:  #a89984
 *color15: #ebdbb2
 
-
 URxvt*font: xft:JetBrains Mono:size=14:antialias=true:style=Book
 
 URxvt*letterSpace: 0
+
+! specific colors for hostname
+URxvt*color10: #C97C24
+! and for cwd
+URxvt*color12: #EFA755
 
 URxvt*borderLess: false
 URxvt*externalBorder: 0

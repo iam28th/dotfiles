@@ -40,6 +40,8 @@ export TRASH="$HOME/.trash"
 
 export EDITOR=vim
 export MANPAGER='nvim +Man!'
+# TODO: currently vim has issues displayin osc8 urls when used as a manpager
+# MANPAGER="col -b | vim +MANPAGER --not-a-term -" man ls
 
 export TEXTBROWSER='w3m'
 

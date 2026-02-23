@@ -26,6 +26,8 @@ call plug#end()
 "   filetype indent off   " Disable file-type-specific indentation
 "   syntax off            " Disable syntax highlighting =======
 
+runtime! ftplugin/man.vim
+
 
 " GENERAL
 " =======

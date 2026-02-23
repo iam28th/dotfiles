@@ -15,15 +15,10 @@ call plug#begin()
 "   - Avoid using standard Vim directory names like 'plugin'
 
 Plug 'https://github.com/tpope/vim-fugitive'
-
-Plug 'dylanaraps/wal.vim'
-
-Plug 'https://github.com/preservim/vim-indent-guides'
-autocmd VimEnter,Colorscheme * :hi IndentGuidesOdd  guibg=red   ctermbg=8
-autocmd VimEnter,Colorscheme * :hi IndentGuidesEven guibg=green ctermbg=0
-let g:indent_guides_guide_size = 1
-let g:indent_guides_start_level = 2
-let g:indent_guides_auto_colors = 0
+" status window opens in a new leftmost tab
+command! G tab Git | tabmove 0
+" dt in status window opens diffsplit on a file
+autocmd User FugitiveIndex nnoremap <buffer> dt :Gtabedit <Plug><cfile><Bar>Gvdiffsplit<CR>
 
 " " - Automatically executes `filetype plugin indent on` and `syntax enable`.
 call plug#end()
@@ -49,9 +44,6 @@ let $RC="$HOME/.vim/vimrc"
 autocmd! bufwritepost .vimrc source %
 
 " set autowrite
-
-" Enable local .vimrc/.exrc
-" set exrc
 
 set path=.,**
 " set noswapfile
@@ -232,7 +224,7 @@ highlight Comment cterm=italic
 " ====
 
 " Make Y behave like the other capital letters D and C (yank til end)
-" nnoremap Y y$
+nnoremap Y y$
 
 " Ctrl+s to ender shell from any mode
 noremap  <silent> <C-S>  :sh<CR>

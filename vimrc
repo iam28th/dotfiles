@@ -151,6 +151,7 @@ au BufWinEnter * if expand('%') != '' | silent loadview | endif
 highlight VertSplit cterm=NONE
 set cursorline
 try
+    colorscheme slate
     colorscheme retrobox
 catch /.*/
     colorscheme slate

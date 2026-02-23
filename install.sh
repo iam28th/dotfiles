@@ -45,18 +45,12 @@ shopt -u dotglob
 mkdir -p "$HOME/.vim"
 mkdir -p "$HOME/.vim/plugin"  
 ln -sf "$DOTFILES/vimrc" "$HOME/.vim/vimrc"
-shopt -s dotglob
-for f in "$DOTFILES/neo-vim-common/"*".vim"; do
-	if [[ -f "$f" ]]; then
-		# files in ~/.vim/plugin are sourced automatically
-		ln -sf "$f" "$HOME/.vim/plugin"
-	fi
-done
-shopt -u dotglob
+# file in ~/.vim/plugin are sourced automatically
+# only link bbye.vim for now;
+ln -sf "$DOTFILES/neo-vim-common/bbye.vim" "$HOME/.vim/plugin"
 
 # clangd 
 ln -sf "$DOTFILES/clangd" "$XDG_CONFIG_HOME"
-
 
 # cmus
 mkdir -p "$XDG_CONFIG_HOME/cmus"

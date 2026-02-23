@@ -9,6 +9,7 @@ set completeopt+=longest
 " Similarly, complete longest shared prefix when searching for files
 set wildmenu
 set wildmode=longest:full,full
+set wildoptions=pum
 
 " ditch the mouse
 set mouse=

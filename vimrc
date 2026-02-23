@@ -1,3 +1,4 @@
+" TODO: switch to buildin plugin manager
 " autoinstall vim-plug
 let data_dir = has('nvim') ? stdpath('data') . '/site' : '~/.vim'
 if empty(glob(data_dir . '/autoload/plug.vim'))
@@ -6,16 +7,11 @@ if empty(glob(data_dir . '/autoload/plug.vim'))
 endif
 
 call plug#begin()
-" The default plugin directory will be as follows:
-"   - Vim (Linux/macOS): '~/.vim/pluggedg
-"   - Vim (Windows): '~/vimfiles/plugged'
-"   - Neovim (Linux/macOS/Windows): stdpath('data') . '/plugged'
-" You can specify a custom plugin directory by passing it as the argument
-"   - e.g. `call plug#begin('~/.vim/plugged')`
-"   - Avoid using standard Vim directory names like 'plugin'
 
+" Fugitive
+" ========
 Plug 'https://github.com/tpope/vim-fugitive'
-" status window opens in a new leftmost tab
+" status window opens in a new and leftmost tab
 command! G tab Git | tabmove 0
 " dt in status window opens diffsplit on a file
 autocmd User FugitiveIndex nnoremap <buffer> dt :Gtabedit <Plug><cfile><Bar>Gvdiffsplit<CR>
@@ -27,7 +23,7 @@ call plug#end()
 "   syntax off            " Disable syntax highlighting =======
 
 runtime! ftplugin/man.vim
-
+packadd! termdebug
 
 " GENERAL
 " =======
@@ -35,6 +31,14 @@ runtime! ftplugin/man.vim
 " because of the order configuration files are loaded at startup,
 " this must be in the actual vimrc (and not in the shared config)
 set exrc 
+set mouse= " ditch the mouse
+syntax on
+set hidden
+set smartindent
+
+" возможность переключать раскладку на русскую в режиме вставки по <Ctrl 6> или <Ctrl ^>, как посмотреть
+set keymap=russian-jcukenwin
+set iminsert=0   " эта строка делает по-умолчанию английскую раскладку
 
 " automatic filetype detection and applying relevant indentation settings
 filetype plugin indent on
@@ -42,28 +46,7 @@ filetype plugin indent on
 let $RTP=split(&runtimepath, ',')[0]
 let $RC="$HOME/.vim/vimrc"
 
-" automatic reloading of .vimrc
-autocmd! bufwritepost .vimrc source %
-
-" set autowrite
-
 set path=.,**
-" set noswapfile
-
-" bind F4 to perform Vimgrep on word under cursor
-" map <F4> :execute "vimgrep /" . expand("<cword>") . "/gj **" <Bar> cw<CR>
-
-" ===============
-" TABS AND SPACES
-" ===============
-" commented out because better to use language-specific settings
-
-" set tabstop=4
-" set shiftwidth=4
-" set softtabstop=4
-
-" set expandtab    " type spaces when Tab is pressed
-" set autoindent   " copy indent from current line when starting a new line
 
 " F5 in Insert Mode toggles autoindent (and some other options), preserving indentation when
 " pasting from system clipboard via Ctrl Shift V
@@ -84,8 +67,7 @@ endif
 " (atop of its usual behaviour, which is redrawing the screen)
 " nnoremap <silent> <C-l> :<C-u>nohlsearch<CR><C-l>
 
-" Preview the first match
-" set incsearch
+set incsearch " Preview the first match
 
 " ---------------------------------
 " redefine * and # to search for the current selection Visual mode
@@ -121,19 +103,25 @@ xnoremap & :&&<CR>
 " ====================
 " BUFFERS/TABS/WINDOWS
 " ====================
+" to close window with and its buffer at the same time
+nnoremap <C-w>b :bdelete<CR>
+" toggle wrap (useful in vimdiff)
+nnoremap zw :<C-u>windo set wrap!<CR> 
+" Ctrl-q to close current tab (w3m-like)
+nnoremap <C-q> :tabclose<CR> 
+" I switch between vertical splits rather often...
+nnoremap <C-h> <C-w>h
+nnoremap <C-l> <C-w>l
+" tags list
+nnoremap <silent> [t :tprevious<CR>
+nnoremap <silent> ]t :tnext<CR>
+
+" buffers
+nnoremap <silent> [b :bprevious<CR>
+nnoremap <silent> ]b :bnext<CR>
 
 " in colon-commands expands %% into path for the current window's directory
 cnoremap <expr> %% getcmdtype() == ':' ? expand ('%:h').'/' : '%%'
-
-" function to open quickfix in current window
-function! OpenQuickfixHere() abort
-    copen
-    let bufn = bufnr('%')
-    let winn = winnr()
-    wincmd p
-    execute 'b'.bufn
-    execute winn.'close'
-endfunction
 
 " =======
 " PLUGINS
@@ -141,89 +129,61 @@ endfunction
 set nocompatible
 filetype plugin on
 
-" TODO: move language-specific settings to sep. files
+" TODO: move language-specific settings to sep. files ?
 " ==============
 " C/C++ SPEFIFIC
 " ==============
-autocmd filetype c,h,cc,cpp,hpp nnoremap <C-j> :make! <Bar> cwindow 10 <CR><CR><CR>
-autocmd filetype c,h,cc,cpp,hpp nnoremap <F10> :make clean<CR><CR><CR>
-autocmd filetype c,h,cc,cpp,hpp nnoremap <F9> :Termdebug <CR><C-w>2j<C-w>H<C-w>p
+" autocmd filetype c,h,cc,cpp,hpp nnoremap <C-j> :make! <Bar> cwindow 10 <CR><CR><CR>
+" autocmd filetype c,h,cc,cpp,hpp nnoremap <F10> :make clean<CR><CR><CR>
+" autocmd filetype c,h,cc,cpp,hpp nnoremap <F9> :Termdebug <CR><C-w>2j<C-w>H<C-w>p
+" autocmd FileType h,cc,cpp,hpp set keywordprg=cppman
+autocmd filetype c,h,cc,cpp,hpp nnoremap <F9> :Termdebug <CR><C-\><C-n><C-w>K<C-w>j<C-w>H<C-w>la
 
-autocmd FileType h,cc,cpp,hpp set keywordprg=cppman
-
-function! HeaderToggle(ext)
-    let filename = expand("%:t")
-    if filename =~ $".{a:ext}"
-        let header_name = expand("%:r") .. ".h"
-        if filereadable(header_name)
-            execute $"e {header_name}"
-        else
-            echo "HeaderToggle: " .. header_name .. " does not exist"
-        endif
-    else
-        let source_name = expand("%:r") .. "." .. a:ext
-        if filereadable(source_name)
-            execute $"e {source_name}"
-        else
-            echo "HeaderToggle: " .. source_name .. " does not exist"
-        endif
-    endif
-endfunction
-autocmd filetype cpp map <F4> :call HeaderToggle("cpp")<CR>
-autocmd filetype c map <F4> :call HeaderToggle("c")<CR>
-
-" ===============
-" PYTHON SPECIFIC
-" ===============
-" NB: comment this block to disable autoformat
-function! RuffFormatCurrentBuffer()
-    execute 'silent !ruff format % > /dev/null 2>&1'
-    execute 'silent !ruff check --select I --fix % > /dev/null 2>&1'
-    execute 'edit'
-endfunction
-autocmd BufWritePost *.py call RuffFormatCurrentBuffer()
-autocmd filetype python setlocal errorformat=error:\ Failed\ to\ parse\ %f:%l:%c:\ %m,%f:%l:%c:\ %m
-" autocmd filetype python setlocal errorformat=%-G%.%#
-"error: Failed to parse C_fileFormatting.py|22 col 16| Unexpected token ')'
-
-autocmd filetype python setlocal makeprg=ruff\ check\ --config\ ~/.config/python/ruff.toml\ %
-autocmd filetype python nnoremap <C-j> :make! <Bar> cwindow 10 <CR><CR><CR>
-autocmd filetype python set foldmethod=indent
-
-" ================
-" SYNTAX HIGHLIGHT
-" ================
-highlight VertSplit cterm=NONE
-" red column that marks maximal line size as per pep8
-" setlocal colorcolumn=79
-" set colorcolumn=79
+set foldmethod=manual  " manual seems more useful - to hide includes etc
+set foldtext=""
+set viewoptions=folds
+au BufWinLeave * if expand('%') != '' | mkview | endif
+au BufWinEnter * if expand('%') != '' | silent loadview | endif
 
 " ==========
 " APPEARENCE
 " ==========
-highlight ColorColumn ctermbg=1
-" try
-"     " colorscheme retrobox
-"     colorscheme habamax
-" catch /.*/
-"     colorscheme slate
-" endtry
-highlight Search ctermbg=58
-highlight FoldColumn ctermbg=233 ctermfg=196
-highlight Folded ctermbg=233 ctermfg=196
+highlight VertSplit cterm=NONE
+set cursorline
+try
+    colorscheme retrobox
+catch /.*/
+    colorscheme slate
+endtry
+
 highlight debugPC ctermbg=236 ctermfg=none
-highlight QuickFixLine ctermbg=9
+"highlight QuickFixLine ctermbg=9
+
+" =======
+" VIMDIFF
+" =======
+set diffopt=inline:word
 
 " makes vimdiff less colourful and more readable, as in this answer:
 " https://stackoverflow.com/questions/2019281/load-different-colorscheme-when-using-vimdiff
-highlight DiffAdd    cterm=bold ctermfg=none ctermbg=234
-highlight DiffDelete cterm=bold ctermfg=none ctermbg=234
-highlight DiffChange cterm=bold ctermfg=none ctermbg=234
-highlight DiffText   cterm=bold ctermfg=none ctermbg=237
-highlight Comment cterm=italic
+" highlight DiffAdd    cterm=bold ctermfg=none ctermbg=234
+" highlight DiffDelete cterm=bold ctermfg=none ctermbg=234
+" highlight DiffChange cterm=bold ctermfg=none ctermbg=234
+" highlight DiffText   cterm=bold ctermfg=none ctermbg=237
+" highlight Comment cterm=italic
 " ====
 " MISC
 " ====
+autocmd VimEnter * :clearjumps " clear jump history at the start
+
+" C-n etc fills longest shared prefix
+set completeopt+=longest
+" Similarly, complete longest shared prefix when searching for files
+set wildmenu
+set wildmode=longest:full,full
+set wildoptions=pum " popup menu for completion etc. instead of using statusline
+
+set number
 
 " Make Y behave like the other capital letters D and C (yank til end)
 nnoremap Y y$
@@ -232,3 +192,5 @@ nnoremap Y y$
 noremap  <silent> <C-S>  :sh<CR>
 vnoremap <silent> <C-S> <C-C>:sh<CR>
 inoremap <silent> <C-S> <C-O>:sh<CR>
+
+nnoremap <C-E> :Explore<CR>

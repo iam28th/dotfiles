@@ -15,3 +15,9 @@
     defaultBranch = master
 [tag]
     sort = v:refname
+[color "status"]
+    added = green
+    updated = green
+    changed = "#efa755"
+    untracked = white
+    deleted = "#ff1818"

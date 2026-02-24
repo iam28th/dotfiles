@@ -165,7 +165,7 @@ xnoremap & :&&<CR>
 " BUFFERS/TABS/WINDOWS
 " ====================
 " to close window with and its buffer at the same time
-nnoremap <C-w>b :bdelete<CR>
+nnoremap <C-b> :bdelete<CR>
 " toggle wrap (useful in vimdiff)
 nnoremap zw :<C-u>windo set wrap!<CR> 
 " Ctrl-q to close current tab (w3m-like)

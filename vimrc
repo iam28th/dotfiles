@@ -86,8 +86,14 @@ call plug#end()
 "   filetype indent off   " Disable file-type-specific indentation
 "   syntax off            " Disable syntax highlighting =======
 
+" default packages
 runtime! ftplugin/man.vim
 packadd! termdebug
+packadd! hlyank " briefly highlight area after yank
+packadd! nohlsearch " automaticaly runs :nohl after short time or entering insert mode
+packadd! comment  " gc to toggle comments
+packadd! helpcurwin " defines HelpCurwin fn; next line creates abbreviation for it 'hc'
+cnoreabbrev <expr> hc getcmdtype() == ":" && getcmdline() == 'hc' ? 'HelpCurwin' : 'hc' 
 
 " GENERAL
 " =======

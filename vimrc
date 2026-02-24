@@ -211,6 +211,10 @@ au BufWinEnter * if expand('%') != '' | silent loadview | endif
 " ==========
 " APPEARENCE
 " ==========
+" cursor shape (for urxvt)
+let &t_EI = "\033[2 q" " NORMAL  █
+let &t_SI = "\033[5 q" " INSERT  |
+
 highlight VertSplit cterm=NONE
 set cursorline
 try
@@ -226,7 +230,9 @@ highlight debugPC ctermbg=236 ctermfg=none
 " =======
 " VIMDIFF
 " =======
-set diffopt=inline:word
+if v:version >= 902
+    set diffopt=inline:word
+endif
 
 " makes vimdiff less colourful and more readable, as in this answer:
 " https://stackoverflow.com/questions/2019281/load-different-colorscheme-when-using-vimdiff

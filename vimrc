@@ -21,26 +21,28 @@ autocmd User FugitiveIndex nnoremap <buffer> dt :Gtabedit <Plug><cfile><Bar>Gvdi
 Plug 'prabirshrestha/vim-lsp'
 " put global config before register servers:
 let g:lsp_use_native_client = 0
-let g:lsp_document_highlight_enabled = 0  " don't highlight symbol under cursor
-let g:lsp_work_done_progress_enabled = 1
 let g:lsp_semantic_enabled = 1  " use lsp for syntax highlight
+let g:lsp_work_done_progress_enabled = 1
 
-" use only signs & don't show anything in insert mode
+let s:lsp_delay_long = 1500 " longer timeout to avoid flicker when switching mods
+
+" highlight settings: use only signs & don't show anything when in insert mode
 let g:lsp_diagnostics_enabled = 1
 let g:lsp_diagnostics_float_cursor = 1
 let g:lsp_diagnostics_float_delay = 10
-let g:lsp_diagnostics_float_insert_mode_enabled = 0  " don't show anything when in insert mode
-let g:lsp_diagnostics_highlights_delay = 10
-let g:lsp_diagnostics_highlights_enabled = 0
+let g:lsp_diagnostics_float_insert_mode_enabled = 0
+let g:lsp_diagnostics_highlights_delay = s:lsp_delay_long
+let g:lsp_diagnostics_highlights_enabled = 1
 let g:lsp_diagnostics_highlights_insert_mode_enabled = 0
+let g:lsp_diagnostics_signs_delay = s:lsp_delay_long
 let g:lsp_diagnostics_signs_enabled = 1
 let g:lsp_diagnostics_signs_insert_mode_enabled = 0
-let g:lsp_diagnostics_virtual_text_enabled = 0  " only signs
+let g:lsp_diagnostics_virtual_text_enabled = 0  " no inline messages
 let g:lsp_diagnostics_virtual_text_insert_mode_enabled = 0
+let g:lsp_document_code_action_signs_enabled = 0  " no annoying A> sign
+let g:lsp_document_highlight_enabled = 0  " don't highlight symbol under cursor
 let g:lsp_inlay_hints_enabled = 0
 let g:lsp_signature_help_enabled = 0
-
-let g:lsp_document_code_action_signs_enabled = 0  " no annoying A> sign
 
 if executable('clangd')
     au User lsp_setup call lsp#register_server({
@@ -69,7 +71,7 @@ function! s:on_lsp_buffer_enabled() abort
 endfunction
 
 augroup lsp_install
-    au!
+    autocmd!
     " call s:on_lsp_buffer_enabled only for languages that has the server registered.
     autocmd User lsp_buffer_enabled call s:on_lsp_buffer_enabled()
 augroup END

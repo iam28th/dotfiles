@@ -15,7 +15,7 @@ set wildoptions=pum
 set mouse=
 
 " enable persistent undo-s between sessions
-set undofile
+" set undofile
 
 set foldmethod=syntax
 

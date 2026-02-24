@@ -9,6 +9,8 @@ Plug 'https://github.com/tpope/vim-fugitive'
 vim.cmd('autocmd User FugitiveIndex nnoremap <buffer> dt :Gtabedit <Plug><cfile><Bar>Gdiffsplit<CR>')
 
 Plug 'https://github.com/neovim/nvim-lspconfig'
+Plug 'fei6409/log-highlight.nvim'
+
 Plug('bluz71/vim-moonfly-colors', {['as'] = 'moonfly' })
 
 vim.call('plug#end')
@@ -22,71 +24,65 @@ vim.cmd('source ~/.config/nvim/config.vim')
 
 -- screw editorconfig
 vim.g.editorconfig = false
+vim.o.exrc = true
 
 -- ================
 --       LSP
 -- ================
 
-vim.lsp.enable('clangd')
-vim.lsp.start({
-  name = 'clangd',
-  cmd = {'clangd', '--enable-config'},
-  root_dir = vim.fn.getcwd()
-})
-
-vim.lsp.enable('ruff')
-vim.lsp.set_log_level("off")
+-- vim.lsp.enable('ruff')
+-- vim.lsp.set_log_level("off")
 
 -- Global mappings.
 -- See `:help vim.diagnostic.*` for documentation on any of the below functions
-vim.keymap.set('n', '<space>e', vim.diagnostic.open_float)
-vim.keymap.set('n', '[d', vim.diagnostic.goto_prev)
-vim.keymap.set('n', ']d', vim.diagnostic.goto_next)
-vim.keymap.set('n', '<space>q', vim.diagnostic.setloclist)
-
--- Use LspAttach autocommand to only map the following keys
--- after the language server attaches to the current buffer
-vim.api.nvim_create_autocmd('LspAttach', {
-  group = vim.api.nvim_create_augroup('UserLspConfig', {}),
-  callback = function(ev)
-    -- Enable completion triggered by <c-x><c-o>
-    vim.bo[ev.buf].omnifunc = 'v:lua.vim.lsp.omnifunc'
-
-    -- Use tags file if available
-    -- TODO: make a toggle between lsp and ctags
-    if vim.fn.filereadable('tags') == 1 then
-        vim.bo[ev.buf].tagfunc = nil
-    end
-
-    -- Buffer local mappings.
-    -- See `:help vim.lsp.*` for documentation on any of the below functions
-    local opts = { buffer = ev.buf }
-
-    local client = vim.lsp.get_client_by_id(ev.data.client_id)
-    if client.supports_method('textDocument/definition') then
-        -- map 'go to definition' only if LSP supports it,
-        -- otherwise don't show Vim's gd
-        vim.keymap.set('n', 'gd', vim.lsp.buf.definition, opts)
-    end
-
-    vim.keymap.set('n', 'gD', vim.lsp.buf.declaration, opts)
-    vim.keymap.set('n', 'K', vim.lsp.buf.hover, opts)
-    vim.keymap.set('n', 'gi', vim.lsp.buf.implementation, opts)
-    vim.keymap.set('n', '<C-k>', vim.lsp.buf.signature_help, opts)
-    vim.keymap.set('n', '<space>wa', vim.lsp.buf.add_workspace_folder, opts)
-    vim.keymap.set('n', '<space>wr', vim.lsp.buf.remove_workspace_folder, opts)
-    vim.keymap.set('n', '<space>wl', function()
-      print(vim.inspect(vim.lsp.buf.list_workspace_folders()))
-    end, opts)
-    vim.keymap.set('n', '<space>D', vim.lsp.buf.type_definition, opts)
-    vim.keymap.set('n', '<space>rn', vim.lsp.buf.rename, opts)
-    vim.keymap.set({ 'n', 'v' }, '<space>ca', vim.lsp.buf.code_action, opts)
-    vim.keymap.set('n', 'gr', vim.lsp.buf.references, opts)
-    vim.keymap.set('n', '<space>f', function()
-      vim.lsp.buf.format { async = true }
-    end, opts)
-  end,
-})
+-- vim.keymap.set('n', '<space>e', vim.diagnostic.open_float)
+-- vim.keymap.set('n', '[d', vim.diagnostic.goto_prev)
+-- vim.keymap.set('n', ']d', vim.diagnostic.goto_next)
+-- vim.keymap.set('n', '<space>q', vim.diagnostic.setloclist)
+-- 
+-- -- Use LspAttach autocommand to only map the following keys
+-- -- after the language server attaches to the current buffer
+-- vim.api.nvim_create_autocmd('LspAttach', {
+--   group = vim.api.nvim_create_augroup('UserLspConfig', {}),
+--   callback = function(ev)
+--     -- Enable completion triggered by <c-x><c-o>
+--     vim.bo[ev.buf].omnifunc = 'v:lua.vim.lsp.omnifunc'
+-- 
+--     -- Use tags file if available
+--     -- TODO: make a toggle between lsp and ctags
+--     if vim.fn.filereadable('tags') == 1 then
+--         vim.bo[ev.buf].tagfunc = nil
+--     end
+-- 
+--     -- Buffer local mappings.
+--     -- See `:help vim.lsp.*` for documentation on any of the below functions
+--     local opts = { buffer = ev.buf }
+-- 
+--     local client = vim.lsp.get_client_by_id(ev.data.client_id)
+--     if client.supports_method('textDocument/definition') then
+--         -- map 'go to definition' only if LSP supports it,
+--         -- otherwise don't show Vim's gd
+--         vim.keymap.set('n', 'gd', vim.lsp.buf.definition, opts)
+--     end
+-- 
+--     vim.keymap.set('n', 'gD', vim.lsp.buf.declaration, opts)
+--     vim.keymap.set('n', 'K', vim.lsp.buf.hover, opts)
+--     vim.keymap.set('n', 'gi', vim.lsp.buf.implementation, opts)
+--     vim.keymap.set('n', '<C-k>', vim.lsp.buf.signature_help, opts)
+--     vim.keymap.set('n', '<space>wa', vim.lsp.buf.add_workspace_folder, opts)
+--     vim.keymap.set('n', '<space>wr', vim.lsp.buf.remove_workspace_folder, opts)
+--     vim.keymap.set('n', '<space>wl', function()
+--       print(vim.inspect(vim.lsp.buf.list_workspace_folders()))
+--     end, opts)
+--     vim.keymap.set('n', '<space>D', vim.lsp.buf.type_definition, opts)
+--     vim.keymap.set('n', '<space>rn', vim.lsp.buf.rename, opts)
+--     vim.keymap.set({ 'n', 'v' }, '<space>ca', vim.lsp.buf.code_action, opts)
+--     vim.keymap.set('n', 'gr', vim.lsp.buf.references, opts)
+--     vim.keymap.set('n', '<space>f', function()
+--       vim.lsp.buf.format { async = true }
+--     end, opts)
+--   end,
+-- })
 
 -- enable auto format by default;
 -- to disable it for a specific project, add this line to this project's .nvimrc:

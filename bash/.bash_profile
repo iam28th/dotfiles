@@ -38,6 +38,7 @@ export DOTFILES="$HOME/dotfiles"
 
 export TRASH="$HOME/.trash"
 
+export ADB=$(which adb)
 export EDITOR=vim
 export MANPAGER='nvim +Man!'
 # TODO: currently vim has issues displayin osc8 urls when used as a manpager

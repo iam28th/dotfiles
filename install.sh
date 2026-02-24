@@ -14,6 +14,7 @@ mkdir -p "$TRASH"
 # X11
 rm -rf "$XDG_CONFIG_HOME/X11"
 ln -sf "$DOTFILES/X11" "$XDG_CONFIG_HOME"
+ln -sf "$DOTFILES/X11/.xinitrc" "$HOME/.xsession" # some environments use .xsession
 
 # i3
 rm -rf "$XDG_CONFIG_HOME/i3"

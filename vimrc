@@ -78,7 +78,7 @@ augroup END
 
 " Other misc plugins
 Plug 'rhysd/vim-healthcheck'
-
+Plug 'fei6409/log-highlight.nvim'
 
 " " - Automatically executes `filetype plugin indent on` and `syntax enable`.
 call plug#end()
@@ -89,11 +89,13 @@ call plug#end()
 " default packages
 runtime! ftplugin/man.vim
 packadd! termdebug
-packadd! hlyank " briefly highlight area after yank
-packadd! nohlsearch " automaticaly runs :nohl after short time or entering insert mode
-packadd! comment  " gc to toggle comments
-packadd! helpcurwin " defines HelpCurwin fn; next line creates abbreviation for it 'hc'
-cnoreabbrev <expr> hc getcmdtype() == ":" && getcmdline() == 'hc' ? 'HelpCurwin' : 'hc' 
+if v:version >= 902
+    packadd! hlyank " briefly highlight area after yank
+    packadd! nohlsearch " automaticaly runs :nohl after short time or entering insert mode
+    packadd! comment  " gc to toggle comments
+    packadd! helpcurwin " defines HelpCurwin fn; next line creates abbreviation for it 'hc'
+    cnoreabbrev <expr> hc getcmdtype() == ":" && getcmdline() == 'hc' ? 'HelpCurwin' : 'hc' 
+endif
 
 " GENERAL
 " =======
@@ -258,6 +260,8 @@ set completeopt+=longest
 set wildmenu
 set wildmode=longest:full,full
 set wildoptions=pum " popup menu for completion etc. instead of using statusline
+
+set shell=/bin/bash
 
 set number
 

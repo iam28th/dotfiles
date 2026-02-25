@@ -263,6 +263,8 @@ set wildoptions=pum " popup menu for completion etc. instead of using statusline
 
 set shell=/bin/bash
 
+set laststatus=2
+
 set number
 
 " Make Y behave like the other capital letters D and C (yank til end)

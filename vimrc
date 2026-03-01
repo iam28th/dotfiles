@@ -105,7 +105,8 @@ set mouse=  " ditch the mouse
 set ttymouse= 
 syntax on
 set hidden
-set smartindent
+set autoindent   " copy indent from previous line
+set smartindent  " and be smart about it...
 
 " возможность переключать раскладку на русскую в режиме вставки по <Ctrl 6> или <Ctrl ^>, как посмотреть
 set keymap=russian-jcukenwin

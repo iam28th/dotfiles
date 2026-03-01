@@ -1,4 +1,4 @@
-" TODO: switch to buildin plugin manager
+" TODO: switch to builtin plugin manager
 " autoinstall vim-plug
 let data_dir = has('nvim') ? stdpath('data') . '/site' : '~/.vim'
 if empty(glob(data_dir . '/autoload/plug.vim'))
@@ -16,65 +16,62 @@ command! G tab Git | tabmove 0
 " dt in status window opens diffsplit on a file
 autocmd User FugitiveIndex nnoremap <buffer> dt :Gtabedit <Plug><cfile><Bar>Gvdiffsplit<CR>
 
-" vim-lsp
-" =======
-Plug 'prabirshrestha/vim-lsp'
-" put global config before register servers:
-let g:lsp_use_native_client = 0
-let g:lsp_semantic_enabled = 1  " use lsp for syntax highlight
-let g:lsp_work_done_progress_enabled = 1
+" ALE - linters (it's lsp is meh tho)
+" ===================
+Plug 'dense-analysis/ale'
+let g:ale_enabled = 1
+let g:ale_disable_lsp = 1
+let g:ale_completion_enabled = 0  " will use dedicated lsp client for that...
+let g:ale_linters_explicit = 1  " only use explicitly set linters 
+let g:ale_lint_on_text_changed = 0  " don't show new diagnostics while I type
+let g:ale_fix_on_save = 1
 
-let s:lsp_delay_long = 1500 " longer timeout to avoid flicker when switching mods
+" Example for setting up ALE (it's better to put these in per-project .exrc)
+" let g:ale_fixers = {
+"       \  '*' : ['remove_trailing_lines', 'trim_whitespace'],
+"       \  'cpp' : ['clang-format']
+"       \}
+" 
+" let g:ale_linters = {
+"       \'cpp' : ['cppcheck', 'clangtidy']
+"       \}
+" let g:ale_cpp_cppcheck_options = '--enable=style --suppress=functionStatic --suppress=constParameterReference --suppress=constVariablePointer'
 
-" highlight settings: use only signs & don't show anything when in insert mode
-let g:lsp_diagnostics_enabled = 1
-let g:lsp_diagnostics_float_cursor = 1
-let g:lsp_diagnostics_float_delay = 10
-let g:lsp_diagnostics_float_insert_mode_enabled = 0
-let g:lsp_diagnostics_highlights_delay = s:lsp_delay_long
-let g:lsp_diagnostics_highlights_enabled = 1
-let g:lsp_diagnostics_highlights_insert_mode_enabled = 0
-let g:lsp_diagnostics_signs_delay = s:lsp_delay_long
-let g:lsp_diagnostics_signs_enabled = 1
-let g:lsp_diagnostics_signs_insert_mode_enabled = 0
-let g:lsp_diagnostics_virtual_text_enabled = 0  " no inline messages
-let g:lsp_diagnostics_virtual_text_insert_mode_enabled = 0
-let g:lsp_document_code_action_signs_enabled = 0  " no annoying A> sign
-let g:lsp_document_highlight_enabled = 0  " don't highlight symbol under cursor
-let g:lsp_inlay_hints_enabled = 0
-let g:lsp_signature_help_enabled = 0
+nnoremap ]d :ALENextWrap<CR>
+nnoremap [d :ALEPreviousWrap<CR>
 
-if executable('clangd')
-    au User lsp_setup call lsp#register_server({
-        \ 'name': 'clangd',
-        \ 'cmd': {server_info->['clangd', '--enable-config', '--background-index', '--clang-tidy']},
-        \ 'allowlist': ['c', 'cpp'],
-        \ })
-endif
+" LSP
+" ===
+Plug 'https://github.com/yegappan/lsp'
+let lspOpts = #{
+	\ aleSupport: v:true,
+	\ autoComplete: v:false,
+	\ autoHighlightDiags: v:false,
+	\ hoverFallback: v:true,
+	\ definitionFallback: v:true,
+	\ semanticHighlight: v:true,
+	\ ignoreMissingServer: v:true,
+	\ showInlayHints: v:false,
+	\ showSignature: v:false,
+	\ bufferCompletionTimeout: 1500
+	\}
 
-function! s:on_lsp_buffer_enabled() abort
-    setlocal omnifunc=lsp#complete
-    setlocal signcolumn=auto  " show column only when there is a sign to display
-    if exists('+tagfunc') | setlocal tagfunc=lsp#tagfunc | endif
-    nmap <buffer> gd <plug>(lsp-definition)
-    nmap <buffer> gs <plug>(lsp-document-symbol-search)
-    nmap <buffer> gS <plug>(lsp-workspace-symbol-search)
-    nmap <buffer> gr <plug>(lsp-references)
-    nmap <buffer> gi <plug>(lsp-implementation)
-    nmap <buffer> [d <plug>(lsp-previous-diagnostic)
-    nmap <buffer> ]d <plug>(lsp-next-diagnostic)
-    nmap <buffer> K <plug>(lsp-hover)
+autocmd User LspSetup call LspOptionsSet(lspOpts)
+let lspServers = [#{
+	\	  name: 'clang',
+	\	  filetype: ['c', 'cpp'],
+	\	  path: 'clangd',
+	\         features: {'diagnostics': v:false},
+	\	  args: ['--background-index']
+	\ }]
 
-    nmap <buffer> <C-f> :LspDocumentDiagnostic<CR>
 
-    let g:lsp_format_sync_timeout = 1000
-endfunction
-
-augroup lsp_install
-    autocmd!
-    " call s:on_lsp_buffer_enabled only for languages that has the server registered.
-    autocmd User lsp_buffer_enabled call s:on_lsp_buffer_enabled()
-augroup END
+autocmd User LspSetup call LspAddServer(lspServers)
+" TODO group or something
+autocmd filetype c,h,cc,cpp,hpp nnoremap K <cmd>LspHover<cr>
+autocmd filetype c,h,cc,cpp,hpp nnoremap <c-]> <cmd>LspGotoDefinition<cr>
+autocmd filetype c,h,cc,cpp,hpp nnoremap gd    <cmd>LspGotoDeclaration<cr>
+autocmd filetype c,h,cc,cpp,hpp nnoremap g]    <cmd>LspPeekDefinition<cr>
 
 " Other misc plugins
 Plug 'rhysd/vim-healthcheck'
@@ -88,7 +85,10 @@ call plug#end()
 
 " default packages
 runtime! ftplugin/man.vim
-packadd! termdebug
+
+packadd! termdebug " maps configure window location
+autocmd filetype c,h,cc,cpp,hpp nnoremap <F9> :Termdebug <CR><C-w>2j<C-w>H<C-w>p
+
 if v:version >= 902
     packadd! hlyank " briefly highlight area after yank
     packadd! nohlsearch " automaticaly runs :nohl after short time or entering insert mode
@@ -134,9 +134,6 @@ if &t_Co > 2 || has("gui_running")
   " Switch on highlighting the last used search pattern.
   set hlsearch
 endif
-" Ctrl-l now turns off highlighting until the next search is performed
-" (atop of its usual behaviour, which is redrawing the screen)
-" nnoremap <silent> <C-l> :<C-u>nohlsearch<CR><C-l>
 
 set incsearch " Preview the first match
 
@@ -204,11 +201,9 @@ filetype plugin on
 " ==============
 " C/C++ SPEFIFIC
 " ==============
-autocmd filetype c,h,cc,cpp,hpp nnoremap <C-j> :make! <Bar> cwindow 10 <CR><CR><CR>
-" autocmd filetype c,h,cc,cpp,hpp nnoremap <F10> :make clean<CR><CR><CR>
+autocmd filetype c,h,cc,cpp,hpp nnoremap <C-j> :update <Bar> make! <Bar> cwindow 10 <CR><CR><CR>
 autocmd filetype c,h,cc,cpp,hpp nnoremap <F9> :Termdebug <CR><C-w>2j<C-w>H<C-w>p
 " autocmd FileType h,cc,cpp,hpp set keywordprg=cppman
-" autocmd filetype c,h,cc,cpp,hpp nnoremap <F9> :Termdebug <CR><C-\><C-n><C-w>K<C-w>j<C-w>H<C-w>la
 
 set foldmethod=manual  " manual seems more useful - to hide includes etc
 set foldtext=""

@@ -6,39 +6,51 @@ if empty(glob(data_dir . '/autoload/plug.vim'))
   autocmd VimEnter * PlugInstall --sync | source $MYVIMRC
 endif
 
+" Colorscheme
+" ===========
+" NOTE: colorscheme selection must be before any separate highlight settings
+set termguicolors
+try
+    colorscheme slate
+    colorscheme retrobox
+catch /.*/
+    colorscheme slate
+endtry
+
+" =======
+" Plugins
+" =======
 call plug#begin()
 
 " Fugitive
 " ========
 Plug 'https://github.com/tpope/vim-fugitive'
-" status window opens in a new and leftmost tab
-command! G tab Git | tabmove 0
-" dt in status window opens diffsplit on a file
+command! G tab Git | tabmove 0  " status window opens in a new and leftmost tab
+" dt in status window opens vdiffsplit on a file in a new tab
 autocmd User FugitiveIndex nnoremap <buffer> dt :Gtabedit <Plug><cfile><Bar>Gvdiffsplit<CR>
+
+" Vim-gitgutter
+" ===========
+let g:gitgutter_enabled = 0  " disable by default, but no signs
+Plug 'https://github.com/airblade/vim-gitgutter.git'
 
 " ALE - linters (it's lsp is meh tho)
 " ===================
-Plug 'dense-analysis/ale'
 let g:ale_enabled = 1
 let g:ale_disable_lsp = 1
 let g:ale_completion_enabled = 0  " will use dedicated lsp client for that...
-let g:ale_linters_explicit = 1  " only use explicitly set linters 
+let g:ale_linters_explicit = 1  " only use explicitly set linters
 let g:ale_lint_on_text_changed = 0  " don't show new diagnostics while I type
 let g:ale_fix_on_save = 1
+let g:ale_cursor_detail = 0
+let g:ale_echo_cursor = 0
+let g:ale_virtualtext_cursor = 'current'  " show virtual text only for current line
 
-" Example for setting up ALE (it's better to put these in per-project .exrc)
-" let g:ale_fixers = {
-"       \  '*' : ['remove_trailing_lines', 'trim_whitespace'],
-"       \  'cpp' : ['clang-format']
-"       \}
-" 
-" let g:ale_linters = {
-"       \'cpp' : ['cppcheck', 'clangtidy']
-"       \}
-" let g:ale_cpp_cppcheck_options = '--enable=style --suppress=functionStatic --suppress=constParameterReference --suppress=constVariablePointer'
-
-nnoremap ]d :ALENextWrap<CR>
-nnoremap [d :ALEPreviousWrap<CR>
+Plug 'dense-analysis/ale'
+nnoremap <silent> ]d :ALENextWrap<CR>
+nnoremap <silent> [d :ALEPreviousWrap<CR>
+let g:ale_fixers = {'*' : ['remove_trailing_lines', 'trim_whitespace']}  " enable for all files (this might backfire in some configs though)
+" see also vim/exrc_cpp.vim
 
 " LSP
 " ===
@@ -47,35 +59,44 @@ let lspOpts = #{
 	\ aleSupport: v:true,
 	\ autoComplete: v:false,
 	\ autoHighlightDiags: v:false,
-	\ hoverFallback: v:true,
+	\ bufferCompletionTimeout: 1500,
 	\ definitionFallback: v:true,
-	\ semanticHighlight: v:true,
+	\ hoverFallback: v:true,
 	\ ignoreMissingServer: v:true,
+	\ omniComplete: v:true,
+	\ semanticHighlight: v:true,
 	\ showInlayHints: v:false,
-	\ showSignature: v:false,
-	\ bufferCompletionTimeout: 1500
+	\ showSignature: v:false
 	\}
-
 autocmd User LspSetup call LspOptionsSet(lspOpts)
+
 let lspServers = [#{
 	\	  name: 'clang',
 	\	  filetype: ['c', 'cpp'],
 	\	  path: 'clangd',
-	\         features: {'diagnostics': v:false},
+	\         features: {'diagnostics': v:true},
 	\	  args: ['--background-index']
 	\ }]
-
-
+" LSP turned on by default; to disable, add 'add autocmd VimEnter * LspServer stop' to .exrc
 autocmd User LspSetup call LspAddServer(lspServers)
-" TODO group or something
-autocmd filetype c,h,cc,cpp,hpp nnoremap K <cmd>LspHover<cr>
-autocmd filetype c,h,cc,cpp,hpp nnoremap <c-]> <cmd>LspGotoDefinition<cr>
-autocmd filetype c,h,cc,cpp,hpp nnoremap gd    <cmd>LspGotoDeclaration<cr>
-autocmd filetype c,h,cc,cpp,hpp nnoremap g]    <cmd>LspPeekDefinition<cr>
+
+" these do not override default mappings so they are global
+xnoremap gra :LspCodeAction<cr>
+nnoremap grn :LspRename<cr>
+nnoremap grr :LspShowReferences<cr>
+nnoremap grt :LspGotoTypeDef<cr>
+nnoremap gro :LspOutline toggle<cr>
+nnoremap gO :LspDocumentSymbol<cr>
+" but these are only for C and/or C++ files
+" (as I don't use LSP for other languages yet); and default functionality is useful
+" NOTE: leave C-] for tags
+autocmd filetype cpp nnoremap K <cmd>LspHover<cr>
+autocmd filetype cpp,c nnoremap gd :LspGotoDeclaration<cr>
+autocmd filetype cpp,c nnoremap gD :LspGotoDefinition<cr>
 
 " Other misc plugins
-Plug 'rhysd/vim-healthcheck'
-Plug 'fei6409/log-highlight.nvim'
+Plug 'https://github.com/rhysd/vim-healthcheck'
+Plug 'https://github.com/fei6409/log-highlight.nvim'
 
 " " - Automatically executes `filetype plugin indent on` and `syntax enable`.
 call plug#end()
@@ -87,23 +108,24 @@ call plug#end()
 runtime! ftplugin/man.vim
 
 packadd! termdebug " maps configure window location
-autocmd filetype c,h,cc,cpp,hpp nnoremap <F9> :Termdebug <CR><C-w>2j<C-w>H<C-w>p
+autocmd filetype c,cpp nnoremap <F9> :Termdebug <CR><C-w>2j<C-w>H<C-w>p
 
 if v:version >= 902
     packadd! hlyank " briefly highlight area after yank
     packadd! nohlsearch " automaticaly runs :nohl after short time or entering insert mode
     packadd! comment  " gc to toggle comments
     packadd! helpcurwin " defines HelpCurwin fn; next line creates abbreviation for it 'hc'
-    cnoreabbrev <expr> hc getcmdtype() == ":" && getcmdline() == 'hc' ? 'HelpCurwin' : 'hc' 
+    cnoreabbrev <expr> hc getcmdtype() == ":" && getcmdline() == 'hc' ? 'HelpCurwin' : 'hc'
 endif
 
 " GENERAL
 " =======
-
-set exrc 
-set mouse=  " ditch the mouse
-set ttymouse= 
+filetype plugin indent on  " automatic filetype detection and applying relevant indentation settings
 syntax on
+set nocompatible
+set exrc
+set mouse=  " ditch the mouse
+set ttymouse=
 set hidden
 set autoindent   " copy indent from previous line
 set smartindent  " and be smart about it...
@@ -111,9 +133,6 @@ set smartindent  " and be smart about it...
 " возможность переключать раскладку на русскую в режиме вставки по <Ctrl 6> или <Ctrl ^>, как посмотреть
 set keymap=russian-jcukenwin
 set iminsert=0   " эта строка делает по-умолчанию английскую раскладку
-
-" automatic filetype detection and applying relevant indentation settings
-filetype plugin indent on
 
 let $RTP=split(&runtimepath, ',')[0]
 let $RC="$HOME/.vim/vimrc"
@@ -125,10 +144,6 @@ set path=.,**
 " (this is actually specific for Vim - Neovim handles pasting automatically)
 set pastetoggle=<f5>
 
-" Remove trailing spaces in the end of file upon w command
-" autocmd BufWritePre * if &ft != "cmusrc" | %s/\s\+$//e
-
-" ================
 " SEARCH & REPLACE
 " ================
 if &t_Co > 2 || has("gui_running")
@@ -169,67 +184,50 @@ endfunction
 nnoremap & :&&<CR>
 xnoremap & :&&<CR>
 
-" ====================
 " BUFFERS/TABS/WINDOWS
 " ====================
+set splitright  " where to create vertical splits?
+" Ctrl-q to close current tab (w3m-like)
+nnoremap <C-q> :tabclose<CR>
 " to close window with and its buffer at the same time
 nnoremap <C-b> :bwipeout<CR>
-" toggle wrap (useful in vimdiff)
-nnoremap zw :<C-u>windo set wrap!<CR> 
-" Ctrl-q to close current tab (w3m-like)
-nnoremap <C-q> :tabclose<CR> 
 " I switch between vertical splits rather often...
 nnoremap <C-h> <C-w>h
 nnoremap <C-l> <C-w>l
-" tags list
+" tags
 nnoremap <silent> [t :tprevious<CR>
 nnoremap <silent> ]t :tnext<CR>
-
+" quickfix
+nnoremap <silent> [q :cprevious<CR>
+nnoremap <silent> ]q :cnext<CR>
 " buffers
 nnoremap <silent> [b :bprevious<CR>
 nnoremap <silent> ]b :bnext<CR>
+" location list
+nnoremap <silent> [l :lprevious<CR>
+nnoremap <silent> ]l :lnext<CR>
 
-" in colon-commands expands %% into path for the current window's directory
+" toggle wrap (useful in vimdiff)
+nnoremap zw :<C-u>windo set wrap!<CR>
+" and syntax (can be also useful in vimdiff... and on ancient vim versions with sluggish syntax highlight
+nnoremap zs :<C-u>if exists("g:syntax_on") <Bar> syntax off <Bar> else <Bar> syntax enable <Bar> endif<CR>
+
+" in colon-commands expands %% into path for the current window's directory,
+" allowing for stuff like ':lcd %%'
 cnoremap <expr> %% getcmdtype() == ':' ? expand ('%:h').'/' : '%%'
-
-" =======
-" PLUGINS
-" =======
-set nocompatible
-filetype plugin on
 
 " TODO: move language-specific settings to sep. files ?
 " ==============
 " C/C++ SPEFIFIC
 " ==============
-autocmd filetype c,h,cc,cpp,hpp nnoremap <C-j> :update <Bar> make! <Bar> cwindow 10 <CR><CR><CR>
-autocmd filetype c,h,cc,cpp,hpp nnoremap <F9> :Termdebug <CR><C-w>2j<C-w>H<C-w>p
-" autocmd FileType h,cc,cpp,hpp set keywordprg=cppman
+autocmd filetype c,cpp nnoremap <C-j> :update <Bar> make! <Bar> cwindow 10 <CR><CR><CR>
+autocmd filetype c,cpp nnoremap <F9> :Termdebug <CR><C-w>2j<C-w>H<C-w>p
 
 set foldmethod=manual  " manual seems more useful - to hide includes etc
 set foldtext=""
 set viewoptions=folds
 au BufWinLeave * if expand('%') != '' | mkview | endif
 au BufWinEnter * if expand('%') != '' | silent loadview | endif
-
-" ==========
-" APPEARENCE
-" ==========
-" cursor shape (for urxvt)
-let &t_EI = "\033[2 q" " NORMAL  █
-let &t_SI = "\033[5 q" " INSERT  |
-
-highlight VertSplit cterm=NONE
-set cursorline
-try
-    colorscheme slate
-    colorscheme retrobox
-catch /.*/
-    colorscheme slate
-endtry
-
-highlight debugPC ctermbg=236 ctermfg=none
-"highlight QuickFixLine ctermbg=9
 
 " =======
 " VIMDIFF
@@ -238,30 +236,57 @@ if v:version >= 902
     set diffopt=inline:word
 endif
 
-" makes vimdiff less colourful and more readable, as in this answer:
-" https://stackoverflow.com/questions/2019281/load-different-colorscheme-when-using-vimdiff
-" highlight DiffAdd    cterm=bold ctermfg=none ctermbg=234
-" highlight DiffDelete cterm=bold ctermfg=none ctermbg=234
-" highlight DiffChange cterm=bold ctermfg=none ctermbg=234
-" highlight DiffText   cterm=bold ctermfg=none ctermbg=237
-" highlight Comment cterm=italic
+" ==========
+" APPEARANCE
+" ==========
+set cursorline  " highlights current cursor position
+let &t_EI = "\033[2 q" " NORMAL  █
+let &t_SI = "\033[5 q" " INSERT  |
+
+highlight Comment cterm=italic
+
+let s:bg_highlight_yellow = '#514811'
+let s:bg_highlight_green = '#273923'
+let s:bg_highlight_red = '#640A00'
+let s:bg_highlight_blue = '#0f4f4f'
+let s:fg_white = '#FFFFFF'
+
+" Termdebug
+execute 'highlight debugPC guibg=' . s:bg_highlight_yellow . ' ctermfg=none cterm=bold'
+execute 'highlight debugBreakpoint guibg=' . s:bg_highlight_yellow . ' cterm=bold'
+" vimdiff
+execute 'highlight DiffAdd    cterm=bold ctermfg=none guibg=' . s:bg_highlight_green
+execute 'highlight DiffDelete cterm=bold ctermfg=none guibg=' . s:bg_highlight_green
+execute 'highlight DiffChange cterm=bold ctermfg=none guibg=' . s:bg_highlight_green
+execute 'highlight DiffText   cterm=bold ctermfg=none guibg=' . s:bg_highlight_blue
+" ALE
+execute 'highlight ALEVirtualTextError        cterm=italic guifg=' . s:fg_white . ' guibg=' . s:bg_highlight_yellow
+execute 'highlight ALEVirtualTextWarning      cterm=italic guifg=' . s:fg_white . ' guibg=' . s:bg_highlight_yellow
+execute 'highlight ALEVirtualTextStyleWarning cterm=italic guifg=' . s:fg_white . ' guibg=' . s:bg_highlight_yellow
+execute 'highlight ALESignColumnWithErrors guibg=' . s:bg_highlight_blue
+execute 'highlight ALEErrorSign guibg=' . s:bg_highlight_blue
+execute 'highlight ALEWarningSign guibg=' . s:bg_highlight_blue
+
 " ====
 " MISC
 " ====
 autocmd VimEnter * :clearjumps " clear jump history at the start
 
-" C-n etc fills longest shared prefix
-set completeopt+=longest
-" Similarly, complete longest shared prefix when searching for files
-set wildmenu
+set ttimeout
+set ttimeoutlen=50  " timeout for escape codes
+
+set completeopt+=longest  " C-n etc fills longest shared prefix
+set wildmenu  " Similarly, complete longest shared prefix when searching for files
 set wildmode=longest:full,full
 set wildoptions=pum " popup menu for completion etc. instead of using statusline
 
 set shell=/bin/bash
 
-set laststatus=2
+set laststatus=2  " always visible (it shows whether the file is modified)
 
 set number
+
+set formatoptions+=j  " J doesn't keep comment symbols when joining lines (this is default in Neovim)
 
 " Make Y behave like the other capital letters D and C (yank til end)
 nnoremap Y y$
@@ -271,4 +296,8 @@ noremap  <silent> <C-S>  :sh<CR>
 vnoremap <silent> <C-S> <C-C>:sh<CR>
 inoremap <silent> <C-S> <C-O>:sh<CR>
 
+" TODO: move cursor to current file
 nnoremap <C-E> :Explore<CR>
+
+" shortcut for vert sfind
+command! -nargs=1 -complete=file_in_path Vsfind vert sfind <args>

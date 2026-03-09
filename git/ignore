@@ -1,7 +1,11 @@
 tags
+
+# vim files
 *.swp
-*.bckp
 *.exrc
+Session.vim
+
+*.bckp
 *.o
 *.so
 tmp*

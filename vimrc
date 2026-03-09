@@ -34,6 +34,11 @@ autocmd User FugitiveIndex nnoremap <buffer> dt :Gtabedit <Plug><cfile><Bar>Gvdi
 let g:gitgutter_enabled = 0  " disable by default, but no signs
 Plug 'https://github.com/airblade/vim-gitgutter.git'
 
+" Obsession
+Plug 'https://github.com/tpope/vim-obsession'
+set statusline=%<%f\ %h%m%r%=%-14.(%l,%c%V%)\ %P  " should be clone to original format
+set statusline+=\ %{ObsessionStatus()}
+
 " ALE - linters (it's lsp is meh tho)
 " ===================
 let g:ale_enabled = 1
@@ -157,7 +162,6 @@ set incsearch " Preview the first match
 " redefine * and # to search for the current selection Visual mode
 xnoremap * :<C-u>call <SID>VSetSearch()<CR>/<C-R>=@/<CR><CR>
 xnoremap # :<C-u>call <SID>VSetSearch()<CR>?<C-R>=@/<CR><CR>
-
 function! s:VSetSearch()
   let temp = @s
   norm! gv"sy
@@ -217,26 +221,27 @@ nnoremap zs :<C-u>if exists("g:syntax_on") <Bar> syntax off <Bar> else <Bar> syn
 cnoremap <expr> %% getcmdtype() == ':' ? expand ('%:h').'/' : '%%'
 
 " TODO: move language-specific settings to sep. files ?
-" ==============
 " C/C++ SPEFIFIC
 " ==============
 autocmd filetype c,cpp nnoremap <C-j> :update <Bar> make! <Bar> cwindow 10 <CR><CR><CR>
 autocmd filetype c,cpp nnoremap <F9> :Termdebug <CR><C-w>2j<C-w>H<C-w>p
 
-set foldmethod=manual  " manual seems more useful - to hide includes etc
-set foldtext=""
-set viewoptions=folds
-au BufWinLeave * if expand('%') != '' | mkview | endif
-au BufWinEnter * if expand('%') != '' | silent loadview | endif
-
-" =======
 " VIMDIFF
 " =======
 if v:version >= 902
     set diffopt=inline:word
 endif
 
-" ==========
+" FOLDING
+" =======
+set nofoldenable " Open all folds by default (somehow this doesn't breaks sessions)
+set foldlevel=99                  " Don't open/close all folds at same indent
+set foldlevelstart=99             " Reset fold level when opening new files
+set foldmethod=indent             " Keep it simple stupid, just fold on indent
+set foldignore=''                 " Don't ignore # when folding on indent
+set foldtext=getline(v:foldstart) " Minimalist fold text, no line count etc.
+set viewoptions=folds
+
 " APPEARANCE
 " ==========
 set cursorline  " highlights current cursor position

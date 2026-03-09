@@ -195,6 +195,8 @@ set splitright  " where to create vertical splits?
 nnoremap <C-q> :tabclose<CR>
 " to close window with and its buffer at the same time
 nnoremap <C-b> :bwipeout<CR>
+" to close buffer but keep the window open
+nnoremap <C-c> :Bwipeout<CR>
 " I switch between vertical splits rather often...
 nnoremap <C-h> <C-w>h
 nnoremap <C-l> <C-w>l

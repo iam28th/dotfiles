@@ -31,7 +31,7 @@ autocmd User FugitiveIndex nnoremap <buffer> dt :Gtabedit <Plug><cfile><Bar>Gvdi
 
 " Vim-gitgutter
 " ===========
-let g:gitgutter_enabled = 0  " disable by default, but no signs
+let g:gitgutter_enabled = 0  " disable by default, toggle to display signs
 Plug 'https://github.com/airblade/vim-gitgutter.git'
 
 " Obsession
@@ -234,6 +234,10 @@ autocmd filetype c,cpp nnoremap <F9> :Termdebug <CR><C-w>2j<C-w>H<C-w>p
 if v:version >= 902
     set diffopt=inline:word
 endif
+
+" NETRW
+" =====
+let g:netrw_list_hide= '.*\.swp$,' . ' .*\.swo$'  " files to ignore when displaying dir contents
 
 " FOLDING
 " =======

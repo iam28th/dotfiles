@@ -191,6 +191,7 @@ xnoremap & :&&<CR>
 " BUFFERS/TABS/WINDOWS
 " ====================
 set splitright  " where to create vertical splits?
+set splitbelow  " where to create horizontal splits? (in particular, for preview windows)
 " Ctrl-q to close current tab (w3m-like)
 nnoremap <C-q> :tabclose<CR>
 " to close window with and its buffer at the same time

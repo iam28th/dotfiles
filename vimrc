@@ -82,11 +82,11 @@ let lspServers = [#{
 	\         features: {'diagnostics': v:true},
 	\	  args: ['--background-index']
 	\ }]
-" LSP turned on by default; to disable, add 'add autocmd VimEnter * LspServer stop' to .exrc
+" LSP turned on by default; to disable, add 'autocmd VimEnter * LspServer stop' to .exrc
 autocmd User LspSetup call LspAddServer(lspServers)
 
 " these do not override default mappings so they are global
-xnoremap gra :LspCodeAction<cr>
+nnoremap gra :LspCodeAction<cr>
 nnoremap grn :LspRename<cr>
 nnoremap grr :LspShowReferences<cr>
 nnoremap grt :LspGotoTypeDef<cr>

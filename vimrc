@@ -113,7 +113,8 @@ call plug#end()
 runtime! ftplugin/man.vim
 
 packadd! termdebug " maps configure window location
-autocmd filetype c,cpp nnoremap <F9> :Termdebug <CR><C-w>2j<C-w>H<C-w>p
+" open termdebug in the right half of the screen (assuming splitbelow & splitright are set)
+autocmd filetype c,cpp nnoremap <F9> :Termdebug <CR><C-w><C-r><C-w>j<C-w>H<C-w>p
 
 if v:version >= 902
     packadd! hlyank " briefly highlight area after yank
@@ -227,7 +228,6 @@ cnoremap <expr> %% getcmdtype() == ':' ? expand ('%:h').'/' : '%%'
 " C/C++ SPEFIFIC
 " ==============
 autocmd filetype c,cpp nnoremap <C-j> :update <Bar> make! <Bar> cwindow 10 <CR><CR><CR>
-autocmd filetype c,cpp nnoremap <F9> :Termdebug <CR><C-w>2j<C-w>H<C-w>p
 
 " VIMDIFF
 " =======

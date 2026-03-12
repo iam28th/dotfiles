@@ -14,3 +14,21 @@ let g:ale_linters = {
       \'cpp' : ['cppcheck', 'clangtidy']
       \}
 let g:ale_cpp_cppcheck_options = '--enable=style --suppress=functionStatic --suppress=constParameterReference --suppress=constVariablePointer'
+
+" to overwrite lsp options
+let lspOpts = #{
+	\ aleSupport: v:true,
+	\ autoComplete: v:false,
+	\ autoHighlightDiags: v:false,
+	\ hoverFallback: v:true,
+	\ definitionFallback: v:true,
+	\ semanticHighlight: v:false,
+	\ ignoreMissingServer: v:true,
+	\ showInlayHints: v:false,
+	\ showSignature: v:false,
+	\ bufferCompletionTimeout: 1500
+	\}
+autocmd User LspSetup call LspOptionsSet(lspOpts)
+
+" to disable lsp
+autocmd VimEnter * LspServer stop

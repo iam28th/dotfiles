@@ -36,7 +36,7 @@ Plug 'https://github.com/airblade/vim-gitgutter.git'
 
 " Obsession
 Plug 'https://github.com/tpope/vim-obsession'
-set statusline=%<%f\ %h%m%r%=%-14.(%l,%c%V%)\ %P  " should be clone to original format
+set statusline=%<%f\ %h%m%r%=%-14.(%l,%c%V%)\ %P  " should be close to original format
 set statusline+=\ %{ObsessionStatus()}
 
 " ALE - linters (it's lsp is meh tho)
@@ -73,7 +73,7 @@ let lspOpts = #{
 	\ showInlayHints: v:false,
 	\ showSignature: v:false
 	\}
-autocmd User LspSetup call LspOptionsSet(lspOpts)
+autocmd User LspSetup call LspOptionsSet(lspOpts) " to overwrie, call this line with other options lspOpts in .exrc
 
 let lspServers = [#{
 	\	  name: 'clang',

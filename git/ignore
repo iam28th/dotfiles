@@ -3,7 +3,8 @@ tags
 # vim files
 *.swp
 *.exrc
-Session.vim
+# to allow for multiple sessions
+*Session.vim
 
 *.bckp
 *.o

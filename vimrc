@@ -54,8 +54,13 @@ let g:ale_virtualtext_cursor = 'current'  " show virtual text only for current l
 Plug 'dense-analysis/ale'
 nnoremap <silent> ]d :ALENextWrap<CR>
 nnoremap <silent> [d :ALEPreviousWrap<CR>
-let g:ale_fixers = {'*' : ['remove_trailing_lines', 'trim_whitespace']}  " enable for all files (this might backfire in some configs though)
+
+" NOTE: this might backfire in some config files
 " see also vim/exrc_cpp.vim
+let g:ale_fixers = {
+	\'*' : ['remove_trailing_lines', 'trim_whitespace'],
+	\'json': ['jq']
+	\}
 
 " LSP
 " ===

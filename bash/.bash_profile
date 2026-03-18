@@ -23,7 +23,7 @@ fi
 
 export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:/usr/local/lib"
 
-# variables used by default by make; they need to be set to empty, 
+# variables used by default by make; they need to be set to empty,
 # otherwise make --warn-undefined-variables will complain about their usage in implicit rules
 export CFLAGS=
 export CPPFLAGS=
@@ -38,7 +38,7 @@ export DOTFILES="$HOME/dotfiles"
 
 export TRASH="$HOME/.trash"
 
-export ADB=$(which adb)
+export ADB=$(which adb 2> /dev/null)
 export EDITOR=vim
 export MANPAGER="vim +MANPAGER --not-a-term -"
 
@@ -46,7 +46,7 @@ export TEXTBROWSER='w3m'
 
 # homepage for w3m
 if [[ -f "$HOME/.w3m/homepage.html" ]]; then
-	export WWW_HOME="$HOME/.w3m/homepage.html" 
+	export WWW_HOME="$HOME/.w3m/homepage.html"
 else
 	export WWW_HOME="https://lite.duckduckgo.com/lite/"
 fi

@@ -1,5 +1,5 @@
 " Indentation settings
-set expandtab           " tabs to spaces
+set expandtab          " tabs to spaces
 set tabstop=2          " tab width
 set shiftwidth=2       " indent width
 set softtabstop=2      " backspace treats this many spaces as tab

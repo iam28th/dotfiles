@@ -35,9 +35,8 @@ let g:gitgutter_enabled = 0  " disable by default, toggle to display signs
 Plug 'https://github.com/airblade/vim-gitgutter.git'
 
 " Obsession
+" =========
 Plug 'https://github.com/tpope/vim-obsession'
-set statusline=%<%f\ %h%m%r%=%-14.(%l,%c%V%)\ %P  " should be close to original format
-set statusline+=\ %{ObsessionStatus()}
 
 " ALE - linters (it's lsp is meh tho)
 " ===================
@@ -47,9 +46,20 @@ let g:ale_completion_enabled = 0  " will use dedicated lsp client for that...
 let g:ale_linters_explicit = 1  " only use explicitly set linters
 let g:ale_lint_on_text_changed = 0  " don't show new diagnostics while I type
 let g:ale_fix_on_save = 1
-let g:ale_cursor_detail = 0
+
+" show warnings
 let g:ale_echo_cursor = 0
-let g:ale_virtualtext_cursor = 'current'  " show virtual text only for current line
+let g:ale_virtualtext_cursor = 'disabled'
+let g:ale_cursor_detail = 1
+let g:ale_detail_to_floating_preview = 1
+let g:ale_floating_window_border = ['│', '─', '╭', '╮', '╯', '╰', '│', '─']
+
+let g:ale_running = 0 " default valut for variable which is used to track linters in statusline
+
+" TODO
+" let g:ale_loclist_format = '%l:%c %t - %m'
+let g:ale_echo_msg_format = '(%linter%) %s'
+" let g:ale_loclist_msg_format = '(%linter%) %s'
 
 Plug 'dense-analysis/ale'
 nnoremap <silent> ]d :ALENextWrap<CR>
@@ -253,6 +263,15 @@ set foldmethod=indent             " Keep it simple stupid, just fold on indent
 set foldignore=''                 " Don't ignore # when folding on indent
 set foldtext=getline(v:foldstart) " Minimalist fold text, no line count etc.
 set viewoptions=folds
+
+" STATUSLINE
+" ==========
+set statusline=%<%f\ %h%m%r%=%-14.(%l,%c%V%)\ %P\ %{ObsessionStatus()}\ %{g:ale_running\ ?\ '[linting]'\ :\ ''}
+augroup ALEProgress
+	autocmd!
+	autocmd User ALELintPre  let g:ale_running = 1 | redrawstatus
+	autocmd User ALELintPost let g:ale_running = 0 | redrawstatus
+augroup END
 
 " APPEARANCE
 " ==========

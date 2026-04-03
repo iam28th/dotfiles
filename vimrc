@@ -316,5 +316,11 @@ inoremap <silent> <C-S> <C-O>:sh<CR>
 " TODO: move cursor to current file
 nnoremap <C-E> :Explore<CR>
 
+" Navigation with curly braces doesn't populate jumplist
+nnoremap } :keepjumps normal! }<cr>
+nnoremap { :keepjumps normal! {<cr>
+xnoremap } :<C-u>keepjumps normal! gv}<cr>
+xnoremap { :<C-u>keepjumps normal! gv{<cr>
+
 " shortcut for vert sfind
 command! -nargs=1 -complete=file_in_path Vsfind vert sfind <args>

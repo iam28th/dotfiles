@@ -283,8 +283,8 @@ let s:bg_highlight_blue = '#0f4f4f'
 let s:fg_white = '#FFFFFF'
 
 " Termdebug
-execute 'highlight debugPC guibg=' . s:bg_highlight_yellow . ' ctermfg=none cterm=bold'
-execute 'highlight debugBreakpoint guibg=' . s:bg_highlight_yellow . ' cterm=bold'
+execute 'highlight debugPC guibg=' . s:bg_highlight_blue . ' ctermfg=none cterm=bold'
+execute 'highlight debugBreakpoint guibg=' . s:bg_highlight_blue . ' cterm=bold'
 " vimdiff
 execute 'highlight DiffAdd    cterm=bold ctermfg=none guibg=' . s:bg_highlight_green
 execute 'highlight DiffDelete cterm=bold ctermfg=none guibg=' . s:bg_highlight_green
@@ -293,9 +293,9 @@ execute 'highlight DiffText   cterm=bold ctermfg=none guibg=' . s:bg_highlight_b
 " ALE
 execute 'highlight ALEError guibg=' . s:bg_highlight_red
 execute 'highlight ALEWarning guibg=' . s:bg_highlight_yellow
-execute 'highlight ALESignColumnWithErrors guibg=' . s:bg_highlight_blue
-execute 'highlight ALEErrorSign guibg=' . s:bg_highlight_blue
-execute 'highlight ALEWarningSign guibg=' . s:bg_highlight_blue
+execute 'highlight ALESignColumnWithErrors guibg=' . s:bg_highlight_red
+execute 'highlight ALEErrorSign guibg=' . s:bg_highlight_red
+execute 'highlight ALEWarningSign guibg=' . s:bg_highlight_yellow
 
 " ====
 " MISC

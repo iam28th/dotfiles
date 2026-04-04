@@ -34,10 +34,6 @@ autocmd User FugitiveIndex nnoremap <buffer> dt :Gtabedit <Plug><cfile><Bar>Gvdi
 let g:gitgutter_enabled = 0  " disable by default, toggle to display signs
 Plug 'https://github.com/airblade/vim-gitgutter.git'
 
-" Obsession
-" =========
-Plug 'https://github.com/tpope/vim-obsession'
-
 " ALE - linters (it's lsp is meh tho)
 " ===================
 let g:ale_enabled = 1
@@ -114,6 +110,8 @@ autocmd filetype cpp,c nnoremap gD :LspGotoDefinition<cr>
 " Other misc plugins
 Plug 'https://github.com/rhysd/vim-healthcheck'
 Plug 'https://github.com/fei6409/log-highlight.nvim'
+Plug 'https://github.com/tpope/vim-obsession'
+Plug 'https://github.com/jlanzarotta/bufexplorer'
 
 " " - Automatically executes `filetype plugin indent on` and `syntax enable`.
 call plug#end()

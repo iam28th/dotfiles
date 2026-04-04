@@ -107,7 +107,7 @@ autocmd filetype cpp nnoremap K <cmd>LspHover<cr>
 autocmd filetype cpp,c nnoremap gd :LspGotoDeclaration<cr>
 autocmd filetype cpp,c nnoremap gD :LspGotoDefinition<cr>
 
-" Other misc plugins
+" Plugins that don't require any configuration
 Plug 'https://github.com/rhysd/vim-healthcheck'
 Plug 'https://github.com/fei6409/log-highlight.nvim'
 Plug 'https://github.com/tpope/vim-obsession'
@@ -330,10 +330,10 @@ inoremap <silent> <C-S> <C-O>:sh<CR>
 nnoremap <C-E> :Explore<CR>
 
 " Navigation with curly braces doesn't populate jumplist
-nnoremap } :keepjumps normal! }<cr>
-nnoremap { :keepjumps normal! {<cr>
-xnoremap } :<C-u>keepjumps normal! gv}<cr>
-xnoremap { :<C-u>keepjumps normal! gv{<cr>
+nnoremap <silent> } :keepjumps normal! }<cr>
+nnoremap <silent> { :keepjumps normal! {<cr>
+xnoremap <silent> } :<C-u>keepjumps normal! gv}<cr>
+xnoremap <silent> { :<C-u>keepjumps normal! gv{<cr>
 
 " shortcut for vert sfind
 command! -nargs=1 -complete=file_in_path Vsfind vert sfind <args>

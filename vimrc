@@ -47,19 +47,16 @@ let g:ale_linters_explicit = 1  " only use explicitly set linters
 let g:ale_lint_on_text_changed = 0  " don't show new diagnostics while I type
 let g:ale_fix_on_save = 1
 
-" show warnings
-let g:ale_echo_cursor = 0
-let g:ale_virtualtext_cursor = 'disabled'
+" diagnostics display
+let g:ale_echo_cursor = 1
 let g:ale_cursor_detail = 1
 let g:ale_detail_to_floating_preview = 1
 let g:ale_floating_window_border = ['│', '─', '╭', '╮', '╯', '╰', '│', '─']
+let g:ale_virtualtext_cursor = 'disabled'
+let g:ale_loclist_msg_format = '(%linter%) %s'  " for quickfix and location lists
+let g:ale_echo_msg_format = '(%linter%)'  " echo for
 
-let g:ale_running = 0 " default valut for variable which is used to track linters in statusline
-
-" TODO
-" let g:ale_loclist_format = '%l:%c %t - %m'
-let g:ale_echo_msg_format = '(%linter%) %s'
-" let g:ale_loclist_msg_format = '(%linter%) %s'
+let g:ale_running = 0 " variable used to track running linters in statusline
 
 Plug 'dense-analysis/ale'
 nnoremap <silent> ]d :ALENextWrap<CR>
@@ -296,9 +293,8 @@ execute 'highlight DiffDelete cterm=bold ctermfg=none guibg=' . s:bg_highlight_g
 execute 'highlight DiffChange cterm=bold ctermfg=none guibg=' . s:bg_highlight_green
 execute 'highlight DiffText   cterm=bold ctermfg=none guibg=' . s:bg_highlight_blue
 " ALE
-execute 'highlight ALEVirtualTextError        cterm=italic guifg=' . s:fg_white . ' guibg=' . s:bg_highlight_yellow
-execute 'highlight ALEVirtualTextWarning      cterm=italic guifg=' . s:fg_white . ' guibg=' . s:bg_highlight_yellow
-execute 'highlight ALEVirtualTextStyleWarning cterm=italic guifg=' . s:fg_white . ' guibg=' . s:bg_highlight_yellow
+execute 'highlight ALEError guibg=' . s:bg_highlight_red
+execute 'highlight ALEWarning guibg=' . s:bg_highlight_yellow
 execute 'highlight ALESignColumnWithErrors guibg=' . s:bg_highlight_blue
 execute 'highlight ALEErrorSign guibg=' . s:bg_highlight_blue
 execute 'highlight ALEWarningSign guibg=' . s:bg_highlight_blue

@@ -33,5 +33,5 @@ browser w3m
 bind c articlelist set browser "copy() { echo -n $1 | xclip -selection clipboard ;}; copy"; open-in-browser ; set browser w3m ; toggle-article-read ;
 
 # yt{v,a} to download item from youtube in video/audio format
-bind ytv articlelist set browser "yt-dlp -P /home/iam28th/RedTide/newsboat -f \"bv*[height<=720][vcodec^=avc1]+ba[acodec^=mp4a]/best[height<=720]\" %u &"; open-in-browser-noninteractively ; set browser w3m ; toggle-article-read ;
-bind yta articlelist set browser "yt-dlp -P /home/iam28th/RedTide/newsboat -x --audio-format mp3 %u &"; open-in-browser-noninteractively ; set browser w3m ; toggle-article-read ;
+bind ytv articlelist set browser "yt-dlp -P /home/iam28th/RedTide/newsboat --remote-components ejs:github --cookies-from-browser brave -f \"bv*[height<=720][vcodec^=avc1]+ba[acodec^=mp4a]/best[height<=720]\" %u &"; open-in-browser-noninteractively ; set browser w3m ; toggle-article-read ;
+bind yta articlelist set browser "yt-dlp -P /home/iam28th/RedTide/newsboat --remote-components ejs:github --cookies-from-browser brave -x --audio-format mp3 %u &"; open-in-browser-noninteractively ; set browser w3m ; toggle-article-read ;

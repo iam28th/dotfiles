@@ -62,8 +62,8 @@ nnoremap <silent> [d :ALEPreviousWrap<CR>
 " see also vim/exrc_cpp.vim
 let g:ale_fixers = {
 	\'*' : ['remove_trailing_lines', 'trim_whitespace'],
-	\'json': ['jq']
 	\}
+" \'json': ['jq']
 
 " LSP
 " ===
@@ -309,6 +309,8 @@ set completeopt+=longest  " C-n etc fills longest shared prefix
 set wildmenu  " Similarly, complete longest shared prefix when searching for files
 set wildmode=longest:full,full
 set wildoptions=pum " popup menu for completion etc. instead of using statusline
+
+set wildignore+=*.swp  " don't suggest swap files in filepath completion
 
 set shell=/bin/bash
 

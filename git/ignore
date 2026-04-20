@@ -1,7 +1,7 @@
 tags
 
 # vim files
-*.swp
+*.sw*
 *.exrc
 # to allow for multiple sessions
 *Session.vim

@@ -234,11 +234,6 @@ nnoremap zs :<C-u>if exists("g:syntax_on") <Bar> syntax off <Bar> else <Bar> syn
 " allowing for stuff like ':lcd %%'
 cnoremap <expr> %% getcmdtype() == ':' ? expand ('%:h').'/' : '%%'
 
-" TODO: move language-specific settings to sep. files ?
-" C/C++ SPEFIFIC
-" ==============
-autocmd filetype c,cpp nnoremap <C-j> :update <Bar> make! <Bar> cwindow 10 <CR><CR><CR>
-
 " VIMDIFF
 " =======
 if v:version >= 902

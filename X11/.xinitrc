@@ -1,3 +1,7 @@
+# sync env vars with systemd (fixes brave's issues with file picker)
+systemctl --user import-environment DISPLAY XAUTHORITY
+dbus-update-activation-environment --systemd DISPLAY XAUTHORITY
+
 urxvtd -o -q -f
 
 warpd

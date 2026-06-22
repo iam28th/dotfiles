@@ -82,7 +82,6 @@ let lspOpts = #{
 	\ showSignature: v:false
 	\}
 autocmd User LspSetup call LspOptionsSet(lspOpts) " to overwrie, call this line with other options lspOpts in .exrc
-
 let lspServers = [#{
 	\	  name: 'clang',
 	\	  filetype: ['c', 'cpp'],
@@ -90,7 +89,6 @@ let lspServers = [#{
 	\         features: {'diagnostics': v:true},
 	\	  args: ['--background-index']
 	\ }]
-" LSP turned on by default; to disable, add 'autocmd VimEnter * LspServer stop' to .exrc
 autocmd User LspSetup call LspAddServer(lspServers)
 
 " these do not override default mappings so they are global
@@ -106,6 +104,14 @@ nnoremap gO :LspDocumentSymbol<cr>
 autocmd filetype cpp nnoremap K <cmd>LspHover<cr>
 autocmd filetype cpp,c nnoremap gd :LspGotoDeclaration<cr>
 autocmd filetype cpp,c nnoremap gD :LspGotoDefinition<cr>
+
+" LSP turned on by default; to disable, add 'call DisableLsp' to project .exrc
+function! DisableLsp()
+	let g:lspServers = []
+	autocmd filetype cpp,c silent! nunmap gd
+	autocmd filetype cpp,c silent! nunmap gD
+	autocmd filetype cpp silent! nunmap K
+endfunction
 
 " Plugins that don't require any configuration
 Plug 'https://github.com/rhysd/vim-healthcheck'

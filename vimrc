@@ -105,7 +105,7 @@ autocmd filetype cpp nnoremap K <cmd>LspHover<cr>
 autocmd filetype cpp,c nnoremap gd :LspGotoDeclaration<cr>
 autocmd filetype cpp,c nnoremap gD :LspGotoDefinition<cr>
 
-" LSP turned on by default; to disable, add 'call DisableLsp' to project .exrc
+" LSP turned on by default; to disable, add 'call DisableLsp()' to project .exrc
 function! DisableLsp()
 	let g:lspServers = []
 	autocmd filetype cpp,c silent! nunmap gd

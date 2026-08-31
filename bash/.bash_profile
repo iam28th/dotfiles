@@ -56,3 +56,5 @@ export SOURCE_LANG='ru' # default source language to for 'trans' cli
 
 # ditch 'modern' python 3.13 REPL without .inputrc support
 export PYTHON_BASIC_REPL=1
+
+export BASH_PROFILE_SOURCED=1

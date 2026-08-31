@@ -130,3 +130,5 @@ fi
 if [ -f ~/dotfiles/bash/scripts/git-completion.bash ]; then
   source ~/dotfiles/bash/scripts/git-completion.bash
 fi
+
+export BASHRC_SOURCED=1

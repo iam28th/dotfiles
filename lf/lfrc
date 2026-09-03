@@ -47,4 +47,16 @@ cmd bulkrename ${{
 
 map R bulkrename
 
+cmd open ${{
+    test -L "$f" && f=$(readlink -f "$f")
+    case "$(file --mime-type "$f" -b)" in
+        text/*) $EDITOR $fx ;;
+        *) while IFS= read -r f; do
+               echo "$f"
+               xdg-open "$f" > /dev/null 2> /dev/null &
+           done <<< "$fx" ;;
+    esac
+}}
+
+# set the interval in seconds for periodic checks of directory updates.
 set period 1

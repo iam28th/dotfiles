@@ -8,8 +8,8 @@ warpd
 
 xrdb -merge "$HOME/.config/X11/.Xresources"
 
-setxkbmap -option 'caps:ctrl_modifier'; xcape -e 'Caps_Lock=Escape'
-setxkbmap -layout 'us,ru' -option 'grp:win_space_toggle'
+setxkbmap -layout 'us,ru' -option 'grp:win_space_toggle,grp_led:none,ctrl:nocaps'
+xcape -e 'Control_L=Escape'
 
 # export script from arandr if it exists (in case default screen layout doesn't fit)
 [ -f "$HOME/.screenlayout/layout.sh" ] && . "$HOME/.screenlayout/layout.sh"

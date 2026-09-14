@@ -113,11 +113,18 @@ function! DisableLsp()
 	autocmd filetype cpp silent! nunmap K
 endfunction
 
+
+" Bufexplored
+" ===========
+Plug 'https://github.com/jlanzarotta/bufexplorer'
+let g:bufExplorerFindActive=0
+
+" ==========
 " Plugins that don't require any configuration
+" ==========
 Plug 'https://github.com/rhysd/vim-healthcheck'
 Plug 'https://github.com/fei6409/log-highlight.nvim'
 Plug 'https://github.com/tpope/vim-obsession'
-Plug 'https://github.com/jlanzarotta/bufexplorer'
 
 " " - Automatically executes `filetype plugin indent on` and `syntax enable`.
 call plug#end()

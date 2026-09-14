@@ -243,7 +243,7 @@ cnoremap <expr> %% getcmdtype() == ':' ? expand ('%:h').'/' : '%%'
 " VIMDIFF
 " =======
 " set context to a very large number to disable diff completely
-set diffopt=anchor,filler,context:999999 
+set diffopt=anchor,filler,context:999999
 
 " NETRW
 " =====

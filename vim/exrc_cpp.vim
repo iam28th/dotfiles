@@ -15,20 +15,26 @@ let g:ale_linters = {
       \}
 let g:ale_cpp_cppcheck_options = '--enable=style --suppress=functionStatic --suppress=constParameterReference --suppress=constVariablePointer'
 
-" to overwrite lsp options
+" to turn on LSP:
+let s:clangd_args = [
+\'--background-index',
+\'--enable-config',
+\'--compile-commands-dir=build/Debug/'
+\]
+let lspServers = [#{
+	\	  name: 'clang',
+	\	  filetype: ['c', 'cpp'],
+	\	  path: 'clangd',
+	\         features: {'diagnostics': v:true},
+	\	  args: s:clangd_args
+	\ }]
+
 let lspOpts = #{
-	\ aleSupport: v:true,
-	\ autoComplete: v:false,
-	\ autoHighlightDiags: v:false,
-	\ hoverFallback: v:true,
-	\ definitionFallback: v:true,
 	\ semanticHighlight: v:false,
-	\ ignoreMissingServer: v:true,
-	\ showInlayHints: v:false,
-	\ showSignature: v:false,
 	\ bufferCompletionTimeout: 1500
 	\}
-autocmd User LspSetup call LspOptionsSet(lspOpts)
 
-" to disable lsp
-autocmd VimEnter * LspServer stop
+call LaunchLSP(#{
+\   servers: lspServers,
+\   opts: lspOpts
+\})

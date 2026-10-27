@@ -67,29 +67,48 @@ let g:ale_fixers = {
 
 " LSP
 " ===
+" Lsp server is disabled by default and should be enabled in project' .exrc (see exrc_cpp.vim)
 Plug 'https://github.com/yegappan/lsp'
-let lspOpts = #{
+let g:DEFAULT_LSP_OPTS = #{
 	\ aleSupport: v:true,
 	\ autoComplete: v:false,
 	\ autoHighlightDiags: v:false,
 	\ bufferCompletionTimeout: 1500,
 	\ definitionFallback: v:true,
 	\ hoverFallback: v:true,
-	\ ignoreMissingServer: v:true,
+	\ ignoreMissingServer: v:false,
 	\ omniComplete: v:true,
 	\ semanticHighlight: v:true,
 	\ showInlayHints: v:false,
 	\ showSignature: v:false
+    \}
+lockvar! g:DEFAULT_LSP_OPTS
+
+let g:DEFAULT_LSP_CLANGD = #{
+	\ name: 'clang',
+	\ filetype: ['c', 'cpp'],
+	\ path: 'clangd',
+	\ features: {'diagnostics': v:true},
+	\ args: ['--background-index']
 	\}
-autocmd User LspSetup call LspOptionsSet(lspOpts) " to overwrie, call this line with other options lspOpts in .exrc
-let lspServers = [#{
-	\	  name: 'clang',
-	\	  filetype: ['c', 'cpp'],
-	\	  path: 'clangd',
-	\         features: {'diagnostics': v:true},
-	\	  args: ['--background-index']
-	\ }]
-autocmd User LspSetup call LspAddServer(lspServers)
+lockvar! g:DEFAULT_LSP_CLANGD
+
+" @param config Dict possibly containing configuration layers:
+" - opts    [Dict] (Optional) Key-value overrides for g:DEFAULT_LSP_OPTS.
+" - servers [List] (Optional) Custom server dict array; defaults to [g:DEFAULT_LSP_CLANGD].
+function! LaunchLSP(config)
+    let lspServers = get(a:config, 'servers', [g:DEFAULT_LSP_CLANGD])
+    let lspOpts = copy(g:DEFAULT_LSP_OPTS)
+    call extend(lspOpts, get(a:config, 'opts', #{}), 'force')
+
+    let g:iam28th_current_lsp_opts = lspOpts
+    let g:iam28th_current_lsp_servers = lspServers
+    augroup iam28th_LSPInit
+        autocmd!
+        autocmd User LspSetup call LspOptionsSet(g:iam28th_current_lsp_opts)
+        autocmd User LspSetup call LspAddServer(g:iam28th_current_lsp_servers)
+    augroup END
+endfunction
 
 " these do not override default mappings so they are global
 nnoremap gra :LspCodeAction<cr>
@@ -105,16 +124,7 @@ autocmd filetype cpp nnoremap K <cmd>LspHover<cr>
 autocmd filetype cpp,c nnoremap gd :LspGotoDeclaration<cr>
 autocmd filetype cpp,c nnoremap gD :LspGotoDefinition<cr>
 
-" LSP turned on by default; to disable, add 'call DisableLsp()' to project .exrc
-function! DisableLsp()
-	let g:lspServers = []
-	autocmd filetype cpp,c silent! nunmap gd
-	autocmd filetype cpp,c silent! nunmap gD
-	autocmd filetype cpp silent! nunmap K
-endfunction
-
-
-" Bufexplored
+" Bufexplorer
 " ===========
 Plug 'https://github.com/jlanzarotta/bufexplorer'
 let g:bufExplorerFindActive=0

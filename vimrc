@@ -41,7 +41,7 @@ let g:ale_disable_lsp = 1
 let g:ale_completion_enabled = 0  " will use dedicated lsp client for that...
 let g:ale_linters_explicit = 1  " only use explicitly set linters
 let g:ale_lint_on_text_changed = 0  " don't show new diagnostics while I type
-let g:ale_fix_on_save = 1
+let g:ale_fix_on_save = 0  " disabled by default, becuase they might backfire in different projects
 
 " diagnostics display
 let g:ale_echo_cursor = 1
@@ -58,12 +58,12 @@ Plug 'dense-analysis/ale'
 nnoremap <silent> ]d :ALENextWrap<CR>
 nnoremap <silent> [d :ALEPreviousWrap<CR>
 
-" NOTE: this might backfire in some config files
-" see also vim/exrc_cpp.vim
 let g:ale_fixers = {
 	\'*' : ['remove_trailing_lines', 'trim_whitespace'],
+	\'cpp': ['clang-format'],
+	\'c': ['clang-format'],
+	\'json': ['jq']
 	\}
-" \'json': ['jq']
 
 " LSP
 " ===

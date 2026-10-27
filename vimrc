@@ -62,6 +62,7 @@ let g:ale_fixers = {
 	\'*' : ['remove_trailing_lines', 'trim_whitespace'],
 	\'cpp': ['clang-format'],
 	\'c': ['clang-format'],
+	\'proto': ['clang-format'],
 	\'cmake': ['cmakeformat'],
 	\'json': ['jq']
 	\}

@@ -38,9 +38,9 @@ alias make="make --warn-undefined-variables"
 
 alias startx='startx ~/.config/X11/.xinitrc'
 
-# TODO as yt-dlp presetts
-alias yt_audio='yt-dlp --remote-components ejs:github -x --audio-format mp3'
-alias yt_video='yt-dlp --remote-components ejs:github -f "bv*[height<=720][vcodec^=avc1]+ba[acodec^=mp4a]/best[height<=720]"'
+# presets defined in yt-dlp/config
+alias yt_audio='yt-dlp --yt-audio'
+alias yt_video='yt-dlp --yt-video'
 
 if [[ "$HOSTNAME" == VARN3 ]]
 then

@@ -30,9 +30,13 @@ command! G tab Git | tabmove 0  " status window opens in a new and leftmost tab
 autocmd User FugitiveIndex nnoremap <buffer> dt :Gtabedit <Plug><cfile><Bar>Gvdiffsplit<CR>
 
 " Vim-gitgutter
-" ===========
+" =============
 let g:gitgutter_enabled = 0  " disable by default, toggle to display signs
 Plug 'https://github.com/airblade/vim-gitgutter.git'
+
+" Vinegar
+" =======
+Plug 'https://github.com/tpope/vim-vinegar'
 
 " ALE - linters (it's lsp is meh tho)
 " ===================
@@ -347,7 +351,7 @@ noremap  <silent> <C-S>  :sh<CR>
 vnoremap <silent> <C-S> <C-C>:sh<CR>
 inoremap <silent> <C-S> <C-O>:sh<CR>
 
-" TODO: move cursor to current file
+" TODO: also move cursor to current file and center the screen on it
 nnoremap <C-E> :Explore<CR>
 
 " Navigation with curly braces doesn't populate jumplist

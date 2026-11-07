@@ -102,8 +102,10 @@ lockvar! g:DEFAULT_LSP_CLANGD
 " @param config Dict possibly containing configuration layers:
 " - opts    [Dict] (Optional) Key-value overrides for g:DEFAULT_LSP_OPTS.
 " - servers [List] (Optional) Custom server dict array; defaults to [g:DEFAULT_LSP_CLANGD].
+"
+" `call LaunchLSP({})` to call with defaults
 function! LaunchLSP(config)
-    let lspServers = get(a:config, 'servers', [g:DEFAULT_LSP_CLANGD])
+    let lspServers = get(a:config, 'servers', [copy(g:DEFAULT_LSP_CLANGD)])
     let lspOpts = copy(g:DEFAULT_LSP_OPTS)
     call extend(lspOpts, get(a:config, 'opts', #{}), 'force')
 

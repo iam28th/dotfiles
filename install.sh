@@ -134,6 +134,7 @@ ln -sf "$DOTFILES/bash/scripts/passmenu" "$HOME/bin/passmenu"
 ln -sf "$DOTFILES/scripts/bcdl.py" "$HOME/bin/bcdl"
 ln -sf "$DOTFILES/scripts/google" "$HOME/bin/google"
 ln -sf "$DOTFILES/scripts/duck" "$HOME/bin/duck"
+ln -sf "$DOTFILES/conky/conky_start" "$HOME/bin/conky_start"
 
 # urxvt extensions
 mkdir -p "$HOME/.urxvt"

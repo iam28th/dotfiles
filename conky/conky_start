@@ -1,0 +1,51 @@
+#!/bin/bash
+# Launch the widgets in ~/.config/conky/enabled.
+# Move a widget out of that directory to hide it.
+# Exiting or killing this process stops the widgets.
+
+enabled="${XDG_CONFIG_HOME:-$HOME/.config}/conky/enabled"
+pids=()
+
+cleanup() {
+	local pid
+	[[ -n "${cleaning:-}" ]] && return
+	cleaning=1
+	for pid in "${pids[@]}"; do
+		kill -TERM "$pid" 2>/dev/null || true
+	done
+	sleep 0.2
+	for pid in "${pids[@]}"; do
+		if kill -0 "$pid" 2>/dev/null; then
+			kill -KILL "$pid" 2>/dev/null || true
+		fi
+	done
+}
+
+trap cleanup EXIT INT TERM HUP
+
+exec 9>"${XDG_RUNTIME_DIR:-/tmp}/conky_start.lock"
+if ! flock -n 9; then
+	echo "conky_start: already running" >&2
+	exit 1
+fi
+
+if [[ ! -d "$enabled" ]]; then
+	echo "conky_start: missing $enabled" >&2
+	exit 1
+fi
+
+shopt -s nullglob
+widgets=("$enabled"/*.lua)
+shopt -u nullglob
+
+if ((${#widgets[@]} == 0)); then
+	echo "conky_start: no widgets in $enabled" >&2
+	exit 0
+fi
+
+for widget in "${widgets[@]}"; do
+	conky -c "$widget" &
+	pids+=("$!")
+done
+
+wait

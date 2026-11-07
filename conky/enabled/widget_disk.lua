@@ -1,5 +1,5 @@
 local dir = debug.getinfo(1, "S").source:match("^@(.*/)") or "./"
-local theme = dofile(dir .. "theme.lua")
+local theme = dofile(dir .. "../theme.lua")
 
 conky.config = theme.config({
     alignment = "bottom_left",

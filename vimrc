@@ -153,6 +153,8 @@ call plug#end()
 " default packages
 runtime! ftplugin/man.vim
 
+packadd! matchit
+
 packadd! termdebug " maps configure window location
 " open termdebug in the right half of the screen (assuming splitbelow & splitright are set)
 autocmd filetype c,cpp nnoremap <F9> :Termdebug <CR><C-w><C-r><C-w>j<C-w>H<C-w>p

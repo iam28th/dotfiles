@@ -120,21 +120,22 @@ function! LaunchLSP(config)
         autocmd User LspSetup call LspOptionsSet(g:iam28th_current_lsp_opts)
         autocmd User LspSetup call LspAddServer(g:iam28th_current_lsp_servers)
     augroup END
+
+    " these do not override default mappings so they are global
+    nnoremap gra :LspCodeAction<cr>
+    nnoremap grn :LspRename<cr>
+    nnoremap grr :LspShowReferences<cr>
+    nnoremap grt :LspGotoTypeDef<cr>
+    nnoremap gro :LspOutline toggle<cr>
+    nnoremap gO :LspDocumentSymbol<cr>
+    " but these are only for C and/or C++ files
+    " (as I don't use LSP for other languages yet); and default functionality is useful
+    " NOTE: leave C-] for tags
+    autocmd filetype cpp nnoremap K <cmd>LspHover<cr>
+    autocmd filetype cpp,c nnoremap gd :LspGotoDeclaration<cr>
+    autocmd filetype cpp,c nnoremap gD :LspGotoDefinition<cr>
 endfunction
 
-" these do not override default mappings so they are global
-nnoremap gra :LspCodeAction<cr>
-nnoremap grn :LspRename<cr>
-nnoremap grr :LspShowReferences<cr>
-nnoremap grt :LspGotoTypeDef<cr>
-nnoremap gro :LspOutline toggle<cr>
-nnoremap gO :LspDocumentSymbol<cr>
-" but these are only for C and/or C++ files
-" (as I don't use LSP for other languages yet); and default functionality is useful
-" NOTE: leave C-] for tags
-autocmd filetype cpp nnoremap K <cmd>LspHover<cr>
-autocmd filetype cpp,c nnoremap gd :LspGotoDeclaration<cr>
-autocmd filetype cpp,c nnoremap gD :LspGotoDefinition<cr>
 
 " Bufexplorer
 " ===========

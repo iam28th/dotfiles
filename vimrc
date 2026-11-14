@@ -371,3 +371,20 @@ xnoremap <silent> { :<C-u>keepjumps normal! gv{<cr>
 
 " shortcut for vert sfind
 command! -nargs=1 -complete=file_in_path Vsfind vert sfind <args>
+
+" Fugitive' Gwrite should wait for ALEFix to complete
+function! s:AleFixAndGwrite() abort
+  if !empty(&buftype)
+    Gwrite
+    return
+  endif
+
+  augroup FugitiveAleFixOnce
+    autocmd!
+    autocmd User ALEFixPost ++once Gwrite
+  augroup END
+
+  ALEFix
+endfunction
+cnoreabbrev <expr> Gwrite (getcmdtype() ==# ':' && getcmdline() ==# 'Gwrite') ? 'call <SID>AleFixAndGwrite()' : 'Gwrite'
+cnoreabbrev <expr> Gw (getcmdtype() ==# ':' && getcmdline() ==# 'Gw') ? 'call <SID>AleFixAndGwrite()' : 'Gwrite'

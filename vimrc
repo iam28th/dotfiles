@@ -34,6 +34,10 @@ autocmd User FugitiveIndex nnoremap <buffer> dt :Gtabedit <Plug><cfile><Bar>Gvdi
 let g:gitgutter_enabled = 0  " disable by default, toggle to display signs
 Plug 'https://github.com/airblade/vim-gitgutter.git'
 
+" Vim-bookmarks
+" =============
+Plug 'https://github.com/MattesGroeger/vim-bookmarks'
+
 " Vinegar
 " =======
 Plug 'https://github.com/tpope/vim-vinegar'

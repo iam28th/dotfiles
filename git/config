@@ -3,6 +3,8 @@
     name = iam28th
 [diff]
     tool = vimdiff
+    # skip submodule worktree scans in git status/diff (default is --ignore-submodules=none)
+    ignoreSubmodules = dirty
 [difftool]
     prompt = false
     # Be able to abort all diffs with `:cq` or `:cquit`
@@ -21,3 +23,15 @@
     changed = "#efa755"
     untracked = white
     deleted = "#ff1818"
+[feature]
+    # index v4 (path compression) and untracked cache; faster status in large repos.
+    manyFiles = true
+[status]
+    # hide untracked files in git status (they are the expensive directory walk).
+    # use `git status -u` or an alias `git status-full` to show them.
+    showUntrackedFiles = no
+[alias]
+    # git status with default options 
+    # scans submodules and show untracked files;
+    # extra `git status` options pass through
+    status-full = !git -c diff.ignoreSubmodules=none -c status.showUntrackedFiles=normal status "$@"

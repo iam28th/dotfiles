@@ -344,6 +344,8 @@ set wildoptions=pum " popup menu for completion etc. instead of using statusline
 
 set wildignore+=*.swp  " don't suggest swap files in filepath completion
 
+set belloff=all  " ditch bell
+
 set shell=/bin/bash
 
 set laststatus=2  " always visible (it shows whether the file is modified)

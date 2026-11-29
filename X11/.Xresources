@@ -1,4 +1,4 @@
-! hard contrast: 
+! hard contrast:
 ! *background: #1d2021
 ! soft contrast:
 *background: #32302f
@@ -29,7 +29,7 @@
 *color7:  #a89984
 *color15: #ebdbb2
 
-URxvt*font: xft:JetBrains Mono:size=14:antialias=true:style=Book
+URxvt*font: xft:JetBrains Mono:size=12:antialias=true:style=Book
 
 URxvt*letterSpace: 0
 
@@ -42,6 +42,8 @@ URxvt*borderLess: false
 URxvt*externalBorder: 0
 URxvt*internalBorder: 0
 URxvt*scrollBar: false
+! explicitly prefer sound to flickering screen
+URxvt*visualBell: false
 
 URxvt*saveLines: 5000
 

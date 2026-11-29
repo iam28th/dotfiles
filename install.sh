@@ -135,6 +135,7 @@ ln -sf "$DOTFILES/bash/scripts/mountAsUser.sh" "$HOME/bin/mountAsUser"
 ln -sf "$DOTFILES/scripts/bcdl.py" "$HOME/bin/bcdl"
 ln -sf "$DOTFILES/scripts/google" "$HOME/bin/google"
 ln -sf "$DOTFILES/scripts/duck" "$HOME/bin/duck"
+ln -sf "$DOTFILES/scripts/vim-in-new-terminal.sh" "$HOME/bin/vim-in-new-terminal"
 ln -sf "$DOTFILES/conky/conky_start" "$HOME/bin/conky_start"
 
 # urxvt extensions

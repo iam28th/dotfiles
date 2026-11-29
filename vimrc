@@ -22,6 +22,11 @@ endtry
 " =======
 call plug#begin()
 
+" Plugins that do not have configuration...
+Plug 'https://github.com/MattesGroeger/vim-bookmarks'
+Plug 'https://github.com/tpope/vim-vinegar'
+Plug 'https://github.com/AndrewRadev/switch.vim'
+
 " Fugitive
 " ========
 Plug 'https://github.com/tpope/vim-fugitive'
@@ -33,14 +38,6 @@ autocmd User FugitiveIndex nnoremap <buffer> dt :Gtabedit <Plug><cfile><Bar>Gvdi
 " =============
 let g:gitgutter_enabled = 0  " disable by default, toggle to display signs
 Plug 'https://github.com/airblade/vim-gitgutter.git'
-
-" Vim-bookmarks
-" =============
-Plug 'https://github.com/MattesGroeger/vim-bookmarks'
-
-" Vinegar
-" =======
-Plug 'https://github.com/tpope/vim-vinegar'
 
 " ALE - linters (it's lsp is meh tho)
 " ===================

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=Terminal Vim
+Exec=vim-in-new-terminal %F
+Type=Application
+Terminal=false
+NoDisplay=true
+MimeType=text/markdown;text/x-markdown;text/plain;

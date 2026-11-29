@@ -34,6 +34,8 @@ export LOADLIBES=
 export TARGET_ARCH=
 
 export XDG_CONFIG_HOME="$HOME/.config"
+export XDG_DATA_HOME="$HOME/.local/share"
+
 export DOTFILES="$HOME/dotfiles"
 
 export TRASH="$HOME/.trash"

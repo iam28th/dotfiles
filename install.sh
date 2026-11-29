@@ -11,6 +11,12 @@ mkdir -p "$HOME"/{Blue,Red,Silver}Tide
 mkdir -p "$HOME/bin"
 mkdir -p "$TRASH"
 
+# preferred apps for various mimetypes
+ln -sf "$DOTFILES/mimeapps.list" "$XDG_CONFIG_HOME"
+for f in "$DOTFILES/custom-desktop-entries/"*".desktop"; do
+	ln -sf "$f" "$XDG_DATA_HOME/applications/"
+done
+
 # X11
 rm -rf "$XDG_CONFIG_HOME/X11"
 ln -sf "$DOTFILES/X11" "$XDG_CONFIG_HOME"

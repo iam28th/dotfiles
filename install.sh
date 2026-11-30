@@ -50,13 +50,13 @@ shopt -u dotglob
 
 # vim
 mkdir -p "$HOME/.vim"
-mkdir -p "$HOME/.vim/plugin"  
+mkdir -p "$HOME/.vim/plugin"
 ln -sf "$DOTFILES/vimrc" "$HOME/.vim/vimrc"
 # file in ~/.vim/plugin are sourced automatically
 # only link bbye.vim for now;
 ln -sf "$DOTFILES/neo-vim-common/bbye.vim" "$HOME/.vim/plugin"
 
-# clangd 
+# clangd
 ln -sf "$DOTFILES/clangd" "$XDG_CONFIG_HOME"
 
 # cmus
@@ -138,6 +138,7 @@ ln -sf "$DOTFILES/bash/scripts/cl.sh" "$HOME/bin/cl"
 ln -sf "$DOTFILES/bash/scripts/backup.sh" "$HOME/bin/backup"
 ln -sf "$DOTFILES/bash/scripts/passmenu" "$HOME/bin/passmenu"
 ln -sf "$DOTFILES/bash/scripts/mountAsUser.sh" "$HOME/bin/mountAsUser"
+ln -sf "$DOTFILES/bash/scripts/review.sh" "$HOME/bin/review"
 ln -sf "$DOTFILES/scripts/bcdl.py" "$HOME/bin/bcdl"
 ln -sf "$DOTFILES/scripts/google" "$HOME/bin/google"
 ln -sf "$DOTFILES/scripts/duck" "$HOME/bin/duck"
@@ -159,7 +160,7 @@ ln -sf "$DOTFILES/python/ipython_config.py" "$HOME/.ipython/profile_default/"
 mkdir -p "$HOME/Pictures"
 ln -sf "$DOTFILES/Wallpapers" "$HOME/Pictures/"
 
-if [ -f "$DOTFILES/Private/install.sh" ] 
+if [ -f "$DOTFILES/Private/install.sh" ]
 then
     cd "$DOTFILES/Private" && ./install.sh
-fi 
+fi

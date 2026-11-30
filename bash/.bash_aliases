@@ -26,6 +26,7 @@ alias gapy="find . -name '*.py' | xargs git add"  # add all files in python proj
 alias gd="git diff"
 alias gdt="git difftool"
 alias gmt="git mergetool"
+alias rv=review
 alias gb="git branch -vv"
 alias gl="git log --oneline"
 alias gdesc='git describe --tag'

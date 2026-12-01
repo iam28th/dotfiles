@@ -4,4 +4,4 @@ Exec=vim-in-new-terminal %F
 Type=Application
 Terminal=false
 NoDisplay=true
-MimeType=application/x-zerosize;text/markdown;text/x-markdown;text/plain;
+MimeType=application/x-zerosize;text/markdown;text/x-markdown;text/plain;text/x-c++;

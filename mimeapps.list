@@ -3,3 +3,4 @@ application/pdf=org.pwmt.zathura.desktop
 application/x-zerosize=vim-terminal.desktop
 text/markdown=vim-terminal.desktop
 text/plain=vim-terminal.desktop
+text/x-c++=vim-terminal.desktop

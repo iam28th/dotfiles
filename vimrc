@@ -71,6 +71,8 @@ let g:ale_fixers = {
 	\'cmake': ['cmakeformat'],
 	\'json': ['jq']
 	\}
+let g:ale_fix_on_save_ignore = ['jq']
+
 
 " LSP
 " ===
@@ -329,6 +331,10 @@ execute 'highlight ALEWarningSign guibg=' . s:bg_highlight_yellow
 " ====
 " MISC
 " ====
+let g:mapleader = "\\"  " explicitly set <Leader> (even though backslash is default)
+" copies cursor location into '+' register
+nnoremap <Leader>l :let @+ = expand('%:p') . ':' . line('.')<CR>
+
 autocmd VimEnter * :clearjumps " clear jump history at the start
 
 set ttimeout

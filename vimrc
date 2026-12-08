@@ -23,7 +23,6 @@ endtry
 call plug#begin()
 
 " Plugins that do not have configuration...
-Plug 'https://github.com/MattesGroeger/vim-bookmarks'
 Plug 'https://github.com/tpope/vim-vinegar'
 Plug 'https://github.com/AndrewRadev/switch.vim'
 
@@ -33,6 +32,20 @@ Plug 'https://github.com/tpope/vim-fugitive'
 command! G tab Git | tabmove 0  " status window opens in a new and leftmost tab
 " dt in status window opens vdiffsplit on a file in a new tab
 autocmd User FugitiveIndex nnoremap <buffer> dt :Gtabedit <Plug><cfile><Bar>Gvdiffsplit<CR>
+
+" Vim-bookmarks
+" =============
+Plug 'https://github.com/MattesGroeger/vim-bookmarks'
+
+" disable default keys to prevent accidently deleting all bookmarks
+let g:bookmark_no_default_key_mappings = 1
+nmap mm <Plug>BookmarkToggle
+nmap mi <Plug>BookmarkAnnotate
+nmap ma <Plug>BookmarkShowAll
+nmap ]m <Plug>BookmarkNext
+nmap [m <Plug>BookmarkPrev
+nmap ms :BookmarkSave
+nmap ml :BookmarkLoad
 
 " Vim-gitgutter
 " =============

@@ -53,10 +53,17 @@ else
 	export WWW_HOME="https://lite.duckduckgo.com/lite/"
 fi
 
-
 export SOURCE_LANG='ru' # default source language to for 'trans' cli
 
 # ditch 'modern' python 3.13 REPL without .inputrc support
 export PYTHON_BASIC_REPL=1
+
+# ignore these executable for tab-completion and PATH search
+export EXECIGNORE=\
+"*/rist2rist:"\
+"*/ristreceiver:"\
+"*/ristsender:"\
+"*/ristsrppasswd:"\
+"*/risttunnel"
 
 export BASH_PROFILE_SOURCED=1

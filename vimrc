@@ -253,8 +253,29 @@ xnoremap & :&&<CR>
 " ====================
 set splitright  " where to create vertical splits?
 set splitbelow  " where to create horizontal splits? (in particular, for preview windows)
-" Ctrl-q to close current tab (w3m-like)
-nnoremap <C-q> :tabclose<CR>
+" True if {buf} is open in a window on any tab page.
+function! s:BufferInAnyTabPage(buf) abort
+	for t in range(1, tabpagenr('$'))
+		if index(tabpagebuflist(t), a:buf) >= 0
+			return 1
+		endif
+	endfor
+	return 0
+endfunction
+
+" Close the current tab and :Bwipeout buffers that are not kept open elsewhere.
+function! s:TabCloseWipe() abort
+	let bufs = tabpagebuflist()
+	tabclose
+	for buf in bufs
+		if buflisted(buf) && !s:BufferInAnyTabPage(buf)
+			execute 'Bwipeout' buf
+		endif
+	endfor
+endfunction
+
+" Ctrl-q to close current tab and wipe its buffers (w3m-like)
+nnoremap <C-q> :call <SID>TabCloseWipe()<CR>
 " to close window with and its buffer at the same time
 nnoremap <C-b> :bwipeout<CR>
 " to close buffer but keep the window open

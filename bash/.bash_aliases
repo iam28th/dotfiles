@@ -17,6 +17,7 @@ alias ta="tmux attach"
 
 alias g="git status"
 alias gs="git status"
+alias gsu="git status --untracked-files=all"
 alias gc="git commit"
 alias ga="git add"
 alias gp="git push"

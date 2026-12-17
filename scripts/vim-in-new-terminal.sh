@@ -2,8 +2,6 @@
 
 exec urxvt -e bash -ic 'vim "$@"' bash "$@"
 
-# TODO: manage desktop files and mime-types
-#
 # inteded to be used with a desktop file:
 # [Desktop Entry]
 # Name=Terminal Vim

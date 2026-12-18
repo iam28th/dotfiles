@@ -13,6 +13,7 @@ mkdir -p "$TRASH"
 
 # preferred apps for various mimetypes
 ln -sf "$DOTFILES/mimeapps.list" "$XDG_CONFIG_HOME"
+mkdir -p "$XDG_DATA_HOME/applications/"
 for f in "$DOTFILES/custom-desktop-entries/"*".desktop"; do
 	ln -sf "$f" "$XDG_DATA_HOME/applications/"
 done

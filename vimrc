@@ -44,7 +44,8 @@ nmap mi <Plug>BookmarkAnnotate
 nmap ma <Plug>BookmarkShowAll
 nmap ]m <Plug>BookmarkNext
 nmap [m <Plug>BookmarkPrev
-nmap ms :BookmarkSave
+nmap mca <Plug>BookmarkClearAll
+nmap ms :BookmarkSave comments.vim
 nmap ml :BookmarkLoad
 
 " Vim-gitgutter

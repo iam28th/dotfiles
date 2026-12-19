@@ -7,6 +7,10 @@ urxvtd -o -q -f
 warpd
 
 xrdb -merge "$HOME/.config/X11/.Xresources"
+# source a file with laptop-specific configuration such as dpi, if we have it
+if [[ -f ~/.Xresources.local ]]; then
+    xrdb -merge ~/.Xresources.local
+fi
 
 setxkbmap -layout 'us,ru' -option 'grp:win_space_toggle,grp_led:none,ctrl:nocaps'
 xcape -e 'Control_L=Escape'

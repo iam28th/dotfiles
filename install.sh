@@ -35,27 +35,12 @@ ln -sf "$DOTFILES/dmenu/dmenu_path" "$HOME/bin"
 rm -rf "$XDG_CONFIG_HOME/git"
 ln -sf "$DOTFILES/git/" "$XDG_CONFIG_HOME"
 
-# neovim
-NEOVIM="$XDG_CONFIG_HOME/nvim"
-mkdir -p "$NEOVIM" "$NEOVIM/undo" "$NEOVIM/plugin"
-ln -sf "$DOTFILES/nvim/init.lua" "$XDG_CONFIG_HOME/nvim"
-ln -sf "$DOTFILES/nvim/config.vim" "$XDG_CONFIG_HOME/nvim"
-shopt -s dotglob
-for f in "$DOTFILES/neo-vim-common/"*".vim"; do
-	if [[ -f "$f" ]]; then
-		# files in ~/.config/nvim/plugin are sourced automatically
-		ln -sf "$f" "$HOME/.config/nvim/plugin"
-	fi
-done
-shopt -u dotglob
-
 # vim
 mkdir -p "$HOME/.vim"
 mkdir -p "$HOME/.vim/plugin"
 ln -sf "$DOTFILES/vimrc" "$HOME/.vim/vimrc"
-# file in ~/.vim/plugin are sourced automatically
-# only link bbye.vim for now;
-ln -sf "$DOTFILES/neo-vim-common/bbye.vim" "$HOME/.vim/plugin"
+# files in ~/.vim/plugin are sourced automatically
+ln -sf "$DOTFILES/vim/plugin/bbye.vim"  "$HOME/.vim/plugin"
 
 # clangd
 ln -sf "$DOTFILES/clangd" "$XDG_CONFIG_HOME"

@@ -9,6 +9,11 @@ killall -q polybar
 POLYBAR_DPI=$(xrdb -query | awk '$1 == "Xft.dpi:" { print $2; exit }')
 export POLYBAR_DPI="${POLYBAR_DPI:-96}"
 
-polybar example 2>&1 | tee -a /tmp/polybar.log & disown
+{
+    if configured_dpi=$(polybar -q --dump=dpi example); then
+        printf 'Polybar configured DPI: %s\n' "$configured_dpi"
+    fi
+    polybar example
+} 2>&1 | tee -a /tmp/polybar.log & disown
 
 echo "Polybar launched..."
